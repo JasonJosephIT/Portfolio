@@ -22,25 +22,16 @@ test("resume shows the supplied bundle's projects and skills, with valid detail 
   assert.match(html, /<li(?:\s[^>]*)?>sql<\/li>/);
 });
 
-test("pending career copy never appears in a production build", () => {
-  assert.equal(resume.approved_at, null, "this test exercises the pending career record");
-  const html = page(production, "resume/index.html");
-  for (const entry of resume.experience) {
-    assert.ok(!html.includes(entry.organization), `unapproved organization leaked: ${entry.organization}`);
-    for (const bullet of entry.bullets) assert.ok(!html.includes(bullet), "unapproved bullet leaked");
-  }
-  assert.ok(!html.includes(resume.education));
-  assert.ok(!html.includes(resume.source));
-});
+const esc = (s) => s.replaceAll("&", "&amp;").replaceAll("'", "&#39;");
 
-test("preview includes traceable career copy, dates, and explicit in-progress credentials", () => {
-  const html = page(preview, "resume/index.html");
-  assert.ok(html.includes("Career details are a draft for review"));
+test("Jason-entered career copy renders in production with dates, education and in-progress credentials", () => {
+  const html = page(production, "resume/index.html");
+  assert.ok(!html.includes("Career details are a draft for review"));
   for (const entry of resume.experience) {
-    assert.ok(html.includes(entry.organization));
+    assert.ok(html.includes(esc(entry.organization)), `missing organization: ${entry.organization}`);
     assert.ok(html.includes(entry.dates));
   }
-  assert.ok(html.includes("B.S. Information Technology (in progress)"));
+  for (const line of resume.education) assert.ok(html.includes(esc(line)), `missing education: ${line}`);
   assert.match(html, /<h3(?:\s[^>]*)?>In progress<\/h3>/);
   assert.ok(!html.includes(resume.source));
 });

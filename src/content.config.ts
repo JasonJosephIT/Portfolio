@@ -1,15 +1,18 @@
 import { defineCollection, z } from "astro:content";
 import { file, glob } from "astro/loaders";
 import { DOC_TITLE } from "./lib/bundle";
+import { relative, resolve } from "node:path";
 import { BUNDLE_DIR } from "./lib/bundle-dir";
 import { validateBundle } from "../scripts/lib/validate-bundle.mjs";
 
 // One check for the whole bundle (vendored schema + cross-file rules); a pending bundle only builds with PREVIEW=1.
 validateBundle(BUNDLE_DIR, { allowPending: process.env.PREVIEW === "1" });
+// Loaders get a cwd-relative POSIX path: Astro's file loader mishandles absolute Windows paths.
+const BASE = relative(process.cwd(), resolve(BUNDLE_DIR)).replaceAll("\\", "/") || ".";
 
 // content/bundle/ is the Open Thoughts public bundle (bundle-format ticket), pulled by scripts/pull-bundle.mjs.
 const projects = defineCollection({
-  loader: glob({ pattern: "*.json", base: `${BUNDLE_DIR}/projects` }),
+  loader: glob({ pattern: "*.json", base: `${BASE}/projects` }),
   schema: z.strictObject({
     slug: z.string(),
     name: z.string(),
@@ -44,7 +47,7 @@ const projects = defineCollection({
 });
 
 const relations = defineCollection({
-  loader: file(`${BUNDLE_DIR}/relations.json`, {
+  loader: file(`${BASE}/relations.json`, {
     parser: (text) => JSON.parse(text).map((e: { from: string; to: string }, i: number) => ({ id: `${e.from}-${e.to}-${i}`, ...e })),
   }),
   // ponytail: not strict, the parser above adds `id` to each edge; validateBundle already refuses extra fields
@@ -58,7 +61,7 @@ const relations = defineCollection({
 
 // docs/<parent>-<kind>.md; validateBundle already checked the frontmatter (parent, kind, slug == stem).
 const docs = defineCollection({
-  loader: glob({ pattern: "*.md", base: `${BUNDLE_DIR}/docs` }),
+  loader: glob({ pattern: "*.md", base: `${BASE}/docs` }),
   // ponytail: loose, YAML may turn an unquoted approved_at into a Date; the strict check is validateBundle's
   schema: z.object({ parent: z.string(), kind: z.enum(Object.keys(DOC_TITLE) as [keyof typeof DOC_TITLE]) }).passthrough(),
 });

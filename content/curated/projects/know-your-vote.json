@@ -1,0 +1,115 @@
+{
+  "slug": "know-your-vote",
+  "name": "Know Your Vote",
+  "summary": "A nonpartisan Florida voter guide: enter an address and see every race on your ballot side by side, with candidate news sorted by an evaluated, human-reviewed AI pipeline.",
+  "tags": [
+    "Civic tech",
+    "Applied AI",
+    "LLM evaluation",
+    "User research",
+    "Geocoding"
+  ],
+  "description": "Know Your Vote is a nonpartisan Florida voter guide that went live for the November 3, 2026 election. Voters enter their full address and see every race on their ballot side by side, with candidate news and voting logistics, backed by an AI news pipeline with hard guardrails.\n\n- Built address-level district lookup that works from the full address rather than a ZIP code, moving from Google geocoding to a self-hosted Pelias instance.\n- Used AI to sort candidate news only within fixed limits: a set topic list, a confidence cutoff, reviewed source ratings, and human review before anything is published.\n- Measured the news classifier against a hand-labeled gold set, re-run whenever the topic list changes, and blocked any candidate profile from going live until it passed a neutrality audit enforced in the database.\n- Ran v2 field research using IDEO U methods to shape the next version around how voters actually decide.",
+  "media": [],
+  "part_of": null,
+  "approved_at": "2026-11-30T00:00:00Z",
+  "portfolio": {
+    "schema_version": "1.0.0",
+    "sections": {
+      "overview": {
+        "fields": {
+          "name": "Know Your Vote",
+          "description": "A nonpartisan Florida voter guide: enter an address and see every race on your ballot side by side, with candidate news sorted by an evaluated, human-reviewed AI pipeline.",
+          "demo_or_image": "https://knowyour.vote"
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:know-your-vote"
+        ],
+        "missing_fields": []
+      },
+      "problem_audience": {
+        "fields": {
+          "audience": "Florida voters who want a fast, neutral view of everything on their own ballot.",
+          "problem": "Ballot information is scattered across county sites and partisan sources, and ZIP-code lookups often show the wrong districts.",
+          "goal": "Show each voter exactly their races and candidates, with balanced news, in one place."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:know-your-vote"
+        ],
+        "missing_fields": []
+      },
+      "role_scope": {
+        "fields": {
+          "ownership": "Designed and built the product end to end: data pipeline, AI classification, evaluation, neutrality rules, site and user research.",
+          "team": "Solo project.",
+          "timeline": "2026; live for the November 3, 2026 election."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:know-your-vote"
+        ],
+        "missing_fields": []
+      },
+      "approach_decisions": {
+        "fields": {
+          "approach": "Build a news corpus from Firecrawl and publisher sitemaps, stream stories to candidate pages, and characterize coverage with a model under strict confidence and review gates.",
+          "tools": "Self-hosted Pelias geocoding, Firecrawl, LLM classification with a confidence threshold, a hand-labeled gold set, database-enforced audits.",
+          "decisions": "Neutrality rule: fix gaps in the site's own pipeline, but show real imbalance in outside coverage as it is.\nNo candidate profile ships until it passes the neutrality audit.\nA person reviews AI-sorted news before it is published."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:know-your-vote"
+        ],
+        "missing_fields": []
+      },
+      "challenges_solutions": {
+        "fields": {
+          "challenge": "An AI news classifier can quietly drift or tilt coverage, which would undermine a nonpartisan guide.",
+          "solution": "A gold-set evaluation re-run on every taxonomy change, plus outlet-lean review and human approval.",
+          "tradeoff": "Slower publishing, in exchange for coverage voters can trust."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:know-your-vote"
+        ],
+        "missing_fields": []
+      },
+      "outcome_evidence": {
+        "fields": {
+          "result": "A live voter guide covering Florida ballots for the 2026 general election, with a public code repository.",
+          "evidence": "Gold-set evaluation of the classifier, database-enforced neutrality audits, and v2 field research with voters.",
+          "limitations": "Florida only; classifier metrics are tied to the current topic taxonomy."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:know-your-vote"
+        ],
+        "missing_fields": []
+      },
+      "reflection": {
+        "fields": {
+          "learned": "Guardrails and evaluation are what make applied AI usable in a trust-sensitive product.",
+          "next_steps": "Version 2 shaped by field research: clearer comparisons and logistics for first-time voters."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:know-your-vote"
+        ],
+        "missing_fields": []
+      },
+      "links": {
+        "fields": {
+          "resources": "https://knowyour.vote\nhttps://github.com/JasonJosephIT/know-your-vote"
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:know-your-vote"
+        ],
+        "missing_fields": []
+      }
+    }
+  },
+  "source_hash": "75876cacee89ab5e"
+}

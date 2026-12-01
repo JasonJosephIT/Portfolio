@@ -1,0 +1,115 @@
+{
+  "slug": "aristocrat",
+  "name": "Aristocrat: Mobile AI Tutor",
+  "summary": "A mobile AI tutor harness for working adults, with interactive simulation labs, bring-your-own-key model access and learner data, grounded in the Model A101 research paper.",
+  "tags": [
+    "Applied AI",
+    "AI tutoring",
+    "Mobile",
+    "BYOK",
+    "Learning science"
+  ],
+  "description": "Aristocrat is a free AI tutor platform for working adults, in development. It wraps large language models in a tutoring harness: learners work through interactive simulation labs on their phone, bring their own model API key, and build a learner record the tutor uses to adapt.\n\n- Designed a mobile AI tutor harness that guides learners Socratically instead of handing out answers.\n- Built interactive simulation labs so learners practice concepts hands-on, not just read about them.\n- Added bring-your-own-key (BYOK) model access, keeping the platform free while learners choose their model.\n- Grounded the teaching model in research published as the Model A101 paper.",
+  "media": [],
+  "part_of": null,
+  "approved_at": "2026-11-30T00:00:00Z",
+  "portfolio": {
+    "schema_version": "1.0.0",
+    "sections": {
+      "overview": {
+        "fields": {
+          "name": "Aristocrat: Mobile AI Tutor",
+          "description": "A mobile AI tutor harness for working adults, with interactive simulation labs, bring-your-own-key model access and learner data, grounded in the Model A101 research paper.",
+          "demo_or_image": "https://doi.org/10.13140/RG.2.2.33873.08806"
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:aristocrat"
+        ],
+        "missing_fields": []
+      },
+      "problem_audience": {
+        "fields": {
+          "audience": "Working adults who want to learn seriously in short sessions on their phone.",
+          "problem": "Most AI study tools give answers rather than teach, and paid tutoring is out of reach for many working adults.",
+          "goal": "A free, phone-first tutor that teaches through guided practice and adapts to each learner."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:aristocrat"
+        ],
+        "missing_fields": []
+      },
+      "role_scope": {
+        "fields": {
+          "ownership": "Product design, teaching-model research, harness design and mobile build.",
+          "team": "Solo project.",
+          "timeline": "2026; in development."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:aristocrat"
+        ],
+        "missing_fields": []
+      },
+      "approach_decisions": {
+        "fields": {
+          "approach": "Pair a Socratic tutoring harness with simulation labs and a learner record, so the model adapts to what each learner has shown they know.",
+          "tools": "LLM tutoring harness, interactive simulations, BYOK API key handling, a learner data model, mobile web.",
+          "decisions": "BYOK keeps the platform free and lets learners pick their model.\nSimulation labs make practice active rather than passive.\nThe teaching model is written up as research (Model A101) before it is scaled."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:aristocrat"
+        ],
+        "missing_fields": []
+      },
+      "challenges_solutions": {
+        "fields": {
+          "challenge": "Keeping an LLM in a teaching role instead of an answer-giving role.",
+          "solution": "A harness that structures each turn around questions, practice and the learner record.",
+          "tradeoff": "Slower to an answer, in exchange for real learning."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:aristocrat"
+        ],
+        "missing_fields": []
+      },
+      "outcome_evidence": {
+        "fields": {
+          "result": "A working mobile tutor harness with simulation labs, BYOK and learner data, plus a published research paper.",
+          "evidence": "The Model A101 research paper and the phone demo of the tutor.",
+          "limitations": "In development; not yet launched to the public."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:aristocrat"
+        ],
+        "missing_fields": []
+      },
+      "reflection": {
+        "fields": {
+          "learned": "For tutoring quality, the harness around the model matters more than the model.",
+          "next_steps": "Expand the lab library and run learner studies before launch."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:aristocrat"
+        ],
+        "missing_fields": []
+      },
+      "links": {
+        "fields": {
+          "resources": "https://doi.org/10.13140/RG.2.2.33873.08806"
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:aristocrat"
+        ],
+        "missing_fields": []
+      }
+    }
+  },
+  "source_hash": "2032e3d5e58e8ffe"
+}

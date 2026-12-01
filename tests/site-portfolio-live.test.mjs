@@ -68,16 +68,15 @@ browserTest("a cloud notification updates the visible case study; withdrawn reco
  assert.deepEqual(c.errors,[]);
  await c.page.close();
 });
-browserTest("live values stay plain text, draft updates are ignored, and the mobile page stays within the viewport",async()=>{
+browserTest("live values stay plain text, draft updates render, and the mobile page stays within the viewport",async()=>{
  const c=await open();
  c.set(record('<img src=x onerror="alert(1)">'));
  await c.emit("plain-text");
  await c.page.getByText('<img src=x onerror="alert(1)">',{exact:true}).waitFor();
  assert.equal(await c.page.locator("[data-portfolio] img").count(),0);
- const draft=record("UNREVIEWED LIVE CHANGE");draft.portfolio.sections.role_scope.status="draft";
+ const draft=record("DRAFT LIVE CHANGE");draft.portfolio.sections.role_scope.status="draft";
  c.set(draft);await c.emit("draft");
- await c.page.waitForTimeout(150);
- assert.equal(await c.page.getByText("UNREVIEWED LIVE CHANGE").count(),0);
+ await c.page.getByText("DRAFT LIVE CHANGE").waitFor();
  await c.page.setViewportSize({width:390,height:844});
  assert.equal(await c.page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
  assert.equal(await c.page.locator("[data-section-key]").count(),8);

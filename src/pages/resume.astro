@@ -4,9 +4,8 @@ import Resume from "@/layouts/Resume.astro";
 import { profile, projects } from "@/lib/bundle";
 import resume from "@/data/resume.json";
 
-// Career copy has its own review state. Never promote it merely because a bundle is approved.
-const careerVisible = Boolean(resume.approved_at) || import.meta.env.PREVIEW === "1";
-const careerDraft = !resume.approved_at;
+// Jason-entered career copy is first-class content and always renders.
+const careerVisible = true;
 const all = await projects();
 const work = all; // The website carries the full record; application templates select a smaller subset.
 const projectRows = work.map((project) => {
@@ -30,7 +29,6 @@ const projectRows = work.map((project) => {
       </div>
       <p class="resume-direction"><span class="resume-direction-label">Career direction</span>{profile.headline}</p>
       {careerVisible && <p class="resume-summary">{resume.summary}</p>}
-      {careerVisible && careerDraft && <p class="resume-draft" role="note">Career details are a draft for review. Project descriptions follow the portfolio’s content review status.</p>}
     </header>
 
     <div class="resume-body">
@@ -75,7 +73,7 @@ const projectRows = work.map((project) => {
       {careerVisible && <section id="education" class="resume-section" aria-labelledby="education-title">
         <h2 id="education-title" class="label-section">Education &amp; credentials</h2>
         <div class="resume-entries resume-education">
-          <p>{resume.education}</p>
+          <ul class="resume-credentials">{resume.education.map((line) => <li>{line}</li>)}</ul>
           <div><h3>Credentials held</h3><ul class="resume-credentials">{resume.credentials.map((credential) => <li>{credential}</li>)}</ul></div>
           <div><h3>In progress</h3><ul class="resume-credentials">{resume.in_progress.map((credential) => <li>{credential}</li>)}</ul></div>
         </div>

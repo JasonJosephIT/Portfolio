@@ -9,10 +9,11 @@ const tmp = mkdtempSync(join(tmpdir(), "site-test-"));
 process.on("exit", () => rmSync(tmp, { recursive: true, force: true }));
 let n = 0;
 
-/** `pnpm astro build` into a fresh temp dir; returns it. Throws (with stdout/stderr) when the build fails. */
+/** `astro build` into a fresh temp dir; returns it. Throws (with stdout/stderr) when the build fails.
+ * Runs Astro's bin through node directly, so it also works on Windows (no pnpm.cmd shell shim). */
 export function buildSite(bundleDir = fixture, env = {}) {
   const out = join(tmp, `out${n++}`);
-  execFileSync("pnpm", ["astro", "build", "--outDir", out], {
+  execFileSync(process.execPath, ["node_modules/astro/bin/astro.mjs", "build", "--outDir", out], {
     env: { ...process.env, PREVIEW: "", BUNDLE_DIR: bundleDir, ...env },
     encoding: "utf8",
     stdio: "pipe",

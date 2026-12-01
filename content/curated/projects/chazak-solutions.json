@@ -1,0 +1,117 @@
+{
+  "slug": "chazak-solutions",
+  "name": "Chazak Solutions: CRM & Web Platforms",
+  "summary": "Chazak Solutions, my consulting practice: customer-interaction CRM workflows and WordPress platforms for small organizations, including Fortheloafofgod with QR Daily Bread, and Florida's Choice.",
+  "tags": [
+    "Consulting",
+    "CRM",
+    "Workflow automation",
+    "WordPress",
+    "Cloudflare"
+  ],
+  "description": "Through Chazak Solutions LLC, my solo consulting practice, I build customer-interaction systems for small and mid-sized organizations: CRM workflows that track every client touchpoint, and WordPress platforms that let small teams publish and engage on their own.\n\n- Built customer-interaction CRM workflows and workflow automation so small businesses capture, route and follow up on every client conversation.\n- Built the Fortheloafofgod WordPress platform, including QR Daily Bread.\n- Built Florida's Choice, a vetted local-business postcard product with a route planner that prices postal routes in real time, hosted on Cloudflare.\n- Vetted every Florida's Choice business against its state license, insurance and Google rating, so homeowners who scan the postcard reach businesses they can trust.",
+  "media": [],
+  "part_of": null,
+  "approved_at": "2026-11-30T00:00:00Z",
+  "portfolio": {
+    "schema_version": "1.0.0",
+    "sections": {
+      "overview": {
+        "fields": {
+          "name": "Chazak Solutions: CRM & Web Platforms",
+          "description": "Chazak Solutions, my consulting practice: customer-interaction CRM workflows and WordPress platforms for small organizations, including Fortheloafofgod with QR Daily Bread, and Florida's Choice.",
+          "demo_or_image": ""
+        },
+        "status": "needs_input",
+        "source_refs": [
+          "author:chazak-solutions"
+        ],
+        "missing_fields": [
+          "demo_or_image"
+        ]
+      },
+      "problem_audience": {
+        "fields": {
+          "audience": "Small and mid-sized businesses and community organizations without in-house technical staff.",
+          "problem": "Small organizations need dependable ways to track client interactions and run their own web presence without in-house technical staff.",
+          "goal": "Give small organizations dependable client-engagement systems and websites they can operate themselves."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:chazak-solutions"
+        ],
+        "missing_fields": []
+      },
+      "role_scope": {
+        "fields": {
+          "ownership": "Owner and Solutions Consultant: scoping, client discovery, design, build and handoff.",
+          "team": "Solo consultancy.",
+          "timeline": "February 2024 to present."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:chazak-solutions"
+        ],
+        "missing_fields": []
+      },
+      "approach_decisions": {
+        "fields": {
+          "approach": "Start from how each client already works, automate the repetitive steps, and hand over systems the client can run without me.",
+          "tools": "CRM workflow automation, WordPress, QR codes, Cloudflare (app, database and file storage), real-time route pricing.",
+          "decisions": "Workflow automation over custom code where the client's tools already fit.\nFlorida's Choice only lists businesses that pass license, insurance and rating checks."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:chazak-solutions"
+        ],
+        "missing_fields": []
+      },
+      "challenges_solutions": {
+        "fields": {
+          "challenge": "Each client has a different process and little time for training.",
+          "solution": "Systems built around each client's existing workflow.",
+          "tradeoff": "Less novelty in the stack, in exchange for systems clients keep using."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:chazak-solutions"
+        ],
+        "missing_fields": []
+      },
+      "outcome_evidence": {
+        "fields": {
+          "result": "Client-engagement systems and web platforms in use by small organizations, plus Florida's Choice prepared for launch.",
+          "evidence": "Client projects delivered, including Fortheloafofgod and Florida's Choice.",
+          "limitations": "Florida's Choice is not yet publicly launched."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:chazak-solutions"
+        ],
+        "missing_fields": []
+      },
+      "reflection": {
+        "fields": {
+          "learned": "Small clients value systems they can run themselves over feature lists.",
+          "next_steps": "Launch Florida's Choice and package repeatable CRM setups."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:chazak-solutions"
+        ],
+        "missing_fields": []
+      },
+      "links": {
+        "fields": {
+          "resources": ""
+        },
+        "status": "needs_input",
+        "source_refs": [],
+        "missing_fields": [
+          "resources"
+        ]
+      }
+    }
+  },
+  "source_hash": "7ba4381702586b0c"
+}

@@ -1,0 +1,29 @@
+{
+  "headline": "Solutions engineer and technical consultant who ships applied AI systems for real businesses",
+  "bio": "I turn messy business problems into working systems. I consult directly with business owners, design what they need, and ship it with tests, documentation and AI where it actually helps.\n\nMy work spans client operations platforms, multi-agent engineering workflows, evaluated AI pipelines and AI tutoring, backed by 3.5 years in IT operations.",
+  "skills": [
+    "Solutions engineering",
+    "Technical consulting",
+    "Client discovery",
+    "Applied AI / LLM systems",
+    "Multi-agent orchestration",
+    "LLM evaluation",
+    "MCP",
+    "TypeScript",
+    "Python",
+    "PostgreSQL",
+    "Rust",
+    "Azure",
+    "Cloudflare",
+    "Test-driven development",
+    "IT operations"
+  ],
+  "interests": [
+    "AI enablement",
+    "Civic tech",
+    "Learning science",
+    "Photography"
+  ],
+  "approved_at": "2026-11-30T00:00:00Z",
+  "source_hash": "ff676297c031c992"
+}

@@ -1,0 +1,116 @@
+{
+  "slug": "ares-engineering-workflow",
+  "name": "Ares | AI Engineering Workflow",
+  "summary": "A versioned engineering workflow that runs AI coding agents across six harnesses with bounded autonomy, test-first development, verification before completion and integrity-checked releases.",
+  "tags": [
+    "AI enablement",
+    "Multi-agent orchestration",
+    "Claude Code",
+    "Codex",
+    "Gemini CLI",
+    "Python"
+  ],
+  "description": "Ares is the engineering system I use to turn AI coding agents into a dependable team. Version 0.9.1 installs one process across six agent harnesses, including Claude Code, Codex, Gemini CLI and Antigravity, and holds every agent to the standards a senior engineer would.\n\n- Built multi-agent orchestration across 6 harnesses: an orchestrator splits work into tickets, workers build in isolated git worktrees, and independent reviewers check each change before merge.\n- Encoded engineering standards as workflow: test-driven development, verification before any completion claim, and docs and decision records kept current.\n- Gave agents bounded autonomy: least-privilege access in isolated environments, caps on how much runs at once, and a required justification and verification layer before work merges.\n- Ships as a verified release: SHA-256 lockfile integrity checks on install, idempotent per-platform installs, and an npm package (ares-workflow) that needs no repository access.",
+  "media": [],
+  "part_of": null,
+  "approved_at": "2026-11-30T00:00:00Z",
+  "portfolio": {
+    "schema_version": "1.0.0",
+    "sections": {
+      "overview": {
+        "fields": {
+          "name": "Ares | AI Engineering Workflow",
+          "description": "A versioned engineering workflow that runs AI coding agents across six harnesses with bounded autonomy, test-first development, verification before completion and integrity-checked releases.",
+          "demo_or_image": "https://github.com/JasonJosephIT/engineering-workflow"
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:ares-engineering-workflow"
+        ],
+        "missing_fields": []
+      },
+      "problem_audience": {
+        "fields": {
+          "audience": "Engineers and teams adopting AI coding agents who need them to produce reviewable, tested work rather than unchecked output.",
+          "problem": "Each AI coding tool had its own habits and rules, so agent output was inconsistent, hard to review and easy to over-trust.",
+          "goal": "One portable, versioned process that makes any supported agent plan, test, verify and get reviewed before its work lands."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:ares-engineering-workflow"
+        ],
+        "missing_fields": []
+      },
+      "role_scope": {
+        "fields": {
+          "ownership": "Designed and built it end to end: workflow rules, installer, release and integrity tooling, orchestration and review loops.",
+          "team": "Solo project, used daily across my client and product work.",
+          "timeline": "2026 to present; current release v0.9.1."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:ares-engineering-workflow"
+        ],
+        "missing_fields": []
+      },
+      "approach_decisions": {
+        "fields": {
+          "approach": "Treat agents like new engineers on a team: give them a written process, scoped tickets, isolated workspaces and independent review, then check whether the work passes.",
+          "tools": "Python 3.11 installer and verifier, npm packaging, git worktrees, Claude Code, Codex, Gemini CLI and Antigravity adapters, hooks, a SHA-256 lockfile.",
+          "decisions": "Verification before completion: no agent may claim work is done without running the checks.\nTest-first by default, so behavior is pinned before code changes.\nThe workflow documents its own limits plainly (its checks are not a sandbox) so remaining gaps stay visible."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:ares-engineering-workflow"
+        ],
+        "missing_fields": []
+      },
+      "challenges_solutions": {
+        "fields": {
+          "challenge": "Different agent harnesses expose different hooks and capabilities, so one rulebook could silently fail on some of them.",
+          "solution": "Per-platform adapters plus a session check that reports missing hook or subagent capabilities instead of assuming enforcement.",
+          "tradeoff": "More adapter code to maintain, in exchange for honest, per-platform guarantees."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:ares-engineering-workflow"
+        ],
+        "missing_fields": []
+      },
+      "outcome_evidence": {
+        "fields": {
+          "result": "A versioned workflow (v0.9.1) installed across six harnesses and used to orchestrate multi-agent builds and reviews.",
+          "evidence": "Release verification against a SHA-256 lockfile, idempotent install tests, and day-to-day use orchestrating multi-agent builds and reviews.",
+          "limitations": "Its checks are process controls, not a security sandbox."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:ares-engineering-workflow"
+        ],
+        "missing_fields": []
+      },
+      "reflection": {
+        "fields": {
+          "learned": "Agents get more reliable from clear process and independent review than from longer prompts.",
+          "next_steps": "Local-model support and fine-tuning on curated good sessions."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:ares-engineering-workflow"
+        ],
+        "missing_fields": []
+      },
+      "links": {
+        "fields": {
+          "resources": "https://github.com/JasonJosephIT/engineering-workflow"
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:ares-engineering-workflow"
+        ],
+        "missing_fields": []
+      }
+    }
+  },
+  "source_hash": "444f34f936a57eb5"
+}

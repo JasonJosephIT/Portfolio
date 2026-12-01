@@ -22,12 +22,13 @@ export const manifest = JSON.parse(readFileSync(join(root, "bundle.json"), "utf8
 export const profile = JSON.parse(readFileSync(join(root, "profile.json"), "utf8")) as Profile;
 export const isDraft = manifest.approval !== "approved";
 
-/** Projects in a stable order: parents first, then by name. */
+/** Projects in a stable order: parents first, then manifest order (the curated hiring-manager lineup), then by name. */
 export async function projects() {
   // Full-snapshot membership comes from the manifest, including after a cached build.
-  const included = new Set(manifest.records.projects);
+  const order = manifest.records.projects;
+  const included = new Set(order);
   const all = (await getCollection("projects")).map((p) => p.data).filter((p) => included.has(p.slug));
-  return all.sort((a, b) => Number(!!a.part_of) - Number(!!b.part_of) || a.name.localeCompare(b.name));
+  return all.sort((a, b) => Number(!!a.part_of) - Number(!!b.part_of) || order.indexOf(a.slug) - order.indexOf(b.slug) || a.name.localeCompare(b.name));
 }
 
 export async function relationsFor(slug: string) {

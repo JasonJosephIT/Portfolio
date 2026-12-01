@@ -1,0 +1,8 @@
+[
+  {
+    "from": "output-engine",
+    "to": "know-your-vote",
+    "type": "related-to",
+    "evidence": "Output Engine produced the brand art used on Know Your Vote"
+  }
+]

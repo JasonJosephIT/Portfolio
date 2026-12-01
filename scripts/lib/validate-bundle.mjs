@@ -34,7 +34,7 @@ export function validateBundle(dir, { allowPending = false } = {}) {
     problems.push(`bundle.json: approval is ${JSON.stringify(manifest.approval)}, not "approved" (preview only: PREVIEW=1 build, --preview pull)`);
 
   // Only the bundle layout ships: anything else in the folder would be copied into a commit unreviewed.
-  const all = readdirSync(dir, { recursive: true }).filter((p) => statSync(join(dir, p)).isFile());
+  const all = readdirSync(dir, { recursive: true }).filter((p) => statSync(join(dir, p)).isFile()).map((p) => p.replaceAll("\\", "/")); // Windows separators
   for (const p of all)
     if (!/^((bundle|profile|relations)\.json|projects\/[^/]+\.json|docs\/[^/]+\.md)$/.test(p) && basename(p) !== ".DS_Store") // ponytail: Finder litter, gitignored
       problems.push(`${p}: not part of a bundle`);
@@ -44,7 +44,7 @@ export function validateBundle(dir, { allowPending = false } = {}) {
   for (const [f, r] of Object.entries(records)) {
     problems.push(...shape("project", r, `projects/${f}.json`));
     if (r.portfolio) {
-      const error = portfolioError(r.portfolio, { allowDraft: allowPending && manifest.approval === "pending" });
+      const error = portfolioError(r.portfolio);
       if (error) problems.push(`projects/${f}.json: ${error}`);
     }
     if (r.slug !== f) problems.push(`projects/${f}.json: slug ${JSON.stringify(r.slug)} != filename stem`);
