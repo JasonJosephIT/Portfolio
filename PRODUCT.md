@@ -39,13 +39,13 @@ One person, two disciplines, presented as a single identity rather than two site
 ## Evidence on Hand
 
 - One portrait: `src/assets/hero.jpg`. No other photographs of Jason's work exist in the repo yet.
-- No real project names, descriptions, links, or screenshots yet.
-- No testimonials, client logos, press, or metrics. None may be invented.
+- Seven real flagship projects, written from Jason's own entries, ship in the tracked curated bundle (`content/curated/`), ordered for hiring managers.
+- Metrics and claims Jason entered are usable as written; do not add testimonials, client logos, or press Jason has not supplied.
 - Placeholder photos and project cards on the public pages are synthetic, labeled for replacement, and listed in the handoff so Jason can swap in real work.
 
 ## Product Principles
 
 1. The work leads and the interface recedes: on Art the photographs are the page; on Tech the projects are.
 2. Duality is structural, not decorative: every surface knows which half it belongs to, and the home page is the hinge between them.
-3. Honest placeholders: synthetic content is authored at full quality and labeled; factual claims are never fabricated.
+3. Jason-entered claims are first-class content: anything Jason entered about his own work is publishable as written, framed for hiring-manager impact. Synthetic placeholder content stays labeled.
 4. Progressive enhancement only: every page works with JavaScript off. No external services, except Turnstile and the chat Worker behind the Tech chat widget; images sized and lazy-loaded.

@@ -1,0 +1,117 @@
+{
+  "slug": "output-engine",
+  "name": "Output Engine",
+  "summary": "A staged, approval-gated video-production pipeline (v0.8.0) that runs as a Claude plugin and MCP server, taking a brief through 15 LLM stages to finished creative.",
+  "tags": [
+    "Generative AI",
+    "MCP",
+    "Agentic pipelines",
+    "Video production",
+    "Claude plugin"
+  ],
+  "description": "Output Engine turns a creative brief into finished video and images through a staged pipeline. Version 0.8.0 runs as a Claude plugin with an MCP server, and every stage writes a versioned record that a person approves before the next stage runs.\n\n- Built a 15-stage LLM pipeline from intake to delivery, where each stage writes a versioned record that must be approved before the next one runs.\n- Exposed the pipeline through an MCP server and portable Claude plugin skills, including idea stress-testing and bridges to image, video and DaVinci Resolve tooling.\n- Added a Blender previs layer when image models would not hold a room steady: shots are planned in Blender and animated with Kling, with a seven-joint anatomy check on the mannequin.\n- Used for real work, including brand art placed on Know Your Vote and multi-angle product shots.",
+  "media": [],
+  "part_of": null,
+  "approved_at": "2026-11-30T00:00:00Z",
+  "portfolio": {
+    "schema_version": "1.0.0",
+    "sections": {
+      "overview": {
+        "fields": {
+          "name": "Output Engine",
+          "description": "A staged, approval-gated video-production pipeline (v0.8.0) that runs as a Claude plugin and MCP server, taking a brief through 15 LLM stages to finished creative.",
+          "demo_or_image": ""
+        },
+        "status": "needs_input",
+        "source_refs": [
+          "author:output-engine"
+        ],
+        "missing_fields": [
+          "demo_or_image"
+        ]
+      },
+      "problem_audience": {
+        "fields": {
+          "audience": "Creators and small brands who need consistent, on-brief video and image assets without a production team.",
+          "problem": "Generative image and video models drift between shots and skip review, so output is inconsistent and expensive to redo.",
+          "goal": "A production pipeline where every step is planned, recorded and approved, so final assets stay on brief."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:output-engine"
+        ],
+        "missing_fields": []
+      },
+      "role_scope": {
+        "fields": {
+          "ownership": "Designed and built it end to end: pipeline stages, plugin skills, MCP server and previs layer.",
+          "team": "Solo project.",
+          "timeline": "2026 to present; current release v0.8.0."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:output-engine"
+        ],
+        "missing_fields": []
+      },
+      "approach_decisions": {
+        "fields": {
+          "approach": "Model the work like a real production: brief, script, storyboard, previs, generation and delivery, each gated by approval.",
+          "tools": "Claude plugin skills, an MCP server, Node.js, Blender previs, Kling, Seedance, Higgsfield, DaVinci Resolve MCP.",
+          "decisions": "Approval gates between stages, so a bad brief never becomes expensive video.\nBlender previs for spatial consistency instead of trusting image models.\nCapped test runs when comparing video providers."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:output-engine"
+        ],
+        "missing_fields": []
+      },
+      "challenges_solutions": {
+        "fields": {
+          "challenge": "Image models would not keep a room or character consistent across shots.",
+          "solution": "A Blender previs layer with a posed mannequin and anatomy check, animated with Kling.",
+          "tradeoff": "An extra planning step, in exchange for shots that match each other."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:output-engine"
+        ],
+        "missing_fields": []
+      },
+      "outcome_evidence": {
+        "fields": {
+          "result": "A working pipeline used for real brand and product assets.",
+          "evidence": "Brand art delivered for Know Your Vote and multi-angle product shots.",
+          "limitations": "Private repository; output quality still depends on third-party video models."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:output-engine"
+        ],
+        "missing_fields": []
+      },
+      "reflection": {
+        "fields": {
+          "learned": "Approval gates and previs beat prompt tweaking for consistency.",
+          "next_steps": "More provider bridges and faster review loops."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:output-engine"
+        ],
+        "missing_fields": []
+      },
+      "links": {
+        "fields": {
+          "resources": ""
+        },
+        "status": "needs_input",
+        "source_refs": [],
+        "missing_fields": [
+          "resources"
+        ]
+      }
+    }
+  },
+  "source_hash": "b6e9438658f71e29"
+}

@@ -29,10 +29,16 @@ test("the approved bundle retains all eight sections and builds a case study wit
   assert.equal((html.match(/data-demo-topic="true"/g)??[]).length,4);
 });
 
-test("draft sections, missing sections, invented provenance and executable links are refused at bundle import", () => {
+test("complete draft sections are first-class content at bundle import", () => {
+  const bundle = withPortfolio();
+  editJson(join(bundle,"projects/alpha-tool.json"),(r) => { r.portfolio.sections.role_scope.status = "draft"; });
+  validateBundle(bundle);
+});
+
+test("missing sections, inconsistent status, unknown provenance and executable links are refused at bundle import", () => {
   for (const corrupt of [
     (p) => delete p.sections.reflection,
-    (p) => { p.sections.role_scope.status = "draft"; },
+    (p) => { p.sections.role_scope.status = "needs_input"; },
     (p) => { p.sections.role_scope.source_refs = ["/Users/private/notes.md"]; },
     (p) => { p.sections.links.fields.resources = "javascript:alert(1)"; },
   ]) {

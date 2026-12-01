@@ -1,0 +1,115 @@
+{
+  "slug": "herculean",
+  "name": "Herculean",
+  "summary": "A compliance-first product and evaluation platform: a Rust CLI that checks PostgreSQL database setups against SOC 2 privacy and security criteria, with a managed platform in development.",
+  "tags": [
+    "Compliance",
+    "PostgreSQL",
+    "Rust",
+    "SOC 2",
+    "Evaluation"
+  ],
+  "description": "Herculean checks whether a database setup meets SOC 2 privacy and security criteria: where personal data lives, how it gets deleted, who can access it and what changed. It pairs an open-core Rust command-line tool with a PostgreSQL-backed managed platform in development.\n\n- Built a Rust command-line tool that evaluates PostgreSQL setups against SOC 2 privacy and security criteria.\n- Shaped the managed-platform MVP spec; an agent build factory delivered its first five tickets with 17 workspace tests passing against real PostgreSQL.\n- Had four different AI models review the design independently, then turned their findings into the next round of fixes.\n- Kept release human-gated: it ships only after every compliance mapping is verified by an auditor, not on passing tests alone.",
+  "media": [],
+  "part_of": null,
+  "approved_at": "2026-11-30T00:00:00Z",
+  "portfolio": {
+    "schema_version": "1.0.0",
+    "sections": {
+      "overview": {
+        "fields": {
+          "name": "Herculean",
+          "description": "A compliance-first product and evaluation platform: a Rust CLI that checks PostgreSQL database setups against SOC 2 privacy and security criteria, with a managed platform in development.",
+          "demo_or_image": "https://github.com/Herculean-io/herculean"
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:herculean"
+        ],
+        "missing_fields": []
+      },
+      "problem_audience": {
+        "fields": {
+          "audience": "Teams building software quickly, often with AI, who still need proof of SOC 2 compliance.",
+          "problem": "Compliance evidence lags behind fast-moving, AI-built software, and gaps surface late in audits.",
+          "goal": "Continuous, automated checks that show where a database stands against SOC 2 criteria."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:herculean"
+        ],
+        "missing_fields": []
+      },
+      "role_scope": {
+        "fields": {
+          "ownership": "Product direction, spec, architecture and build of the CLI and platform MVP.",
+          "team": "Solo project, built with an AI agent factory.",
+          "timeline": "2026 to present; working toward v0.2.0."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:herculean"
+        ],
+        "missing_fields": []
+      },
+      "approach_decisions": {
+        "fields": {
+          "approach": "Map SOC 2 criteria to concrete database checks, run them from a CLI, and grow into a managed platform where each customer gets an isolated cloud account.",
+          "tools": "Rust, PostgreSQL, AWS Signature Version 4 signing, multi-model design review, an agent build factory.",
+          "decisions": "Release is human-gated on auditor-verified mappings.\nEach paying customer gets an isolated cloud account; free trials use test data only.\nSecurity issues are opened and tracked before any real tenant exists."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:herculean"
+        ],
+        "missing_fields": []
+      },
+      "challenges_solutions": {
+        "fields": {
+          "challenge": "Passing tests does not prove compliance.",
+          "solution": "Auditor verification of every mapping before release.",
+          "tradeoff": "Slower releases, in exchange for claims customers can rely on."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:herculean"
+        ],
+        "missing_fields": []
+      },
+      "outcome_evidence": {
+        "fields": {
+          "result": "An open-core CLI and a local platform MVP with 17 workspace tests passing against real PostgreSQL.",
+          "evidence": "Public CLI repository, multi-model design reviews and the MVP test suite.",
+          "limitations": "The managed platform is in development and not yet deployed."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:herculean"
+        ],
+        "missing_fields": []
+      },
+      "reflection": {
+        "fields": {
+          "learned": "Compliance tools earn trust through what they refuse to claim.",
+          "next_steps": "Auditor review of mappings and a hosted platform deployment."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:herculean"
+        ],
+        "missing_fields": []
+      },
+      "links": {
+        "fields": {
+          "resources": "https://github.com/Herculean-io/herculean"
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:herculean"
+        ],
+        "missing_fields": []
+      }
+    }
+  },
+  "source_hash": "ffbb3645c1ab7e61"
+}

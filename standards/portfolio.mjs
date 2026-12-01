@@ -18,7 +18,7 @@ export function publicUrl(value) {
   } catch { return false; }
 }
 const object = (v) => v && typeof v === "object" && !Array.isArray(v);
-export function portfolioError(p, { allowDraft = false } = {}) {
+export function portfolioError(p) {
   if (!object(p) || p.schema_version !== standard.standard_version || !object(p.sections)) return "unsupported portfolio standard";
   if (Object.keys(p).some((k) => !["schema_version", "sections"].includes(k)) || Object.keys(p.sections).length !== 8) return "portfolio must contain exactly eight sections";
   for (const d of standard.sections) {
@@ -35,8 +35,9 @@ export function portfolioError(p, { allowDraft = false } = {}) {
     }
     const missing = Object.keys(s.fields).filter((k) => !s.fields[k].trim()).sort();
     if (JSON.stringify([...s.missing_fields].sort()) !== JSON.stringify(missing)) return "inconsistent missing fields in " + d.key;
-    const allowed = missing.length ? ["needs_input"] : allowDraft ? ["draft", "reviewed"] : ["reviewed"];
-    if (!allowed.includes(s.status)) return "unreviewed or inconsistent section " + d.key;
+    // Jason-entered claims are first-class content: a complete section ships as draft or reviewed.
+    const allowed = missing.length ? ["needs_input"] : ["draft", "reviewed"];
+    if (!allowed.includes(s.status)) return "inconsistent section status " + d.key;
     if (s.source_refs.some((r) => typeof r !== "string" || !/^(note|author|approved):[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r))) return "invalid source reference";
     if (Object.values(s.fields).some((v) => v.trim()) && !s.source_refs.length) return "source references required in " + d.key;
   }

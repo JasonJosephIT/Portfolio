@@ -1,0 +1,115 @@
+{
+  "slug": "holsons-produce",
+  "name": "Holson's Produce: Client Ops Platform",
+  "summary": "Client technology consulting on retainer: a private ordering portal, purchasing tools, holsons.com and an offline-first in-store kiosk for an independent Caribbean market in Orlando.",
+  "tags": [
+    "Client consulting",
+    "Offline-first",
+    "PostgreSQL",
+    "Kiosk",
+    "AI-assisted ops"
+  ],
+  "description": "I work directly with the owner of an independent Caribbean meat, seafood and produce market as an Independent Technology Consultant on retainer. I turned how the store actually sells into software: a restaurant ordering portal, purchasing tools, a public site and an in-store kiosk that keeps working when the internet doesn't.\n\n- Led discovery with the owner, then designed and delivered a private-link ordering portal and purchasing tools that help manage weekly supply to 3 partner restaurants, about $5,000 a week.\n- Designed an offline-first kiosk and staff queue on the store's own computer, so customer check-in survives internet outages; the kiosk collects details only and the clerk keeps every money decision.\n- Launched holsons.com with wholesale ordering and restaurant account requests, and shipped every release test-first: the November 2026 release gate passed 808 unit and integration tests and 15 of 15 store end-to-end tests.\n- Used AI only where judgment helps (matching renamed products) and plain tested code for every total, and recorded every settled decision in ten architecture decision records.",
+  "media": [],
+  "part_of": null,
+  "approved_at": "2026-11-30T00:00:00Z",
+  "portfolio": {
+    "schema_version": "1.0.0",
+    "sections": {
+      "overview": {
+        "fields": {
+          "name": "Holson's Produce: Client Ops Platform",
+          "description": "Client technology consulting on retainer: a private ordering portal, purchasing tools, holsons.com and an offline-first in-store kiosk for an independent Caribbean market in Orlando.",
+          "demo_or_image": "https://holsons.com"
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:holsons-produce"
+        ],
+        "missing_fields": []
+      },
+      "problem_audience": {
+        "fields": {
+          "audience": "The owner and staff of an independent Caribbean market, its partner restaurants, and wholesale customers.",
+          "problem": "The store needed dependable ordering for its partner restaurants, purchasing tools, a public site, and in-store check-in that would not depend on its internet connection.",
+          "goal": "Give the store dependable ordering, purchasing and check-in tools that match how it already sells, without moving money decisions away from staff."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:holsons-produce"
+        ],
+        "missing_fields": []
+      },
+      "role_scope": {
+        "fields": {
+          "ownership": "Independent Technology Consultant on retainer, working directly with the owner: discovery, product design, architecture, build, testing and rollout.",
+          "team": "Solo consultant, working with the owner and store staff.",
+          "timeline": "July 2026 to present. Ordering portal live since September 24, 2026; holsons.com live since September 27, 2026."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:holsons-produce"
+        ],
+        "missing_fields": []
+      },
+      "approach_decisions": {
+        "fields": {
+          "approach": "Discovery first: I turned the owner's selling rules (units, pack sizes, restaurant and wholesale pricing, payment methods) into software, confirming each rule with the owner before building it.",
+          "tools": "TypeScript, PostgreSQL, an embedded PGlite database for the kiosk, a Windows startup task, Tailscale remote access, GitHub Actions CI, unit, integration and end-to-end tests.",
+          "decisions": "The kiosk runs on the store's own computer, chosen over cloud or hybrid setups, so check-in works offline.\nThe kiosk is intake-only: it never prices, takes payment or checks ID.\nAI is used only for judgment calls like matching renamed products; every total is plain tested code, with spending limits on image generation enforced in code."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:holsons-produce"
+        ],
+        "missing_fields": []
+      },
+      "challenges_solutions": {
+        "fields": {
+          "challenge": "The hosting platform's built-in rate limit looked configured but never actually enforced.",
+          "solution": "Moved rate limiting into the database, then confirmed it worked in production.",
+          "tradeoff": "A little more database load, in exchange for a limit that provably works."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:holsons-produce"
+        ],
+        "missing_fields": []
+      },
+      "outcome_evidence": {
+        "fields": {
+          "result": "A live ordering portal and public site, purchasing tools that help manage about $5,000 a week of supply to 3 partner restaurants, and an offline-first kiosk.",
+          "evidence": "The November 11, 2026 release gate passed 808 unit and integration tests and 15 of 15 store end-to-end tests, followed by a rehearsal on the store's computer over SSH outside store hours.",
+          "limitations": "One store and one owner; the system has not yet run across multiple locations."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:holsons-produce"
+        ],
+        "missing_fields": []
+      },
+      "reflection": {
+        "fields": {
+          "learned": "Writing down every decision with its trade-offs (ten ADRs) keeps a small client's system from depending on one person's memory.",
+          "next_steps": "Go-to-market work for Bel Voyage, a travel brand for the store's Haitian-speaking community, with referral QR codes for partner agencies."
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:holsons-produce"
+        ],
+        "missing_fields": []
+      },
+      "links": {
+        "fields": {
+          "resources": "https://holsons.com"
+        },
+        "status": "reviewed",
+        "source_refs": [
+          "author:holsons-produce"
+        ],
+        "missing_fields": []
+      }
+    }
+  },
+  "source_hash": "683783ca694c7c66"
+}

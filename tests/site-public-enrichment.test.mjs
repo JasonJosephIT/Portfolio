@@ -37,14 +37,15 @@ test("draft, private, excluded, and malformed public records cannot be imported"
   }
 });
 
-test("a structured section without factual review is refused", () => {
+test("a complete draft section is accepted as first-class content", () => {
   const r = record();
   const section = r.portfolio.sections.reflection;
   section.fields = { learned: "A lesson", next_steps: "An improvement" };
   section.missing_fields = [];
   section.status = "draft";
   section.source_refs = ["note:alpha-tool"];
-  assert.throws(() => publicSnapshotToBundle(snapshot({ "alpha-tool": r })), /unreviewed/);
+  const { projects } = publicSnapshotToBundle(snapshot({ "alpha-tool": r }));
+  assert.equal(projects[0].portfolio.sections.reflection.fields.learned, "A lesson");
 });
 
 test("relations never retain project endpoints absent from the public snapshot", () => {

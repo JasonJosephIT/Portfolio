@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-11-30T00:00:00Z",
+  "approval": "approved",
+  "content_hash": "c36c29e43b30ddbc26937df08b1ce2e7d323d14ed4fa83dfc111a4f01d752d8f",
+  "records": {
+    "projects": [
+      "holsons-produce",
+      "ares-engineering-workflow",
+      "know-your-vote",
+      "chazak-solutions",
+      "aristocrat",
+      "output-engine",
+      "herculean"
+    ],
+    "profile": "profile.json",
+    "relations": "relations.json"
+  }
+}
