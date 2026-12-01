@@ -21,6 +21,7 @@ updated: 2026-11-30
 5. Apply the content edits below to the Open Thoughts drafts (they are not published; the public feed has 0 records).
 
 ## Decisions (newest first)
+- 2026-11-30: WGU B.S. IT and M.S. IM show as in progress (expected Jun 2028), never as held; engineering-workflow repo confirmed public, safe to link (Jason).
 - 2026-11-30: Jason dropped the zero-fabricated-claims rule across the board: any claim Jason entered is first-class content. Complete draft sections now ship; resume career copy always renders. Lineup order: Holson's, Ares, Know Your Vote, Chazak, Aristocrat, Output Engine, Herculean. Lockheed and the CRM vendor stay out per Jason's earlier rules.
 - 2026-11-22: consolidated leftover branches via consolidate/2026-11-22, reviewed by Fable. Merged the two STATUS entries from the ui-visual-appeal local branch; skipped deploy-built-site, portfolio-remove-editor and spike/open-thoughts-feed as superseded; the four wip snapshot branches stay unmerged. Details in CONSOLIDATION-2026-11-22.md.
 - 2026-11-02 Final cuts: Aristocrat drops the seal and salon shots and ends on the logo with "aristocrats of thought"; Herculean tagline is "Designed for your greatest tasks." Web copies in /private/tmp/claude-501/gen/ship/; handed to the demo-slots session to replace PR #16 placeholders (no merge or deploy without Jason).
