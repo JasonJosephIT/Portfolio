@@ -93,12 +93,38 @@
   ],
   "contact_links": [
     {
+      "label": "jasonjosephit@gmail.com",
+      "url": "mailto:jasonjosephit@gmail.com"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/jasonjosephit/"
+    },
+    {
       "label": "GitHub",
       "url": "https://github.com/JasonJosephIT"
     },
     {
       "label": "Portfolio",
       "url": "/tech"
+    }
+  ],
+  "skill_groups": [
+    {
+      "label": "Consulting & delivery",
+      "skills": ["Solutions engineering", "Technical consulting", "Client discovery", "Test-driven development", "IT operations"]
+    },
+    {
+      "label": "Applied AI",
+      "skills": ["Applied AI / LLM systems", "Multi-agent orchestration", "LLM evaluation", "MCP"]
+    },
+    {
+      "label": "Languages & data",
+      "skills": ["TypeScript", "Python", "PostgreSQL", "Rust"]
+    },
+    {
+      "label": "Cloud",
+      "skills": ["Azure", "Cloudflare"]
     }
   ],
   "community": [

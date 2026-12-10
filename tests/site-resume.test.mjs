@@ -36,6 +36,26 @@ test("Jason-entered career copy renders in production with dates, education and 
   assert.ok(!html.includes(resume.source));
 });
 
+test("resume groups bundle skills, puts unlisted skills under More, and lists interests", () => {
+  const html = page(production, "resume/index.html");
+  const skills = html.slice(html.indexOf('id="skills"'), html.indexOf('id="interests"'));
+  // Fixture skills: "python" matches the Languages & data group case-insensitively; "sql" is in no group.
+  assert.match(skills, /<h3[^>]*>Languages &amp; data<\/h3>\s*<ul[^>]*><li[^>]*>python<\/li><\/ul>/);
+  assert.match(skills, /<h3[^>]*>More<\/h3>\s*<ul[^>]*><li[^>]*>sql<\/li><\/ul>/);
+  assert.doesNotMatch(skills, /<h3[^>]*>Cloud<\/h3>/, "empty groups are hidden");
+  assert.match(html, /id="interests"[\s\S]*<li[^>]*>maps<\/li>/);
+});
+
+test("resume contact card shows email and LinkedIn, and the nav reaches every section", () => {
+  const html = page(production, "resume/index.html");
+  assert.match(html, /href="mailto:jasonjosephit@gmail\.com"[^>]*>jasonjosephit@gmail\.com<\/a>/);
+  assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/jasonjosephit\/"[^>]*>LinkedIn<\/a>/);
+  for (const id of ["experience", "selected-projects", "community", "skills", "education"]) {
+    assert.match(html, new RegExp(`href="#${id}"`), `nav link to #${id}`);
+    assert.match(html, new RegExp(`id="${id}"`), `section #${id}`);
+  }
+});
+
 test("resume is discoverable from tech and marks the correct navigation destination", () => {
   const resumeHtml = page(production, "resume/index.html");
   assert.match(resumeHtml, /aria-label="Resume navigation"/);
