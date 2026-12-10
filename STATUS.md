@@ -2,13 +2,13 @@
 status: active
 progress: real 7-project lineup and resume sync in PR (feat/marketable-portfolio-sync); project demo videos pending
 next_date: 2026-11-03
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 # Portfolio status
 
 ## Now
-- 2026-12-09: Resume page gaps closed on branch `ao/game-assets/resume-sections` (local, not pushed): grouped skills, Interests section, Community and Skills nav links, email and LinkedIn in the contact card.
+- 2026-12-09: Resume page gaps closed on branch `ao/game-assets/resume-sections` (pushed 2026-12-10, no PR yet): grouped skills, Interests section, Community and Skills nav links, email and LinkedIn in the contact card.
 - 2026-11-30: feat/marketable-portfolio-sync adds the tracked curated bundle `content/curated/` (7 real projects, hiring-manager order) used whenever the Open Thoughts pull has no projects, removes the reviewed-only gates, and syncs the resume.
 - PRs #14 (explorer + enrichment + design pass), #16 (demo-video slot per project) and #15 (bay backdrop) are merged to main; PR #12 merged and PR #13 closed. The 16 chat tests still cannot run locally (Playwright cache lacks chromium_headless_shell-1234); they pass in CI.
 - Herculean demo draft (30 s, voiced) done 2026-11-02 at /private/tmp/claude-501/gen/herculean-demo-draft.mp4; shots 2, 3, 5 are still pans because the Comfy spend gate ($10 default) ran out.
