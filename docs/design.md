@@ -1,22 +1,25 @@
 ---
 name: Jason Joseph, single page
-description: A calm, warm single-page portfolio. Ivory Buff tan paper, Olive Green sage, Slate ink, one Raw Sienna accent. Each project gets its own scroll scene.
-source: "Sanzo Wada, A Dictionary of Color Combinations, combination #243 (Raw Sienna, Ivory Buff, Olive Green, Slate Color)"
+description: A quiet black-and-white single-page portfolio, toned like an old silver-gelatin print. Charcoal, graphite, ash, fog and silver; a book-cover hero; one scroll chapter per project.
+source: "Measured from Jason's reference photograph (2026-12-31): six neutral tones, zero saturation; silver #cecece ground, charcoal #242424 text (9.86:1)."
 colors:
-  primary: "#6b7140"
-  secondary: "#ebd3a2"
-  accent: "#bb7125"
-  bg: "#f5ecd7"
-  surface: "#ebd3a2"
-  surface-sage: "#dfe0c8"
-  text: "#34454c"
-  text-muted: "#5d6a6c"
-  sage: "#6b7140"
-  sage-soft: "#a9ad86"
-  sienna: "#bb7125"
-  sienna-ink: "#8a4f16"
-  slate: "#34454c"
-  hairline: "rgba(52, 69, 76, 0.10)"
+  primary: "#242424"
+  secondary: "#cecece"
+  accent: "#5e5e5e"
+  bg: "#cecece"
+  surface: "#aaaaaa"
+  surface-dark: "#242424"
+  text: "#242424"
+  text-muted: "#474747"
+  text-on-dark: "#cecece"
+  text-on-dark-muted: "#aaaaaa"
+  charcoal: "#242424"
+  graphite: "#5e5e5e"
+  ash: "#7c7c7c"
+  pewter: "#919191"
+  fog: "#aaaaaa"
+  silver: "#cecece"
+  hairline: "rgba(36, 36, 36, 0.12)"
 typography:
   display:
     fontFamily: "Fraunces, Georgia, serif"
@@ -56,21 +59,24 @@ spacing:
 
 ## Overview
 
-One page that says, plainly, what Jason builds, why, how far along each project is, and where to see it. Warm and quiet, like good paper: tan ground, sage as the main colour, slate for words, Raw Sienna used once per view at most (the main link or the stage marker). Archetype: Sage (calm authority, earned by real evidence).
+One page that says, plainly, what Jason builds, why, how far along each project is, and where to see it. Toned like an old black-and-white photograph: no hue at all, only the six tones measured from Jason's reference photo. The hero is a book cover: a portrait-format cover frame holding Jason's own cover picture (supplied by Jason), with his name and headline set like a book title. Archetype: Sage (calm authority, earned by real evidence).
 
 ## Colours
 
+Six tones from the reference photo, zero saturation. No accent hue: emphasis comes from contrast, weight and scale.
+
 | Role | Hex | Use |
 |---|---|---|
-| bg | #f5ecd7 | Page ground, a light tint of Ivory Buff |
-| surface | #ebd3a2 | Ivory Buff panels and cards |
-| surface-sage | #dfe0c8 | Alternate panel, a pale sage |
-| primary / sage | #6b7140 | Olive Green: headings accents, rules, active states, project numbers |
-| sage-soft | #a9ad86 | Decorative fills only, never text |
-| accent / sienna | #bb7125 | Raw Sienna: one accent per view (stage badge or main link), large text only |
-| sienna-ink | #8a4f16 | Sienna for small text links (passes AA on bg) |
-| text / slate | #34454c | All body text and headings |
-| text-muted | #5d6a6c | Secondary text |
+| silver / bg | #cecece | Light ground (the photo's background) |
+| fog / surface | #aaaaaa | Light panels, rules on dark |
+| pewter | #919191 | Decorative fills, large numerals on light |
+| ash | #7c7c7c | Decorative only, never small text |
+| graphite / accent | #5e5e5e | Rules, progress rail, large labels |
+| charcoal / text | #242424 | Text on light; ground of dark chapters |
+| text-muted | #474747 | Secondary small text on silver (AA) |
+| text-on-dark | #cecece | Text on charcoal; #aaaaaa for secondary |
+
+Chapters alternate light (silver) and dark (charcoal), like a contact sheet.
 
 ## Typography
 
