@@ -1,0 +1,3923 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jason Joseph — Solutions Engineer &amp; Technical Consultant</title>
+  <meta name="description" content="Solutions engineer and technical consultant who ships applied AI systems for real businesses.">
+  <meta name="theme-color" content="#cecece">
+  <meta property="og:title" content="Jason Joseph — Solutions Engineer &amp; Technical Consultant">
+  <meta property="og:description" content="Solutions engineer and technical consultant who ships applied AI systems for real businesses.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jasonjoseph.info">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23242424'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='14' fill='%23cecece'%3EJJ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <script>
+    document.documentElement.classList.add('js');
+  </script>
+  <style>
+    /* =========================================================================
+       Jason Joseph — Candidate 1: Chapters (v2)
+       Palette: Monochrome silver-gelatin (6 tones + AA muted ink, zero hue)
+       Silver #cecece, Fog #aaaaaa, Pewter #919191, Ash #7c7c7c,
+       Graphite #5e5e5e, Muted #474747, Charcoal #242424
+       Typography: Fraunces + Instrument Sans
+       Spacing: Strict 4/8px scale
+       ========================================================================= */
+
+    :root {
+      /* Six reference tones + AA muted ink */
+      --silver: #cecece;
+      --fog: #aaaaaa;
+      --pewter: #919191;
+      --ash: #7c7c7c;
+      --graphite: #5e5e5e;
+      --muted-on-silver: #474747;
+      --charcoal: #242424;
+
+      /* Semantic defaults (light / silver ground) */
+      --bg: var(--silver);
+      --surface: var(--fog);
+      --surface-dark: var(--charcoal);
+      --text: var(--charcoal);
+      --text-muted: var(--muted-on-silver);
+      --text-on-dark: var(--silver);
+      --text-on-dark-muted: var(--fog);
+      --hairline: rgba(36, 36, 36, 0.16);
+      --hairline-strong: rgba(36, 36, 36, 0.32);
+      --hairline-dark: rgba(206, 206, 206, 0.22);
+      --hairline-dark-strong: rgba(206, 206, 206, 0.38);
+
+      /* Typography */
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+
+      /* Strict 4/8px spacing & architectural radii */
+      --space-1: 0.25rem;  /* 4px */
+      --space-2: 0.5rem;   /* 8px */
+      --space-3: 0.75rem;  /* 12px */
+      --space-4: 1rem;     /* 16px */
+      --space-5: 1.25rem;  /* 20px */
+      --space-6: 1.5rem;   /* 24px */
+      --space-8: 2rem;     /* 32px */
+      --space-10: 2.5rem;  /* 40px */
+      --space-12: 3rem;    /* 48px */
+      --space-16: 4rem;    /* 64px */
+      --space-20: 5rem;    /* 80px */
+      --space-24: 6rem;    /* 96px */
+
+      --radius-xs: 2px;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+      --max-w: 80rem;
+      --header-h: 3.5rem; /* 56px mobile */
+
+      /* Motion curves (house curves, calm, non-bouncing) */
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    @media (min-width: 768px) {
+      :root {
+        --header-h: 4rem; /* 64px desktop */
+      }
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1.0625rem; /* 17px */
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, dl, dd, figure {
+      margin: 0;
+    }
+
+    ul, ol {
+      padding: 0;
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    ::selection {
+      background: var(--charcoal);
+      color: var(--silver);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--charcoal);
+      outline-offset: 3px;
+      border-radius: var(--radius-xs);
+    }
+
+    [data-surface="dark"] :focus-visible,
+    .site-header[data-theme="dark"] :focus-visible {
+      outline-color: var(--silver);
+    }
+
+    [data-surface="dark"] ::selection {
+      background: var(--silver);
+      color: var(--charcoal);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+
+    p, li, dd {
+      text-wrap: pretty;
+    }
+
+    .tnum {
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: var(--space-3);
+      left: var(--space-3);
+      z-index: 100;
+      min-height: 2.75rem; /* 44px */
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-2) var(--space-4);
+      background: var(--charcoal);
+      color: var(--silver);
+      border: 1px solid var(--silver);
+      border-radius: var(--radius-xs);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transform: translateY(-180%);
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    /* Non-sticky section anchor offset (sticky .chapter keeps 0) */
+    #projects,
+    #about,
+    #contact {
+      scroll-margin-top: calc(var(--header-h) + var(--space-4));
+    }
+
+    /* =========================================================================
+       Tactile Micro-interactions (.roll, .action-btn)
+       Strictly <= 240ms, translateY/clip-path wipes, hover-gated
+       ========================================================================= */
+    .roll {
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+
+    .roll-a,
+    .roll-b {
+      display: block;
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .roll-b {
+      position: absolute;
+      inset: 0;
+      font-style: italic;
+      transform: translateY(115%);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      a:hover .roll-a,
+      button:hover .roll-a {
+        transform: translateY(-115%);
+      }
+      a:hover .roll-b,
+      button:hover .roll-b {
+        transform: translateY(0);
+      }
+    }
+
+    a:focus-visible .roll-a,
+    button:focus-visible .roll-a {
+      transform: translateY(-115%);
+    }
+
+    a:focus-visible .roll-b,
+    button:focus-visible .roll-b {
+      transform: translateY(0);
+    }
+
+    /* Archival rectangular button with translateY inversion wipe */
+    .action-btn {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 2.75rem; /* 44px */
+      padding: var(--space-2) var(--space-5);
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--btn-border, var(--charcoal));
+      background: var(--btn-bg, transparent);
+      color: var(--btn-fg, var(--charcoal));
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.25;
+      transition:
+        color 200ms var(--ease-out),
+        border-color 200ms var(--ease-out),
+        transform 150ms var(--ease-out);
+    }
+
+    .action-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--btn-fill, var(--charcoal));
+      transform: translateY(102%);
+      transition: transform 240ms var(--ease-out);
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .action-btn:hover {
+        color: var(--btn-hover-fg, var(--silver));
+      }
+      .action-btn:hover::before {
+        transform: translateY(0);
+      }
+    }
+
+    .action-btn:focus-visible {
+      color: var(--btn-hover-fg, var(--silver));
+    }
+
+    .action-btn:focus-visible::before {
+      transform: translateY(0);
+    }
+
+    /* Primary solid inverted button on light ground */
+    .action-btn--primary {
+      --btn-bg: var(--charcoal);
+      --btn-fg: var(--silver);
+      --btn-border: var(--charcoal);
+      --btn-fill: var(--muted-on-silver);
+      --btn-hover-fg: var(--silver);
+    }
+
+    /* Secondary outline button on light ground */
+    .action-btn--outline {
+      --btn-bg: transparent;
+      --btn-fg: var(--charcoal);
+      --btn-border: var(--charcoal);
+      --btn-fill: var(--charcoal);
+      --btn-hover-fg: var(--silver);
+    }
+
+    /* Inverted variants inside dark chapters */
+    [data-surface="dark"] .action-btn--primary {
+      --btn-bg: var(--silver);
+      --btn-fg: var(--charcoal);
+      --btn-border: var(--silver);
+      --btn-fill: var(--fog);
+      --btn-hover-fg: var(--charcoal);
+    }
+
+    [data-surface="dark"] .action-btn--outline {
+      --btn-bg: transparent;
+      --btn-fg: var(--silver);
+      --btn-border: var(--silver);
+      --btn-fill: var(--silver);
+      --btn-hover-fg: var(--charcoal);
+    }
+
+    /* =========================================================================
+       1. Fixed Minimal Header (Adapts to Light / Dark Chapters)
+       ========================================================================= */
+    .site-header {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 50;
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      background-color: var(--silver);
+      color: var(--charcoal);
+      border-bottom: 1px solid var(--hairline);
+      transition:
+        background-color 200ms var(--ease-out),
+        color 200ms var(--ease-out),
+        border-color 200ms var(--ease-out);
+    }
+
+    .site-header[data-theme="dark"] {
+      background-color: var(--charcoal);
+      color: var(--silver);
+      border-bottom-color: var(--hairline-dark);
+    }
+
+    .site-header__inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem; /* 44px */
+      font-family: var(--font-display);
+      font-size: clamp(1.125rem, 2vw, 1.375rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    @media (min-width: 768px) {
+      .site-nav {
+        gap: var(--space-4);
+      }
+    }
+
+    .site-nav__link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem; /* 44px */
+      min-width: 2.75rem;
+      padding-inline: var(--space-3);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: inherit;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .site-nav__link::after {
+      content: "";
+      position: absolute;
+      left: var(--space-3);
+      right: var(--space-3);
+      bottom: var(--space-2);
+      height: 1px;
+      background: currentColor;
+      clip-path: inset(0 100% 0 0);
+      transition: clip-path 200ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .site-nav__link:hover::after {
+        clip-path: inset(0 0 0 0);
+      }
+    }
+
+    .site-nav__link:focus-visible::after {
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* =========================================================================
+       2. Book-Cover Hero (Silver ground + 2:3 Portrait Monograph Cover)
+       ========================================================================= */
+    .hero {
+      position: relative;
+      background-color: var(--silver);
+      color: var(--charcoal);
+      padding-top: calc(var(--header-h) + var(--space-6));
+      padding-bottom: var(--space-10);
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero {
+        padding-top: calc(var(--header-h) + var(--space-8));
+        padding-bottom: var(--space-12);
+      }
+    }
+
+    .hero__inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-8);
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .hero__inner {
+        grid-template-columns: minmax(0, 23.5rem) minmax(0, 1fr);
+        gap: clamp(2.5rem, 6vw, 5.5rem);
+      }
+    }
+
+    /* =========================================================================
+       Book-cover page: the whole page is the cover. Charcoal ground top to
+       bottom, the cover art fills the first screen, and the energy lines
+       (.energy-lines, drawn by script) continue down behind every section.
+       ========================================================================= */
+    html,
+    body {
+      background-color: var(--charcoal);
+    }
+
+    body {
+      position: relative;
+    }
+
+    /* Light sections keep their rules but swap the tone scale, so they read dark */
+    .surface-flip {
+      --silver: #242424;
+      --charcoal: #cecece;
+      --fog: #474747;
+      --muted-on-silver: #aaaaaa;
+      --pewter: #5e5e5e;
+      --graphite: #919191;
+      --hairline: rgba(206, 206, 206, 0.16);
+      --hairline-strong: rgba(206, 206, 206, 0.32);
+    }
+
+    /* Transparent grounds let the energy lines show through; cards stay opaque */
+    main > section,
+    .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero,
+    .contents-strip,
+    .about,
+    .site-footer {
+      background: transparent !important;
+    }
+
+    .energy-lines {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    /* One canvas, a little taller than the screen, moved down the page as the reader scrolls */
+    .energy-lines canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: block;
+      width: 100%;
+    }
+
+    /* Cover hero */
+    .hero {
+      display: block;
+      min-height: 0;
+      padding-top: var(--header-h);
+      padding-bottom: var(--space-12);
+    }
+
+    .hero-banner {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+      height: calc(100svh - var(--header-h));
+      min-height: 32rem;
+      overflow: hidden;
+      color: #cecece;
+    }
+
+    /* Phones: the art fills the lower 70% so the title gets its own band at the top */
+    .hero-banner__art {
+      position: absolute;
+      inset: auto 0 0 0;
+      width: 100%;
+      height: 70%;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: grayscale(100%) contrast(1.06);
+      /* The art fades out over its last stretch, where the drawn lines take over */
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 150px), transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 calc(100% - 150px), transparent 100%);
+    }
+
+    @media (max-width: 859px) and (max-height: 720px) {
+      .hero-banner__art {
+        height: 60%;
+      }
+    }
+
+    .hero-banner__text {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: var(--space-10) var(--gutter) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .hero-banner__title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 13vw, 4.5rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: #cecece;
+    }
+
+    .hero-banner__rule {
+      width: var(--space-12);
+      height: 1px;
+      background: #aaaaaa;
+    }
+
+    .hero-banner__subtitle {
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: #cecece;
+      max-width: 22rem;
+      text-shadow: 0 1px 2px rgba(36, 36, 36, 0.85), 0 0 8px rgba(36, 36, 36, 0.6);
+    }
+
+    .hero__inner {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: var(--space-12);
+    }
+
+    @media (min-width: 860px) {
+      .hero {
+        padding-bottom: var(--space-16);
+      }
+
+      .hero-banner {
+        align-items: center;
+        height: min(calc(100svh - var(--header-h)), 60vw);
+        min-height: 30rem;
+      }
+
+      .hero-banner__art {
+        inset: 0;
+        height: 100%;
+        object-fit: cover;
+        object-position: 70% center;
+      }
+
+      .hero-banner__text {
+        width: min(36%, 30rem);
+        padding: 0;
+        margin-left: max(var(--gutter), calc((100% - var(--max-w)) / 2 + var(--gutter)));
+        gap: var(--space-6);
+      }
+
+      .hero-banner__title {
+        font-size: clamp(3.5rem, 6.4vw, 6.5rem);
+      }
+
+      .hero-banner__rule {
+        width: var(--space-16);
+      }
+
+      .hero-banner__subtitle {
+        font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+        max-width: 26rem;
+      }
+
+      .hero__inner {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: var(--space-16);
+      }
+
+      .hero .hero__editorial {
+        max-width: 56rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-banner__art {
+        animation: bannerArtIn 900ms var(--ease-out) both;
+      }
+      .hero-banner__text {
+        animation: bannerTextIn 700ms 150ms var(--ease-out) both;
+      }
+      @keyframes bannerArtIn {
+        from { opacity: 0; transform: scale(1.03); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes bannerTextIn {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: none; }
+      }
+    }
+
+    /* Portrait 2:3 Book-Cover Frame */
+    .book-cover-wrap {
+      width: 100%;
+      max-width: 24rem;
+      margin-inline: auto;
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    @media (min-width: 860px) {
+      .book-cover-wrap {
+        width: min(100%, clamp(17rem, 42vh, 23.5rem));
+        margin-inline: 0;
+      }
+    }
+
+    .book-cover {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      background:
+        linear-gradient(
+          180deg,
+          var(--charcoal) 0%,
+          var(--charcoal) 28%,
+          var(--muted-on-silver) 52%,
+          var(--graphite) 64%,
+          var(--charcoal) 84%,
+          var(--charcoal) 100%
+        );
+      color: var(--silver);
+      border: 1px solid var(--charcoal);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: var(--space-6) var(--space-6) var(--space-6) var(--space-8);
+      box-shadow:
+        inset 8px 0 0 0 rgba(206, 206, 206, 0.06),
+        inset 9px 0 0 0 rgba(206, 206, 206, 0.2),
+        0 16px 40px -12px rgba(36, 36, 36, 0.34);
+    }
+
+    @media (min-width: 860px) {
+      .book-cover {
+        padding: var(--space-8) var(--space-6) var(--space-6) var(--space-8);
+      }
+    }
+
+    /* Subtle darkroom matte frame inside the cover */
+    .book-cover__matte {
+      position: absolute;
+      inset: var(--space-3) var(--space-3) var(--space-3) var(--space-5);
+      border: 1px solid rgba(206, 206, 206, 0.18);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Cover art: Jason's transparent line-art sketch (cover-800/1600.webp, png fallback); the charcoal gradient shows through */
+    .cover-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      filter: grayscale(100%) contrast(1.06);
+      z-index: 1;
+      display: block;
+    }
+
+    /* Scrim keeps the title and subtitle AA over the art (measured: subtitle 6.3:1 at p95) while the energy lines stay visible */
+    .book-cover__scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          180deg,
+          rgba(36, 36, 36, 0.84) 0%,
+          rgba(36, 36, 36, 0.24) 36%,
+          rgba(36, 36, 36, 0.10) 58%,
+          rgba(36, 36, 36, 0.70) 82%,
+          rgba(36, 36, 36, 0.88) 100%
+        );
+    }
+
+    .book-cover__top,
+    .book-cover__bottom {
+      position: relative;
+      z-index: 3;
+    }
+
+    .book-cover__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 5.2vw, 4.25rem);
+      font-weight: 500;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      color: var(--silver);
+    }
+
+    .book-cover__rule {
+      width: var(--space-10);
+      height: 1px;
+      background: var(--fog);
+      margin-top: var(--space-4);
+    }
+
+    .book-cover__subtitle {
+      font-family: var(--font-body);
+      font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--silver);
+      margin-bottom: var(--space-4);
+      text-shadow: 0 1px 2px rgba(36, 36, 36, 0.85), 0 0 8px rgba(36, 36, 36, 0.6);
+    }
+
+    .book-cover__imprint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding-top: var(--space-3);
+      border-top: 1px solid rgba(206, 206, 206, 0.28);
+      font-size: 0.8125rem; /* 13px */
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--fog);
+    }
+
+    /* Companion Editorial Column beside the book cover */
+    .hero__editorial {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      max-width: 36rem;
+    }
+
+    .hero__statement {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.6vw, 3rem);
+      font-weight: 450;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--charcoal);
+    }
+
+    .hero__bio {
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--muted-on-silver);
+      max-width: 48ch;
+    }
+
+    .hero__meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+      padding-block: var(--space-5);
+      border-top: 1px solid var(--hairline-strong);
+      border-bottom: 1px solid var(--hairline-strong);
+    }
+
+    .hero__meta-item dt {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--muted-on-silver);
+      margin-bottom: var(--space-1);
+    }
+
+    .hero__meta-item dd {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      line-height: 1.3;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4) var(--space-6);
+    }
+
+    /* Calm static scroll cue — motion only on user hover */
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: 2.75rem; /* 44px */
+      padding-inline: var(--space-1);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--charcoal);
+    }
+
+    .scroll-cue__tick {
+      display: inline-block;
+      width: var(--space-6);
+      height: 1px;
+      background: var(--charcoal);
+      transition: transform 200ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .scroll-cue:hover .scroll-cue__tick {
+        transform: translateX(4px);
+      }
+    }
+
+    /* =========================================================================
+       Chapter Contents Strip (Fog ground + Charcoal ink only: 6.47:1 AA)
+       ========================================================================= */
+    .contents-strip {
+      background-color: var(--fog);
+      color: var(--charcoal);
+      border-top: 1px solid var(--charcoal);
+      border-bottom: 1px solid var(--charcoal);
+      padding-block: clamp(2.5rem, 6vh, 4rem);
+    }
+
+    .contents-strip__inner {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .contents-strip__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-2) var(--space-8);
+      margin-bottom: var(--space-6);
+    }
+
+    .contents-strip__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--charcoal);
+    }
+
+    .contents-strip__note {
+      font-size: 0.9375rem;
+      color: var(--charcoal);
+    }
+
+    .contents-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      border-top: 1px solid var(--charcoal);
+    }
+
+    @media (min-width: 768px) {
+      .contents-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--space-10);
+      }
+    }
+
+    .contents-row {
+      display: grid;
+      grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-3);
+      min-height: 3.25rem; /* 52px >= 44px */
+      padding-block: var(--space-3);
+      border-bottom: 1px solid var(--hairline-strong);
+      color: var(--charcoal);
+    }
+
+    .contents-row__num {
+      font-family: var(--font-display);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .contents-row__title {
+      font-family: var(--font-display);
+      font-size: 1.0625rem;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--charcoal);
+      transition: transform 200ms var(--ease-out);
+    }
+
+    .contents-row__stage {
+      font-size: 0.8125rem; /* 13px */
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--silver);
+      background: var(--charcoal);
+      border-radius: var(--radius-xs);
+      padding: var(--space-1) var(--space-2);
+      white-space: nowrap;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .contents-row:hover .contents-row__title {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        transform: translateX(4px);
+      }
+    }
+
+    /* =========================================================================
+       3. Full-Screen Sticky Project Chapters (Alternating Silver / Charcoal)
+       ========================================================================= */
+    .chapter {
+      position: relative;
+      background-color: var(--ch-bg);
+      color: var(--ch-ink);
+      border-bottom: 1px solid var(--ch-rule);
+      scroll-margin-top: 0;
+    }
+
+    .chapter--light {
+      --ch-bg: var(--silver);
+      --ch-card-bg: var(--silver);
+      --ch-ink: var(--charcoal);
+      --ch-muted: var(--muted-on-silver);
+      --ch-rule: rgba(36, 36, 36, 0.22);
+      --ch-rule-strong: var(--charcoal);
+      --ch-num-color: var(--pewter);
+      --ch-track: var(--fog);
+      --ch-fill: var(--charcoal);
+      --ch-inv-bg: var(--charcoal);
+      --ch-inv-fg: var(--silver);
+      --ch-plate-bg: var(--silver);
+      --ch-plate-sub: var(--fog);
+    }
+
+    .chapter--dark {
+      --ch-bg: transparent; /* the energy lines run behind every chapter */
+      --ch-card-bg: var(--charcoal);
+      --ch-ink: var(--silver);
+      --ch-muted: var(--fog);
+      --ch-rule: rgba(206, 206, 206, 0.24);
+      --ch-rule-strong: var(--silver);
+      --ch-num-color: var(--muted-on-silver);
+      --ch-track: var(--muted-on-silver);
+      --ch-fill: var(--silver);
+      --ch-inv-bg: var(--silver);
+      --ch-inv-fg: var(--charcoal);
+      --ch-plate-bg: var(--charcoal);
+      --ch-plate-sub: var(--muted-on-silver);
+    }
+
+    /* Tightened scroll runway: 220svh mobile / 240svh desktop (avoids 24,000px fatigue) */
+    .js .chapter {
+      height: 220svh;
+    }
+
+    @media (min-width: 768px) {
+      .js .chapter {
+        height: 240svh;
+      }
+    }
+
+    .chapter__stage {
+      position: relative;
+      padding-top: calc(var(--header-h) + var(--space-6));
+      padding-bottom: var(--space-8);
+    }
+
+    .js .chapter__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+      padding-top: calc(var(--header-h) + var(--space-3));
+      padding-bottom: var(--space-3);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 768px) {
+      .js .chapter__stage {
+        padding-top: calc(var(--header-h) + var(--space-4));
+        padding-bottom: var(--space-4);
+      }
+    }
+
+    .chapter__inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      flex: 1;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: var(--space-3);
+      min-height: 0;
+    }
+
+    @media (min-width: 768px) {
+      .chapter__inner {
+        gap: var(--space-4);
+      }
+    }
+
+    /* Architectural Chapter Numeral (pewter on light, #474747 on dark) */
+    .chapter__giant-num {
+      position: absolute;
+      top: calc(var(--header-h) + var(--space-2));
+      right: var(--gutter);
+      font-family: var(--font-display);
+      font-size: clamp(4.5rem, 16vw, 13rem);
+      font-weight: 300;
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+      color: var(--ch-num-color);
+      opacity: 0.55;
+      user-select: none;
+      pointer-events: none;
+      transform-origin: right top;
+      will-change: transform, opacity;
+    }
+
+    @media (min-width: 960px) {
+      .chapter__giant-num {
+        top: calc(var(--header-h) + var(--space-3));
+        opacity: 0.65;
+      }
+    }
+
+    /* Chapter Header + Tag List + 4-Beat Progress Rail */
+    .chapter__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2);
+      max-width: 46rem;
+    }
+
+    .chapter__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--space-2) var(--space-4);
+      font-size: 0.875rem; /* 14px */
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--ch-muted);
+    }
+
+    .chapter__meta-num {
+      font-weight: 600;
+      color: var(--ch-ink);
+    }
+
+    .chapter__title-wrap {
+      transform-origin: left bottom;
+      will-change: transform, opacity;
+    }
+
+    .chapter__title {
+      font-size: clamp(1.5rem, 3.4vw, 2.75rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ch-ink);
+    }
+
+    /* Flex-wrap architectural tag list (zero middle dots) */
+    .chapter__tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-1) var(--space-2);
+      margin-top: var(--space-2);
+      font-size: 0.8125rem; /* 13px */
+      line-height: 1.35;
+      color: var(--ch-muted);
+    }
+
+    .chapter__tags li {
+      padding: 2px var(--space-2);
+      border: 1px solid var(--ch-rule);
+      border-radius: var(--radius-xs);
+    }
+
+    /* Thin 4-Beat Progress Rail (clip-path fill, labels visible on all widths) */
+    .beat-rail {
+      margin-top: var(--space-1);
+      max-width: 38rem;
+    }
+
+    .beat-rail__list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-2);
+    }
+
+    .beat-rail__btn {
+      width: 100%;
+      text-align: left;
+      padding-block: var(--space-2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-2);
+      min-height: 2.75rem; /* 44px */
+    }
+
+    .beat-rail__track {
+      display: block;
+      width: 100%;
+      height: 3px;
+      background: var(--ch-track);
+      overflow: hidden;
+    }
+
+    .beat-rail__fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--ch-fill);
+      clip-path: inset(0 100% 0 0);
+      will-change: clip-path;
+    }
+
+    .beat-rail__label {
+      font-size: 0.8125rem; /* 13px */
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      color: var(--ch-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color 180ms var(--ease-out);
+    }
+
+    .beat-rail__label--full {
+      display: none;
+    }
+
+    .beat-rail__label--short {
+      display: inline;
+    }
+
+    @media (min-width: 640px) {
+      .beat-rail__label--full {
+        display: inline;
+      }
+      .beat-rail__label--short {
+        display: none;
+      }
+    }
+
+    .beat-rail__btn[aria-current="step"] .beat-rail__label {
+      font-weight: 600;
+      color: var(--ch-ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .beat-rail__btn:hover .beat-rail__label {
+        color: var(--ch-ink);
+      }
+    }
+
+    /* Main Stage Body: Beat Cards (left) + Bespoke Architectural Plate (right desktop) */
+    .chapter__body {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+      gap: var(--space-6);
+      min-height: 0;
+    }
+
+    @media (min-width: 960px) {
+      .chapter__body {
+        grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+        align-items: center;
+        gap: var(--space-10);
+      }
+    }
+
+    /* Overlapping Beat Stack (opaque cards, crisp hairline border, zero blur clash) */
+    .beats-deck {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-4);
+      min-height: 0;
+    }
+
+    .js .beats-deck {
+      position: relative;
+      display: grid;
+      gap: 0;
+    }
+
+    .beat-panel {
+      background-color: var(--ch-card-bg);
+      border: 1px solid var(--ch-rule);
+      border-top: 3px solid var(--ch-rule-strong);
+      border-radius: var(--radius-xs);
+      padding: var(--space-4);
+    }
+
+    @media (min-width: 768px) {
+      .beat-panel {
+        padding: var(--space-6);
+      }
+    }
+
+    .js .beat-panel {
+      grid-column: 1;
+      grid-row: 1;
+      align-self: center;
+      opacity: 0;
+      transform: translateY(12px);
+      clip-path: inset(0 0 6% 0);
+      pointer-events: none;
+      transition:
+        opacity 240ms var(--ease-out),
+        transform 260ms var(--ease-out),
+        clip-path 260ms var(--ease-out);
+    }
+
+    .js .beat-panel.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      clip-path: inset(0 0 0 0);
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    .beat-panel__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    .beat-panel__heading {
+      font-family: var(--font-body);
+      font-size: 0.875rem; /* 14px sentence case */
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+      color: var(--ch-muted);
+    }
+
+    .beat-panel__step {
+      font-size: 0.8125rem; /* 13px */
+      font-weight: 600;
+      color: var(--ch-ink);
+    }
+
+    .beat-panel__lead {
+      font-family: var(--font-display);
+      font-size: clamp(1.0625rem, 1.9vw, 1.5rem);
+      font-weight: 450;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: var(--ch-ink);
+    }
+
+    .beat-panel__sub {
+      margin-top: var(--space-4);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--ch-rule);
+      font-size: 0.9375rem; /* 15px */
+      line-height: 1.55;
+      color: var(--ch-ink);
+    }
+
+    .beat-panel__sub-label {
+      display: block;
+      font-size: 0.8125rem; /* 13px sentence case */
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--ch-muted);
+      margin-bottom: var(--space-1);
+    }
+
+    /* Solid Inverted Stage Tag (zero decorative dots, zero double-contained pills) */
+    .stage-tag {
+      display: inline-block;
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-xs);
+      background: var(--ch-inv-bg);
+      color: var(--ch-inv-fg);
+      font-size: 0.8125rem; /* 13px */
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+      margin-bottom: var(--space-3);
+    }
+
+    .where-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+
+    .where-note {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-xs);
+      border: 1px dashed var(--ch-rule-strong);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ch-ink);
+      margin-top: var(--space-4);
+    }
+
+    /* =========================================================================
+       Bespoke Project Architectural Plate (Desktop Right Column)
+       Highlights layer corresponding to active beat via [data-active-beat]
+       ========================================================================= */
+    .chapter__artifact {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .chapter__artifact {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        background: var(--ch-plate-bg);
+        border: 1px solid var(--ch-rule);
+        border-radius: var(--radius-xs);
+        padding: var(--space-5);
+      }
+    }
+
+    .artifact__svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 18.5rem;
+    }
+
+    .artifact__caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--ch-rule);
+      font-size: 0.8125rem; /* 13px */
+      color: var(--ch-muted);
+    }
+
+    .artifact__caption strong {
+      font-weight: 600;
+      color: var(--ch-ink);
+    }
+
+    /* SVG Diagram Semantic Styling (Monochrome tokens only) */
+    .diag-line {
+      fill: none;
+      stroke: var(--ch-rule-strong);
+      stroke-width: 1.25;
+      opacity: 0.55;
+    }
+
+    .diag-line-soft {
+      fill: none;
+      stroke: var(--ch-rule);
+      stroke-width: 1;
+    }
+
+    .diag-box {
+      fill: var(--ch-card-bg);
+      stroke: var(--ch-rule-strong);
+      stroke-width: 1.25;
+      transition: fill 220ms var(--ease-out), stroke 220ms var(--ease-out);
+    }
+
+    .diag-box-subtle {
+      fill: var(--ch-plate-sub);
+      stroke: var(--ch-rule-strong);
+      stroke-width: 1;
+    }
+
+    .chapter--dark .diag-box-subtle {
+      fill: var(--charcoal);
+      stroke: var(--fog);
+      stroke-dasharray: 4 3;
+    }
+
+    .diag-label {
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--ch-ink);
+      transition: fill 220ms var(--ease-out);
+    }
+
+    .diag-sub {
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      fill: var(--ch-muted);
+      transition: fill 220ms var(--ease-out);
+    }
+
+    .diag-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 14px;
+      font-weight: 500;
+      fill: var(--ch-ink);
+    }
+
+    /* Active beat node highlights in crisp inverted monochrome */
+    .chapter[data-active-beat="0"] .diag-node[data-node="0"] .diag-box,
+    .chapter[data-active-beat="1"] .diag-node[data-node="1"] .diag-box,
+    .chapter[data-active-beat="2"] .diag-node[data-node="2"] .diag-box,
+    .chapter[data-active-beat="3"] .diag-node[data-node="3"] .diag-box {
+      fill: var(--ch-inv-bg);
+      stroke: var(--ch-inv-bg);
+    }
+
+    .chapter[data-active-beat="0"] .diag-node[data-node="0"] .diag-label,
+    .chapter[data-active-beat="0"] .diag-node[data-node="0"] .diag-sub,
+    .chapter[data-active-beat="1"] .diag-node[data-node="1"] .diag-label,
+    .chapter[data-active-beat="1"] .diag-node[data-node="1"] .diag-sub,
+    .chapter[data-active-beat="2"] .diag-node[data-node="2"] .diag-label,
+    .chapter[data-active-beat="2"] .diag-node[data-node="2"] .diag-sub,
+    .chapter[data-active-beat="3"] .diag-node[data-node="3"] .diag-label,
+    .chapter[data-active-beat="3"] .diag-node[data-node="3"] .diag-sub {
+      fill: var(--ch-inv-fg);
+    }
+
+    /* Chapter Footer Bar */
+    .chapter__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding-top: var(--space-2);
+      border-top: 1px solid var(--ch-rule);
+      font-size: 0.875rem;
+      color: var(--ch-muted);
+    }
+
+    .chapter__foot-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .chapter__foot-nav {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 2.75rem; /* 44px */
+      min-width: 2.75rem;
+      padding-inline: var(--space-2);
+      font-weight: 600;
+      color: var(--ch-ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .chapter__foot-nav:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+    }
+
+    /* =========================================================================
+       4. About / Why I Do This (Charcoal dark ground — alternates after Ch 07)
+       ========================================================================= */
+    .about {
+      background-color: var(--charcoal);
+      color: var(--silver);
+      padding-block: clamp(4rem, 10vh, 7rem);
+      border-bottom: 1px solid var(--hairline-dark);
+    }
+
+    .about__inner {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .about__top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-8);
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .about__top {
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: var(--space-16);
+      }
+    }
+
+    .about__heading {
+      font-size: clamp(2rem, 4.4vw, 3.5rem);
+      font-weight: 450;
+      line-height: 1.08;
+      color: var(--silver);
+    }
+
+    .about__bio {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--fog);
+    }
+
+    /* Hairline Skills Grid on Dark Ground */
+    .skills-block {
+      margin-top: clamp(3rem, 7vh, 4.5rem);
+      padding-top: var(--space-8);
+      border-top: 1px solid var(--hairline-dark);
+    }
+
+    .skills-block__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+      font-weight: 500;
+      color: var(--silver);
+      margin-bottom: var(--space-5);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1px;
+      background-color: var(--hairline-dark-strong);
+      border: 1px solid var(--hairline-dark-strong);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+    }
+
+    @media (max-width: 639px) {
+      .skill-cell:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .skills-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .skills-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .skill-cell {
+      background-color: var(--charcoal);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-3);
+      min-height: 5.5rem;
+    }
+
+    .skill-cell__index {
+      font-family: var(--font-display);
+      font-size: 0.8125rem; /* 13px */
+      color: var(--fog);
+    }
+
+    .skill-cell__name {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--silver);
+    }
+
+    /* =========================================================================
+       5. Contact / Footer (Silver light ground)
+       ========================================================================= */
+    .site-footer {
+      background-color: var(--silver);
+      color: var(--charcoal);
+      padding-block: clamp(4rem, 10vh, 6.5rem) clamp(2rem, 5vh, 3rem);
+    }
+
+    .site-footer__inner {
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-8);
+      padding-bottom: clamp(2.5rem, 6vh, 3.5rem);
+      border-bottom: 1px solid var(--hairline-strong);
+      align-items: end;
+    }
+
+    @media (min-width: 768px) {
+      .footer-top {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      }
+    }
+
+    .footer-title {
+      font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+      font-weight: 450;
+      line-height: 1.0;
+      color: var(--charcoal);
+    }
+
+    .footer-lead {
+      margin-top: var(--space-4);
+      max-width: 44ch;
+      color: var(--muted-on-silver);
+      font-size: 1.0625rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 768px) {
+      .footer-links {
+        justify-content: flex-end;
+      }
+    }
+
+    .footer-bottom {
+      padding-top: var(--space-6);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4) var(--space-8);
+      font-size: 0.875rem;
+      color: var(--muted-on-silver);
+    }
+
+    .footer-chapters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .footer-chapters__label {
+      margin-right: var(--space-2);
+      font-weight: 500;
+      color: var(--muted-on-silver);
+    }
+
+    .footer-chapters a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.75rem; /* 44px */
+      min-height: 2.75rem; /* 44px */
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-xs);
+      color: var(--charcoal);
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .footer-chapters a:hover {
+        background-color: var(--charcoal);
+        color: var(--silver);
+      }
+    }
+
+    .footer-top-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem; /* 44px */
+      padding-inline: var(--space-2);
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .footer-top-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+    }
+
+    /* =========================================================================
+       Reduced Motion — Every beat visible at once, zero movement
+       ========================================================================= */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .book-cover-wrap {
+        transform: none !important;
+      }
+
+      .js .chapter {
+        height: auto;
+        scroll-margin-top: var(--header-h);
+      }
+
+      .js .chapter__stage {
+        position: static;
+        height: auto;
+        overflow: visible;
+        padding-block: var(--space-12);
+      }
+
+      .chapter__giant-num {
+        top: var(--space-6);
+        transform: none !important;
+        opacity: 0.45 !important;
+      }
+
+      .chapter__title-wrap {
+        transform: none !important;
+        opacity: 1 !important;
+      }
+
+      .beat-rail {
+        display: none;
+      }
+
+      .chapter__body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .chapter__artifact {
+        display: none;
+      }
+
+      .js .beats-deck {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-4);
+      }
+
+      @media (min-width: 768px) {
+        .js .beats-deck {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .js .beat-panel {
+        grid-column: auto;
+        grid-row: auto;
+        align-self: stretch;
+        opacity: 1 !important;
+        transform: none !important;
+        clip-path: none !important;
+        pointer-events: auto !important;
+      }
+    }
+
+    /* Compact viewport (641-820px tall, e.g. 1280x720 laptops, 375x667 phones):
+       keep the sticky chapters, drop the decorative diagram, tighten the stage. */
+    @media (min-height: 641px) and (max-height: 820px) {
+      .js .chapter__stage {
+        padding-top: calc(var(--header-h) + var(--space-2));
+        padding-bottom: var(--space-2);
+      }
+      .chapter__artifact {
+        display: none;
+      }
+      .chapter__body {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-4);
+      }
+      .beats-deck {
+        max-width: 46rem;
+      }
+      .chapter__title {
+        font-size: clamp(1.375rem, 3vw, 2.25rem);
+      }
+      .chapter__head {
+        gap: var(--space-1) var(--space-4);
+      }
+      .beat-panel {
+        padding: var(--space-4);
+      }
+      .chapter__foot {
+        padding-top: var(--space-1);
+      }
+      @media (max-width: 480px) {
+        .beat-panel {
+          padding: var(--space-3);
+        }
+        .chapter__title {
+          font-size: 1.25rem;
+        }
+      }
+    }
+
+    /* Short viewport safety fallback (landscape phones & very short windows <= 640px) */
+    @media (max-height: 640px) {
+      .js .chapter {
+        height: auto;
+        scroll-margin-top: var(--header-h);
+      }
+
+      .js .chapter__stage {
+        position: static;
+        height: auto;
+        overflow: visible;
+        padding-block: var(--space-10);
+      }
+
+      .beat-rail {
+        display: none;
+      }
+
+      .chapter__body {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .chapter__artifact {
+        display: none;
+      }
+
+      .js .beats-deck {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-4);
+      }
+
+      @media (min-width: 768px) {
+        .js .beats-deck {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .js .beat-panel {
+        grid-column: auto;
+        grid-row: auto;
+        align-self: stretch;
+        opacity: 1;
+        transform: none;
+        clip-path: none;
+        pointer-events: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Polite live region for keyboard / click beat transitions -->
+  <p id="beat-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+
+  <!-- 1. Minimal Fixed Header -->
+  <header class="site-header" id="site-header" data-theme="light">
+    <div class="site-header__inner">
+      <a href="#top" class="wordmark" aria-label="Jason Joseph, back to top">
+        <span class="roll">
+          <span class="roll-a">Jason Joseph</span>
+          <span class="roll-b" aria-hidden="true">Jason Joseph</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a class="site-nav__link" href="#projects">Projects</a>
+        <a class="site-nav__link" href="#about">About</a>
+        <a class="site-nav__link" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 2. Book-Cover Hero -->
+    <section id="top" class="hero surface-flip" data-surface="light" data-header-theme="dark" aria-labelledby="hero-heading">
+      <!-- The page opens as the book cover: 16:9 art on wide screens, 2:3 art on phones; the energy lines continue down the page -->
+      <div class="hero-banner" data-surface="dark">
+        <picture>
+          <source media="(min-width: 860px)" type="image/webp" srcset="/cover-wide-1600.webp 1600w, /cover-wide-2560.webp 2560w" sizes="100vw">
+          <source media="(min-width: 860px)" srcset="/cover-wide-1600.png">
+          <source type="image/webp" srcset="/cover-800.webp 800w, /cover-1600.webp 1600w" sizes="100vw">
+          <img class="hero-banner__art" src="/cover-800.png" alt="Line-art sketch of Jason Joseph with energy lines pouring down" width="1600" height="900" fetchpriority="high" decoding="async" onerror="this.remove()">
+        </picture>
+        <div class="hero-banner__text">
+          <h1 class="hero-banner__title">Jason<br>Joseph</h1>
+          <div class="hero-banner__rule" aria-hidden="true"></div>
+          <p class="hero-banner__subtitle">Solutions engineer and technical consultant who ships applied AI systems for real businesses.</p>
+        </div>
+      </div>
+
+      <div class="hero__inner">
+        <div class="hero__editorial">
+          <p class="hero__statement">
+            I turn messy business problems into working systems.
+          </p>
+          <p class="hero__bio">
+            I consult directly with business owners, design what they need, and ship it with tests, documentation and AI where it actually helps.
+          </p>
+          <dl class="hero__meta-grid">
+            <div class="hero__meta-item">
+              <dt>Work</dt>
+              <dd>Client operations platforms, multi-agent engineering workflows, evaluated AI pipelines and AI tutoring</dd>
+            </div>
+            <div class="hero__meta-item">
+              <dt>Background</dt>
+              <dd>3.5 years in IT operations</dd>
+            </div>
+          </dl>
+          <div class="hero__actions">
+            <a class="action-btn action-btn--primary" href="#projects">Read chapters</a>
+            <a class="scroll-cue" href="#chapter-01">
+              <span>Start Chapter 01</span>
+              <span class="scroll-cue__tick" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiet Table of Chapters -->
+    <section id="projects" class="contents-strip surface-flip" data-surface="light" data-header-theme="dark" aria-labelledby="contents-heading">
+      <div class="contents-strip__inner">
+        <div class="contents-strip__head">
+          <h2 id="contents-heading" class="contents-strip__title">Projects</h2>
+          <p class="contents-strip__note">Seven chapters. Scroll each project or jump directly.</p>
+        </div>
+
+        <ol class="contents-grid">
+          <li>
+            <a class="contents-row" href="#chapter-01">
+              <span class="contents-row__num tnum">01</span>
+              <span class="contents-row__title">Holson's Produce: Client Ops Platform</span>
+              <span class="contents-row__stage">Live</span>
+            </a>
+          </li>
+          <li>
+            <a class="contents-row" href="#chapter-02">
+              <span class="contents-row__num tnum">02</span>
+              <span class="contents-row__title">Ares | AI Engineering Workflow</span>
+              <span class="contents-row__stage">v0.9.1</span>
+            </a>
+          </li>
+          <li>
+            <a class="contents-row" href="#chapter-03">
+              <span class="contents-row__num tnum">03</span>
+              <span class="contents-row__title">Know Your Vote</span>
+              <span class="contents-row__stage">Live</span>
+            </a>
+          </li>
+          <li>
+            <a class="contents-row" href="#chapter-04">
+              <span class="contents-row__num tnum">04</span>
+              <span class="contents-row__title">Chazak Solutions: CRM &amp; Web Platforms</span>
+              <span class="contents-row__stage">In use</span>
+            </a>
+          </li>
+          <li>
+            <a class="contents-row" href="#chapter-05">
+              <span class="contents-row__num tnum">05</span>
+              <span class="contents-row__title">Aristocrat: Mobile AI Tutor</span>
+              <span class="contents-row__stage">In development</span>
+            </a>
+          </li>
+          <li>
+            <a class="contents-row" href="#chapter-06">
+              <span class="contents-row__num tnum">06</span>
+              <span class="contents-row__title">Output Engine</span>
+              <span class="contents-row__stage">v0.8.0</span>
+            </a>
+          </li>
+          <li>
+            <a class="contents-row" href="#chapter-07">
+              <span class="contents-row__num tnum">07</span>
+              <span class="contents-row__title">Herculean</span>
+              <span class="contents-row__stage">Toward v0.2.0</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CHAPTER 01 — Holson's Produce (Light / Silver)
+         ======================================================================= -->
+    <section id="chapter-01" class="chapter chapter--dark" data-surface="dark" data-chapter="1" data-title="Holson's Produce" data-active-beat="0" aria-labelledby="title-01">
+      <div class="chapter__stage">
+        <div class="chapter__giant-num tnum" aria-hidden="true">01</div>
+        <div class="chapter__inner">
+          <div class="chapter__head">
+            <div class="chapter__meta">
+              <span class="chapter__meta-num tnum">Chapter 01 of 07</span>
+              <span>July 2026 to present</span>
+            </div>
+            <div class="chapter__title-wrap">
+              <h2 id="title-01" class="chapter__title">Holson's Produce: Client Ops Platform</h2>
+              <ul class="chapter__tags" aria-label="Project tags">
+                <li>Client consulting</li>
+                <li>Offline-first</li>
+                <li>PostgreSQL</li>
+                <li>Kiosk</li>
+                <li>AI-assisted ops</li>
+              </ul>
+            </div>
+            <div class="beat-rail" role="group" aria-label="Holson's Produce chapter beats">
+              <ol class="beat-rail__list">
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="0" aria-current="step">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">What it is</span>
+                      <span class="beat-rail__label--short">What</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="1">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Why I'm building it</span>
+                      <span class="beat-rail__label--short">Why</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="2">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Current stage</span>
+                      <span class="beat-rail__label--short">Stage</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="3">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Where to find it</span>
+                      <span class="beat-rail__label--short">Link</span>
+                    </span>
+                  </button>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="chapter__body">
+            <div class="beats-deck">
+              <article class="beat-panel is-active" data-beat="0">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">What it is</h3>
+                  <span class="beat-panel__step tnum">01 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Client technology consulting on retainer: a private ordering portal, purchasing tools, holsons.com and an offline-first in-store kiosk for an independent Caribbean market in Orlando.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Role</span>
+                  Independent Technology Consultant on retainer, working directly with the owner: discovery, product design, architecture, build, testing and rollout.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="1">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Why I'm building it</h3>
+                  <span class="beat-panel__step tnum">02 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  The store needed dependable ordering for its partner restaurants, purchasing tools, a public site, and in-store check-in that would not depend on its internet connection.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Goal</span>
+                  Give the store dependable ordering, purchasing and check-in tools that match how it already sells, without moving money decisions away from staff.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="2">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Current stage</h3>
+                  <span class="beat-panel__step tnum">03 / 04</span>
+                </div>
+                <span class="stage-tag">Live since September 2026</span>
+                <p class="beat-panel__lead">
+                  A live ordering portal and public site, purchasing tools that help manage about $5,000 a week of supply to 3 partner restaurants, and an offline-first kiosk.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Next</span>
+                  Go-to-market work for Bel Voyage, a travel brand for the store's Haitian-speaking community, with referral QR codes for partner agencies.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="3">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Where to find it</h3>
+                  <span class="beat-panel__step tnum">04 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Ordering portal live since September 24, 2026; holsons.com live since September 27, 2026.
+                </p>
+                <div class="where-actions">
+                  <a class="action-btn action-btn--primary" href="https://holsons.com" target="_blank" rel="noopener noreferrer">
+                    Visit holsons.com<span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <figure class="chapter__artifact" aria-hidden="true">
+              <svg class="artifact__svg" viewBox="0 0 420 260" role="presentation">
+                <line class="diag-line" x1="196" y1="54" x2="224" y2="54"/>
+                <line class="diag-line" x1="104" y1="86" x2="104" y2="112"/>
+                <line class="diag-line" x1="316" y1="86" x2="316" y2="112"/>
+                <line class="diag-line" x1="196" y1="146" x2="224" y2="146"/>
+                <line class="diag-line" x1="210" y1="180" x2="210" y2="200"/>
+                <g class="diag-node" data-node="0">
+                  <rect class="diag-box" x="12" y="20" width="184" height="66" rx="2"/>
+                  <text class="diag-label" x="26" y="46">Private Ordering Portal</text>
+                  <text class="diag-sub" x="26" y="68">3 partner restaurants</text>
+                </g>
+                <g class="diag-node" data-node="1">
+                  <rect class="diag-box" x="224" y="20" width="184" height="66" rx="2"/>
+                  <text class="diag-label" x="238" y="46">Offline-First Kiosk</text>
+                  <text class="diag-sub" x="238" y="68">In-store check-in</text>
+                </g>
+                <g class="diag-node" data-node="2">
+                  <rect class="diag-box" x="12" y="112" width="184" height="68" rx="2"/>
+                  <text class="diag-label" x="26" y="140">Purchasing Tools</text>
+                  <text class="diag-sub" x="26" y="162">~$5,000 / week supply</text>
+                </g>
+                <g class="diag-node" data-node="3">
+                  <rect class="diag-box" x="224" y="112" width="184" height="68" rx="2"/>
+                  <text class="diag-label" x="238" y="140">holsons.com</text>
+                  <text class="diag-sub" x="238" y="162">Live Sept 27, 2026</text>
+                </g>
+                <rect class="diag-box-subtle" x="72" y="200" width="276" height="44" rx="2"/>
+                <text class="diag-label" x="210" y="227" text-anchor="middle">PostgreSQL + Staff-Led Operations</text>
+              </svg>
+              <figcaption class="artifact__caption">
+                <strong>System topology</strong>
+                <span>Orlando Caribbean market</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="chapter__foot">
+            <span class="chapter__foot-label"><span class="tnum">01</span><span>Holson's Produce</span></span>
+            <a class="chapter__foot-nav" href="#chapter-02">Next: Ares</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CHAPTER 02 — Ares | AI Engineering Workflow (Dark / Charcoal)
+         ======================================================================= -->
+    <section id="chapter-02" class="chapter chapter--dark" data-surface="dark" data-chapter="2" data-title="Ares" data-active-beat="0" aria-labelledby="title-02">
+      <div class="chapter__stage">
+        <div class="chapter__giant-num tnum" aria-hidden="true">02</div>
+        <div class="chapter__inner">
+          <div class="chapter__head">
+            <div class="chapter__meta">
+              <span class="chapter__meta-num tnum">Chapter 02 of 07</span>
+              <span>2026 to present</span>
+            </div>
+            <div class="chapter__title-wrap">
+              <h2 id="title-02" class="chapter__title">Ares | AI Engineering Workflow</h2>
+              <ul class="chapter__tags" aria-label="Project tags">
+                <li>AI enablement</li>
+                <li>Multi-agent orchestration</li>
+                <li>Claude Code</li>
+                <li>Codex</li>
+                <li>Gemini CLI</li>
+                <li>Python</li>
+              </ul>
+            </div>
+            <div class="beat-rail" role="group" aria-label="Ares chapter beats">
+              <ol class="beat-rail__list">
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="0" aria-current="step">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">What it is</span>
+                      <span class="beat-rail__label--short">What</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="1">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Why I'm building it</span>
+                      <span class="beat-rail__label--short">Why</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="2">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Current stage</span>
+                      <span class="beat-rail__label--short">Stage</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="3">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Where to find it</span>
+                      <span class="beat-rail__label--short">Link</span>
+                    </span>
+                  </button>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="chapter__body">
+            <div class="beats-deck">
+              <article class="beat-panel is-active" data-beat="0">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">What it is</h3>
+                  <span class="beat-panel__step tnum">01 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  A versioned engineering workflow that runs AI coding agents across six harnesses with bounded autonomy, test-first development, verification before completion and integrity-checked releases.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Role</span>
+                  Designed and built it end to end: workflow rules, installer, release and integrity tooling, orchestration and review loops.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="1">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Why I'm building it</h3>
+                  <span class="beat-panel__step tnum">02 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Each AI coding tool had its own habits and rules, so agent output was inconsistent, hard to review and easy to over-trust.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Goal</span>
+                  One portable, versioned process that makes any supported agent plan, test, verify and get reviewed before its work lands.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="2">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Current stage</h3>
+                  <span class="beat-panel__step tnum">03 / 04</span>
+                </div>
+                <span class="stage-tag">Release v0.9.1</span>
+                <p class="beat-panel__lead">
+                  A versioned workflow (v0.9.1) installed across six harnesses and used to orchestrate multi-agent builds and reviews.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Next</span>
+                  Local-model support and fine-tuning on curated good sessions.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="3">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Where to find it</h3>
+                  <span class="beat-panel__step tnum">04 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Workflow rules, installer, release and integrity tooling on GitHub.
+                </p>
+                <div class="where-actions">
+                  <a class="action-btn action-btn--primary" href="https://github.com/JasonJosephIT/engineering-workflow" target="_blank" rel="noopener noreferrer">
+                    View Ares on GitHub<span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <figure class="chapter__artifact" aria-hidden="true">
+              <svg class="artifact__svg" viewBox="0 0 420 260" role="presentation">
+                <!-- Six harnesses top bar -->
+                <rect class="diag-box-subtle" x="12" y="16" width="124" height="36" rx="2"/>
+                <text class="diag-label" x="74" y="39" text-anchor="middle">Claude Code</text>
+                <rect class="diag-box-subtle" x="148" y="16" width="124" height="36" rx="2"/>
+                <text class="diag-label" x="210" y="39" text-anchor="middle">Codex</text>
+                <rect class="diag-box-subtle" x="284" y="16" width="124" height="36" rx="2"/>
+                <text class="diag-label" x="346" y="39" text-anchor="middle">Gemini CLI + 3</text>
+
+                <line class="diag-line" x1="74" y1="52" x2="74" y2="76"/>
+                <line class="diag-line" x1="210" y1="52" x2="210" y2="96"/>
+                <line class="diag-line" x1="346" y1="52" x2="346" y2="76"/>
+                <line class="diag-line" x1="74" y1="76" x2="346" y2="76"/>
+
+                <!-- 4-step verification loop -->
+                <g class="diag-node" data-node="0">
+                  <rect class="diag-box" x="12" y="96" width="90" height="64" rx="2"/>
+                  <text class="diag-label" x="57" y="124" text-anchor="middle">01 Plan</text>
+                  <text class="diag-sub" x="57" y="144" text-anchor="middle">Bounded</text>
+                </g>
+                <line class="diag-line" x1="102" y1="128" x2="114" y2="128"/>
+                <g class="diag-node" data-node="1">
+                  <rect class="diag-box" x="114" y="96" width="90" height="64" rx="2"/>
+                  <text class="diag-label" x="159" y="124" text-anchor="middle">02 Test</text>
+                  <text class="diag-sub" x="159" y="144" text-anchor="middle">Test-first</text>
+                </g>
+                <line class="diag-line" x1="204" y1="128" x2="216" y2="128"/>
+                <g class="diag-node" data-node="2">
+                  <rect class="diag-box" x="216" y="96" width="90" height="64" rx="2"/>
+                  <text class="diag-label" x="261" y="124" text-anchor="middle">03 Verify</text>
+                  <text class="diag-sub" x="261" y="144" text-anchor="middle">Before done</text>
+                </g>
+                <line class="diag-line" x1="306" y1="128" x2="318" y2="128"/>
+                <g class="diag-node" data-node="3">
+                  <rect class="diag-box" x="318" y="96" width="90" height="64" rx="2"/>
+                  <text class="diag-label" x="363" y="124" text-anchor="middle">04 Review</text>
+                  <text class="diag-sub" x="363" y="144" text-anchor="middle">Integrity</text>
+                </g>
+
+                <line class="diag-line" x1="210" y1="160" x2="210" y2="196"/>
+                <rect class="diag-box-subtle" x="62" y="196" width="296" height="44" rx="2"/>
+                <text class="diag-label" x="210" y="223" text-anchor="middle">Versioned Release v0.9.1 (6 Harnesses)</text>
+              </svg>
+              <figcaption class="artifact__caption">
+                <strong>Portable verification loop</strong>
+                <span>Multi-agent orchestration</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="chapter__foot">
+            <span class="chapter__foot-label"><span class="tnum">02</span><span>Ares</span></span>
+            <a class="chapter__foot-nav" href="#chapter-03">Next: Know Your Vote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CHAPTER 03 — Know Your Vote (Light / Silver)
+         ======================================================================= -->
+    <section id="chapter-03" class="chapter chapter--dark" data-surface="dark" data-chapter="3" data-title="Know Your Vote" data-active-beat="0" aria-labelledby="title-03">
+      <div class="chapter__stage">
+        <div class="chapter__giant-num tnum" aria-hidden="true">03</div>
+        <div class="chapter__inner">
+          <div class="chapter__head">
+            <div class="chapter__meta">
+              <span class="chapter__meta-num tnum">Chapter 03 of 07</span>
+              <span>2026</span>
+            </div>
+            <div class="chapter__title-wrap">
+              <h2 id="title-03" class="chapter__title">Know Your Vote</h2>
+              <ul class="chapter__tags" aria-label="Project tags">
+                <li>Civic tech</li>
+                <li>Applied AI</li>
+                <li>LLM evaluation</li>
+                <li>User research</li>
+                <li>Geocoding</li>
+              </ul>
+            </div>
+            <div class="beat-rail" role="group" aria-label="Know Your Vote chapter beats">
+              <ol class="beat-rail__list">
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="0" aria-current="step">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">What it is</span>
+                      <span class="beat-rail__label--short">What</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="1">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Why I'm building it</span>
+                      <span class="beat-rail__label--short">Why</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="2">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Current stage</span>
+                      <span class="beat-rail__label--short">Stage</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="3">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Where to find it</span>
+                      <span class="beat-rail__label--short">Link</span>
+                    </span>
+                  </button>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="chapter__body">
+            <div class="beats-deck">
+              <article class="beat-panel is-active" data-beat="0">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">What it is</h3>
+                  <span class="beat-panel__step tnum">01 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  A nonpartisan Florida voter guide: enter an address and see every race on your ballot side by side, with candidate news sorted by an evaluated, human-reviewed AI pipeline.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Role</span>
+                  Designed and built the product end to end: data pipeline, AI classification, evaluation, neutrality rules, site and user research.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="1">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Why I'm building it</h3>
+                  <span class="beat-panel__step tnum">02 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Ballot information is scattered across county sites and partisan sources, and ZIP-code lookups often show the wrong districts.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Goal</span>
+                  Show each voter exactly their races and candidates, with balanced news, in one place.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="2">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Current stage</h3>
+                  <span class="beat-panel__step tnum">03 / 04</span>
+                </div>
+                <span class="stage-tag">Live for November 3, 2026 election</span>
+                <p class="beat-panel__lead">
+                  A live voter guide covering Florida ballots for the 2026 general election, with a public code repository.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Next</span>
+                  Version 2 shaped by field research: clearer comparisons and logistics for first-time voters.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="3">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Where to find it</h3>
+                  <span class="beat-panel__step tnum">04 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Live site for the November 3, 2026 election, alongside its public GitHub repository.
+                </p>
+                <div class="where-actions">
+                  <a class="action-btn action-btn--primary" href="https://knowyour.vote" target="_blank" rel="noopener noreferrer">
+                    Visit knowyour.vote<span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  <a class="action-btn action-btn--outline" href="https://github.com/JasonJosephIT/know-your-vote" target="_blank" rel="noopener noreferrer">
+                    View code on GitHub<span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <figure class="chapter__artifact" aria-hidden="true">
+              <svg class="artifact__svg" viewBox="0 0 420 260" role="presentation">
+                <line class="diag-line" x1="210" y1="64" x2="210" y2="86"/>
+                <line class="diag-line" x1="104" y1="86" x2="316" y2="86"/>
+                <line class="diag-line" x1="104" y1="86" x2="104" y2="102"/>
+                <line class="diag-line" x1="316" y1="86" x2="316" y2="102"/>
+                <line class="diag-line" x1="104" y1="168" x2="104" y2="188"/>
+                <line class="diag-line" x1="316" y1="168" x2="316" y2="188"/>
+                <line class="diag-line" x1="104" y1="188" x2="316" y2="188"/>
+                <line class="diag-line" x1="210" y1="188" x2="210" y2="200"/>
+
+                <g class="diag-node" data-node="0">
+                  <rect class="diag-box" x="62" y="14" width="296" height="50" rx="2"/>
+                  <text class="diag-label" x="210" y="36" text-anchor="middle">Address Geocoding (Not ZIP Codes)</text>
+                  <text class="diag-sub" x="210" y="54" text-anchor="middle">Maps exact Florida districts</text>
+                </g>
+
+                <g class="diag-node" data-node="1">
+                  <rect class="diag-box" x="12" y="102" width="184" height="66" rx="2"/>
+                  <text class="diag-label" x="26" y="128">Every Ballot Race</text>
+                  <text class="diag-sub" x="26" y="150">Side-by-side candidates</text>
+                </g>
+
+                <g class="diag-node" data-node="2">
+                  <rect class="diag-box" x="224" y="102" width="184" height="66" rx="2"/>
+                  <text class="diag-label" x="238" y="128">Evaluated AI Pipeline</text>
+                  <text class="diag-sub" x="238" y="150">Human-reviewed neutrality</text>
+                </g>
+
+                <g class="diag-node" data-node="3">
+                  <rect class="diag-box" x="62" y="200" width="296" height="46" rx="2"/>
+                  <text class="diag-label" x="210" y="228" text-anchor="middle">knowyour.vote (Nov 3, 2026 General Election)</text>
+                </g>
+              </svg>
+              <figcaption class="artifact__caption">
+                <strong>Address-to-ballot pipeline</strong>
+                <span>Florida general election</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="chapter__foot">
+            <span class="chapter__foot-label"><span class="tnum">03</span><span>Know Your Vote</span></span>
+            <a class="chapter__foot-nav" href="#chapter-04">Next: Chazak Solutions</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CHAPTER 04 — Chazak Solutions (Dark / Charcoal)
+         ======================================================================= -->
+    <section id="chapter-04" class="chapter chapter--dark" data-surface="dark" data-chapter="4" data-title="Chazak Solutions" data-active-beat="0" aria-labelledby="title-04">
+      <div class="chapter__stage">
+        <div class="chapter__giant-num tnum" aria-hidden="true">04</div>
+        <div class="chapter__inner">
+          <div class="chapter__head">
+            <div class="chapter__meta">
+              <span class="chapter__meta-num tnum">Chapter 04 of 07</span>
+              <span>February 2024 to present</span>
+            </div>
+            <div class="chapter__title-wrap">
+              <h2 id="title-04" class="chapter__title">Chazak Solutions: CRM &amp; Web Platforms</h2>
+              <ul class="chapter__tags" aria-label="Project tags">
+                <li>Consulting</li>
+                <li>CRM</li>
+                <li>Workflow automation</li>
+                <li>WordPress</li>
+                <li>Cloudflare</li>
+              </ul>
+            </div>
+            <div class="beat-rail" role="group" aria-label="Chazak Solutions chapter beats">
+              <ol class="beat-rail__list">
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="0" aria-current="step">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">What it is</span>
+                      <span class="beat-rail__label--short">What</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="1">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Why I'm building it</span>
+                      <span class="beat-rail__label--short">Why</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="2">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Current stage</span>
+                      <span class="beat-rail__label--short">Stage</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="3">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Where to find it</span>
+                      <span class="beat-rail__label--short">Link</span>
+                    </span>
+                  </button>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="chapter__body">
+            <div class="beats-deck">
+              <article class="beat-panel is-active" data-beat="0">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">What it is</h3>
+                  <span class="beat-panel__step tnum">01 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Chazak Solutions, my consulting practice: customer-interaction CRM workflows and WordPress platforms for small organizations, including Fortheloafofgod with QR Daily Bread, and Florida's Choice.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Role</span>
+                  Owner and Solutions Consultant: scoping, client discovery, design, build and handoff.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="1">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Why I'm building it</h3>
+                  <span class="beat-panel__step tnum">02 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Small organizations need dependable ways to track client interactions and run their own web presence without in-house technical staff.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Goal</span>
+                  Give small organizations dependable client-engagement systems and websites they can operate themselves.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="2">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Current stage</h3>
+                  <span class="beat-panel__step tnum">03 / 04</span>
+                </div>
+                <span class="stage-tag">In use by small organizations</span>
+                <p class="beat-panel__lead">
+                  Client-engagement systems and web platforms in use by small organizations, plus Florida's Choice prepared for launch.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Next</span>
+                  Launch Florida's Choice and package repeatable CRM setups.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="3">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Where to find it</h3>
+                  <span class="beat-panel__step tnum">04 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Private client work. Client-engagement systems and web platforms are scoped, built and handed off directly to each organization.
+                </p>
+                <div class="where-note">Private client work</div>
+              </article>
+            </div>
+
+            <figure class="chapter__artifact" aria-hidden="true">
+              <svg class="artifact__svg" viewBox="0 0 420 260" role="presentation">
+                <line class="diag-line" x1="210" y1="62" x2="210" y2="86"/>
+                <line class="diag-line" x1="104" y1="86" x2="316" y2="86"/>
+                <line class="diag-line" x1="104" y1="86" x2="104" y2="102"/>
+                <line class="diag-line" x1="316" y1="86" x2="316" y2="102"/>
+                <line class="diag-line" x1="104" y1="170" x2="104" y2="196"/>
+                <line class="diag-line" x1="316" y1="170" x2="316" y2="196"/>
+
+                <g class="diag-node" data-node="0">
+                  <rect class="diag-box" x="62" y="14" width="296" height="48" rx="2"/>
+                  <text class="diag-label" x="210" y="36" text-anchor="middle">Scoping &amp; Client Discovery</text>
+                  <text class="diag-sub" x="210" y="53" text-anchor="middle">Direct owner-led consulting</text>
+                </g>
+
+                <g class="diag-node" data-node="1">
+                  <rect class="diag-box" x="12" y="102" width="184" height="68" rx="2"/>
+                  <text class="diag-label" x="26" y="128">CRM Workflows</text>
+                  <text class="diag-sub" x="26" y="150">Client interaction tracking</text>
+                </g>
+
+                <g class="diag-node" data-node="2">
+                  <rect class="diag-box" x="224" y="102" width="184" height="68" rx="2"/>
+                  <text class="diag-label" x="238" y="128">WordPress + Cloudflare</text>
+                  <text class="diag-sub" x="238" y="150">Self-operated web presence</text>
+                </g>
+
+                <g class="diag-node" data-node="3">
+                  <rect class="diag-box" x="12" y="196" width="184" height="48" rx="2"/>
+                  <text class="diag-label" x="26" y="218">Fortheloafofgod</text>
+                  <text class="diag-sub" x="26" y="236">QR Daily Bread</text>
+                </g>
+                <rect class="diag-box-subtle" x="224" y="196" width="184" height="48" rx="2"/>
+                <text class="diag-label" x="238" y="218">Florida's Choice</text>
+                <text class="diag-sub" x="238" y="236">Prepared for launch</text>
+              </svg>
+              <figcaption class="artifact__caption">
+                <strong>Delivery &amp; handoff blueprint</strong>
+                <span>Since February 2024</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="chapter__foot">
+            <span class="chapter__foot-label"><span class="tnum">04</span><span>Chazak Solutions</span></span>
+            <a class="chapter__foot-nav" href="#chapter-05">Next: Aristocrat</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CHAPTER 05 — Aristocrat: Mobile AI Tutor (Light / Silver)
+         ======================================================================= -->
+    <section id="chapter-05" class="chapter chapter--dark" data-surface="dark" data-chapter="5" data-title="Aristocrat" data-active-beat="0" aria-labelledby="title-05">
+      <div class="chapter__stage">
+        <div class="chapter__giant-num tnum" aria-hidden="true">05</div>
+        <div class="chapter__inner">
+          <div class="chapter__head">
+            <div class="chapter__meta">
+              <span class="chapter__meta-num tnum">Chapter 05 of 07</span>
+              <span>2026</span>
+            </div>
+            <div class="chapter__title-wrap">
+              <h2 id="title-05" class="chapter__title">Aristocrat: Mobile AI Tutor</h2>
+              <ul class="chapter__tags" aria-label="Project tags">
+                <li>Applied AI</li>
+                <li>AI tutoring</li>
+                <li>Mobile</li>
+                <li>BYOK</li>
+                <li>Learning science</li>
+              </ul>
+            </div>
+            <div class="beat-rail" role="group" aria-label="Aristocrat chapter beats">
+              <ol class="beat-rail__list">
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="0" aria-current="step">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">What it is</span>
+                      <span class="beat-rail__label--short">What</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="1">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Why I'm building it</span>
+                      <span class="beat-rail__label--short">Why</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="2">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Current stage</span>
+                      <span class="beat-rail__label--short">Stage</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="3">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Where to find it</span>
+                      <span class="beat-rail__label--short">Link</span>
+                    </span>
+                  </button>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="chapter__body">
+            <div class="beats-deck">
+              <article class="beat-panel is-active" data-beat="0">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">What it is</h3>
+                  <span class="beat-panel__step tnum">01 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  A mobile AI tutor harness for working adults, with interactive simulation labs, bring-your-own-key model access and learner data, grounded in the Model A101 research paper.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Role</span>
+                  Product design, teaching-model research, harness design and mobile build.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="1">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Why I'm building it</h3>
+                  <span class="beat-panel__step tnum">02 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Most AI study tools give answers rather than teach, and paid tutoring is out of reach for many working adults.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Goal</span>
+                  A free, phone-first tutor that teaches through guided practice and adapts to each learner.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="2">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Current stage</h3>
+                  <span class="beat-panel__step tnum">03 / 04</span>
+                </div>
+                <span class="stage-tag">In development</span>
+                <p class="beat-panel__lead">
+                  A working mobile tutor harness with simulation labs, BYOK and learner data, plus a published research paper.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Next</span>
+                  Expand the lab library and run learner studies before launch.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="3">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Where to find it</h3>
+                  <span class="beat-panel__step tnum">04 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Read the published Model A101 research paper grounding the mobile tutor harness.
+                </p>
+                <div class="where-actions">
+                  <a class="action-btn action-btn--primary" href="https://doi.org/10.13140/RG.2.2.33873.08806" target="_blank" rel="noopener noreferrer">
+                    Read Model A101 paper<span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <figure class="chapter__artifact" aria-hidden="true">
+              <svg class="artifact__svg" viewBox="0 0 420 260" role="presentation">
+                <!-- Phone frame on left -->
+                <rect class="diag-box-subtle" x="20" y="14" width="156" height="232" rx="6"/>
+                <line class="diag-line-soft" x1="76" y1="26" x2="120" y2="26"/>
+                <g class="diag-node" data-node="0">
+                  <rect class="diag-box" x="34" y="42" width="128" height="54" rx="2"/>
+                  <text class="diag-label" x="46" y="65">Guided Practice</text>
+                  <text class="diag-sub" x="46" y="84">Phone-first tutor</text>
+                </g>
+                <g class="diag-node" data-node="1">
+                  <rect class="diag-box" x="34" y="108" width="128" height="54" rx="2"/>
+                  <text class="diag-label" x="46" y="131">Simulation Labs</text>
+                  <text class="diag-sub" x="46" y="150">Interactive steps</text>
+                </g>
+                <rect class="diag-box" x="34" y="174" width="128" height="54" rx="2"/>
+                <text class="diag-label" x="46" y="197">Learner Data</text>
+                <text class="diag-sub" x="46" y="216">Adapts per session</text>
+
+                <!-- Connectors to architecture layers on right -->
+                <line class="diag-line" x1="176" y1="70" x2="216" y2="70"/>
+                <line class="diag-line" x1="176" y1="186" x2="216" y2="186"/>
+
+                <g class="diag-node" data-node="2">
+                  <rect class="diag-box" x="216" y="34" width="188" height="74" rx="2"/>
+                  <text class="diag-label" x="232" y="62">BYOK Model Access</text>
+                  <text class="diag-sub" x="232" y="84">Free for working adults</text>
+                </g>
+
+                <g class="diag-node" data-node="3">
+                  <rect class="diag-box" x="216" y="146" width="188" height="80" rx="2"/>
+                  <text class="diag-label" x="232" y="174">Model A101 Paper</text>
+                  <text class="diag-sub" x="232" y="196">Published teaching-model</text>
+                  <text class="diag-sub" x="232" y="214">research (DOI)</text>
+                </g>
+              </svg>
+              <figcaption class="artifact__caption">
+                <strong>Mobile tutor harness</strong>
+                <span>Grounded in Model A101</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="chapter__foot">
+            <span class="chapter__foot-label"><span class="tnum">05</span><span>Aristocrat</span></span>
+            <a class="chapter__foot-nav" href="#chapter-06">Next: Output Engine</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CHAPTER 06 — Output Engine (Dark / Charcoal)
+         ======================================================================= -->
+    <section id="chapter-06" class="chapter chapter--dark" data-surface="dark" data-chapter="6" data-title="Output Engine" data-active-beat="0" aria-labelledby="title-06">
+      <div class="chapter__stage">
+        <div class="chapter__giant-num tnum" aria-hidden="true">06</div>
+        <div class="chapter__inner">
+          <div class="chapter__head">
+            <div class="chapter__meta">
+              <span class="chapter__meta-num tnum">Chapter 06 of 07</span>
+              <span>2026 to present</span>
+            </div>
+            <div class="chapter__title-wrap">
+              <h2 id="title-06" class="chapter__title">Output Engine</h2>
+              <ul class="chapter__tags" aria-label="Project tags">
+                <li>Generative AI</li>
+                <li>MCP</li>
+                <li>Agentic pipelines</li>
+                <li>Video production</li>
+                <li>Claude plugin</li>
+              </ul>
+            </div>
+            <div class="beat-rail" role="group" aria-label="Output Engine chapter beats">
+              <ol class="beat-rail__list">
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="0" aria-current="step">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">What it is</span>
+                      <span class="beat-rail__label--short">What</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="1">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Why I'm building it</span>
+                      <span class="beat-rail__label--short">Why</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="2">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Current stage</span>
+                      <span class="beat-rail__label--short">Stage</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="3">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Where to find it</span>
+                      <span class="beat-rail__label--short">Link</span>
+                    </span>
+                  </button>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="chapter__body">
+            <div class="beats-deck">
+              <article class="beat-panel is-active" data-beat="0">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">What it is</h3>
+                  <span class="beat-panel__step tnum">01 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  A staged, approval-gated video-production pipeline (v0.8.0) that runs as a Claude plugin and MCP server, taking a brief through 15 LLM stages to finished creative.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Role</span>
+                  Designed and built it end to end: pipeline stages, plugin skills, MCP server and previs layer.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="1">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Why I'm building it</h3>
+                  <span class="beat-panel__step tnum">02 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Generative image and video models drift between shots and skip review, so output is inconsistent and expensive to redo.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Goal</span>
+                  A production pipeline where every step is planned, recorded and approved, so final assets stay on brief.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="2">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Current stage</h3>
+                  <span class="beat-panel__step tnum">03 / 04</span>
+                </div>
+                <span class="stage-tag">Release v0.8.0</span>
+                <p class="beat-panel__lead">
+                  A working pipeline used for real brand and product assets.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Next</span>
+                  More provider bridges and faster review loops.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="3">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Where to find it</h3>
+                  <span class="beat-panel__step tnum">04 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Link coming soon. Used for real brand and product assets while provider bridges and review loops expand.
+                </p>
+                <div class="where-note">Link coming soon</div>
+              </article>
+            </div>
+
+            <figure class="chapter__artifact" aria-hidden="true">
+              <svg class="artifact__svg" viewBox="0 0 420 260" role="presentation">
+                <!-- 15-stage contact-sheet grid (3 rows x 5 stages) -->
+                <g class="diag-node" data-node="0">
+                  <rect class="diag-box" x="12" y="16" width="72" height="44" rx="2"/><text class="diag-label" x="48" y="43" text-anchor="middle">01 Brief</text>
+                  <rect class="diag-box" x="93" y="16" width="72" height="44" rx="2"/><text class="diag-label" x="129" y="43" text-anchor="middle">02</text>
+                  <rect class="diag-box" x="174" y="16" width="72" height="44" rx="2"/><text class="diag-label" x="210" y="43" text-anchor="middle">03</text>
+                  <rect class="diag-box" x="255" y="16" width="72" height="44" rx="2"/><text class="diag-label" x="291" y="43" text-anchor="middle">04</text>
+                  <rect class="diag-box" x="336" y="16" width="72" height="44" rx="2"/><text class="diag-label" x="372" y="43" text-anchor="middle">05</text>
+                </g>
+                <g class="diag-node" data-node="1">
+                  <rect class="diag-box" x="12" y="72" width="72" height="44" rx="2"/><text class="diag-label" x="48" y="99" text-anchor="middle">06</text>
+                  <rect class="diag-box" x="93" y="72" width="72" height="44" rx="2"/><text class="diag-label" x="129" y="99" text-anchor="middle">07</text>
+                  <rect class="diag-box" x="174" y="72" width="72" height="44" rx="2"/><text class="diag-label" x="210" y="99" text-anchor="middle">08 Previs</text>
+                  <rect class="diag-box" x="255" y="72" width="72" height="44" rx="2"/><text class="diag-label" x="291" y="99" text-anchor="middle">09</text>
+                  <rect class="diag-box" x="336" y="72" width="72" height="44" rx="2"/><text class="diag-label" x="372" y="99" text-anchor="middle">10 Gate</text>
+                </g>
+                <g class="diag-node" data-node="2">
+                  <rect class="diag-box" x="12" y="128" width="72" height="44" rx="2"/><text class="diag-label" x="48" y="155" text-anchor="middle">11</text>
+                  <rect class="diag-box" x="93" y="128" width="72" height="44" rx="2"/><text class="diag-label" x="129" y="155" text-anchor="middle">12</text>
+                  <rect class="diag-box" x="174" y="128" width="72" height="44" rx="2"/><text class="diag-label" x="210" y="155" text-anchor="middle">13</text>
+                  <rect class="diag-box" x="255" y="128" width="72" height="44" rx="2"/><text class="diag-label" x="291" y="155" text-anchor="middle">14</text>
+                  <rect class="diag-box" x="336" y="128" width="72" height="44" rx="2"/><text class="diag-label" x="372" y="155" text-anchor="middle">15 Final</text>
+                </g>
+                <g class="diag-node" data-node="3">
+                  <rect class="diag-box" x="12" y="196" width="396" height="46" rx="2"/>
+                  <text class="diag-label" x="210" y="224" text-anchor="middle">Claude Plugin + MCP Server (v0.8.0)</text>
+                </g>
+              </svg>
+              <figcaption class="artifact__caption">
+                <strong>15-stage approval contact sheet</strong>
+                <span>Every step recorded</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="chapter__foot">
+            <span class="chapter__foot-label"><span class="tnum">06</span><span>Output Engine</span></span>
+            <a class="chapter__foot-nav" href="#chapter-07">Next: Herculean</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         CHAPTER 07 — Herculean (Light / Silver)
+         ======================================================================= -->
+    <section id="chapter-07" class="chapter chapter--dark" data-surface="dark" data-chapter="7" data-title="Herculean" data-active-beat="0" aria-labelledby="title-07">
+      <div class="chapter__stage">
+        <div class="chapter__giant-num tnum" aria-hidden="true">07</div>
+        <div class="chapter__inner">
+          <div class="chapter__head">
+            <div class="chapter__meta">
+              <span class="chapter__meta-num tnum">Chapter 07 of 07</span>
+              <span>2026 to present</span>
+            </div>
+            <div class="chapter__title-wrap">
+              <h2 id="title-07" class="chapter__title">Herculean</h2>
+              <ul class="chapter__tags" aria-label="Project tags">
+                <li>Compliance</li>
+                <li>PostgreSQL</li>
+                <li>Rust</li>
+                <li>SOC 2</li>
+                <li>Evaluation</li>
+              </ul>
+            </div>
+            <div class="beat-rail" role="group" aria-label="Herculean chapter beats">
+              <ol class="beat-rail__list">
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="0" aria-current="step">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">What it is</span>
+                      <span class="beat-rail__label--short">What</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="1">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Why I'm building it</span>
+                      <span class="beat-rail__label--short">Why</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="2">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Current stage</span>
+                      <span class="beat-rail__label--short">Stage</span>
+                    </span>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="beat-rail__btn" data-beat-target="3">
+                    <span class="beat-rail__track" aria-hidden="true"><span class="beat-rail__fill"></span></span>
+                    <span class="beat-rail__label">
+                      <span class="beat-rail__label--full">Where to find it</span>
+                      <span class="beat-rail__label--short">Link</span>
+                    </span>
+                  </button>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="chapter__body">
+            <div class="beats-deck">
+              <article class="beat-panel is-active" data-beat="0">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">What it is</h3>
+                  <span class="beat-panel__step tnum">01 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  A compliance-first product and evaluation platform: a Rust CLI that checks PostgreSQL database setups against SOC 2 privacy and security criteria, with a managed platform in development.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Role</span>
+                  Product direction, spec, architecture and build of the CLI and platform MVP.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="1">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Why I'm building it</h3>
+                  <span class="beat-panel__step tnum">02 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Compliance evidence lags behind fast-moving, AI-built software, and gaps surface late in audits.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Goal</span>
+                  Continuous, automated checks that show where a database stands against SOC 2 criteria.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="2">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Current stage</h3>
+                  <span class="beat-panel__step tnum">03 / 04</span>
+                </div>
+                <span class="stage-tag">Working toward v0.2.0</span>
+                <p class="beat-panel__lead">
+                  An open-core CLI and a local platform MVP with 17 workspace tests passing against real PostgreSQL.
+                </p>
+                <p class="beat-panel__sub">
+                  <span class="beat-panel__sub-label">Next</span>
+                  Auditor review of mappings and a hosted platform deployment.
+                </p>
+              </article>
+
+              <article class="beat-panel" data-beat="3">
+                <div class="beat-panel__head">
+                  <h3 class="beat-panel__heading">Where to find it</h3>
+                  <span class="beat-panel__step tnum">04 / 04</span>
+                </div>
+                <p class="beat-panel__lead">
+                  Open-core Rust CLI repository with SOC 2 PostgreSQL checks and workspace tests.
+                </p>
+                <div class="where-actions">
+                  <a class="action-btn action-btn--primary" href="https://github.com/Herculean-io/herculean" target="_blank" rel="noopener noreferrer">
+                    View Herculean on GitHub<span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <figure class="chapter__artifact" aria-hidden="true">
+              <svg class="artifact__svg" viewBox="0 0 420 260" role="presentation">
+                <line class="diag-line" x1="196" y1="54" x2="224" y2="54"/>
+                <line class="diag-line" x1="210" y1="90" x2="210" y2="112"/>
+                <line class="diag-line" x1="210" y1="176" x2="210" y2="196"/>
+
+                <g class="diag-node" data-node="0">
+                  <rect class="diag-box" x="12" y="18" width="184" height="72" rx="2"/>
+                  <text class="diag-label" x="26" y="46">Rust CLI</text>
+                  <text class="diag-sub" x="26" y="68">Open-core inspector</text>
+                </g>
+
+                <g class="diag-node" data-node="1">
+                  <rect class="diag-box" x="224" y="18" width="184" height="72" rx="2"/>
+                  <text class="diag-label" x="238" y="46">SOC 2 Criteria</text>
+                  <text class="diag-sub" x="238" y="68">Privacy &amp; security checks</text>
+                </g>
+
+                <g class="diag-node" data-node="2">
+                  <rect class="diag-box" x="12" y="112" width="396" height="64" rx="2"/>
+                  <text class="diag-label" x="28" y="140">17 Workspace Tests Passing</text>
+                  <text class="diag-sub" x="28" y="160">Verified against real PostgreSQL</text>
+                </g>
+
+                <g class="diag-node" data-node="3">
+                  <rect class="diag-box" x="12" y="196" width="396" height="46" rx="2"/>
+                  <text class="diag-label" x="210" y="224" text-anchor="middle">Local Platform MVP (Working toward v0.2.0)</text>
+                </g>
+              </svg>
+              <figcaption class="artifact__caption">
+                <strong>Continuous compliance checks</strong>
+                <span>PostgreSQL + SOC 2</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="chapter__foot">
+            <span class="chapter__foot-label"><span class="tnum">07</span><span>Herculean</span></span>
+            <a class="chapter__foot-nav" href="#about">Next: About</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. About / Why I Do This (Charcoal dark ground)
+         ======================================================================= -->
+    <section id="about" class="about" data-surface="dark" aria-labelledby="about-heading">
+      <div class="about__inner">
+        <div class="about__top">
+          <h2 id="about-heading" class="about__heading">
+            I turn messy business problems into working systems.
+          </h2>
+
+          <div class="about__bio">
+            <p>
+              I consult directly with business owners, design what they need, and ship it with tests, documentation and AI where it actually helps.
+            </p>
+            <p>
+              My work spans client operations platforms, multi-agent engineering workflows, evaluated AI pipelines and AI tutoring, backed by 3.5 years in IT operations.
+            </p>
+          </div>
+        </div>
+
+        <div class="skills-block">
+          <h3 class="skills-block__title">Skills</h3>
+          <ol class="skills-grid">
+            <li class="skill-cell"><span class="skill-cell__index tnum">01</span><span class="skill-cell__name">Solutions engineering</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">02</span><span class="skill-cell__name">Technical consulting</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">03</span><span class="skill-cell__name">Client discovery</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">04</span><span class="skill-cell__name">Applied AI / LLM systems</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">05</span><span class="skill-cell__name">Multi-agent orchestration</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">06</span><span class="skill-cell__name">LLM evaluation</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">07</span><span class="skill-cell__name">MCP</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">08</span><span class="skill-cell__name">TypeScript</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">09</span><span class="skill-cell__name">Python</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">10</span><span class="skill-cell__name">PostgreSQL</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">11</span><span class="skill-cell__name">Rust</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">12</span><span class="skill-cell__name">Azure</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">13</span><span class="skill-cell__name">Cloudflare</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">14</span><span class="skill-cell__name">Test-driven development</span></li>
+            <li class="skill-cell"><span class="skill-cell__index tnum">15</span><span class="skill-cell__name">IT operations</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       5. Contact / Footer (Silver light ground)
+       ========================================================================= -->
+  <footer id="contact" class="site-footer surface-flip" data-surface="light" data-header-theme="dark" aria-labelledby="contact-heading">
+    <div class="site-footer__inner">
+      <div class="footer-top">
+        <div>
+          <h2 id="contact-heading" class="footer-title">Jason Joseph</h2>
+          <p class="footer-lead">
+            Solutions engineer and technical consultant who ships applied AI systems for real businesses.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a class="action-btn action-btn--primary" href="mailto:jasonjosephit@gmail.com">
+            jasonjosephit@gmail.com
+          </a>
+          <a class="action-btn action-btn--outline" href="https://github.com/JasonJosephIT" target="_blank" rel="noopener noreferrer">
+            GitHub<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a class="action-btn action-btn--outline" href="https://www.linkedin.com/in/jasonjosephit/" target="_blank" rel="noopener noreferrer">
+            LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a class="action-btn action-btn--outline" href="/resume">
+            Resume
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-chapters" aria-label="Jump to project chapter">
+          <span class="footer-chapters__label">Chapters</span>
+          <a href="#chapter-01" class="tnum" aria-label="Chapter 01: Holson's Produce">01</a>
+          <a href="#chapter-02" class="tnum" aria-label="Chapter 02: Ares">02</a>
+          <a href="#chapter-03" class="tnum" aria-label="Chapter 03: Know Your Vote">03</a>
+          <a href="#chapter-04" class="tnum" aria-label="Chapter 04: Chazak Solutions">04</a>
+          <a href="#chapter-05" class="tnum" aria-label="Chapter 05: Aristocrat">05</a>
+          <a href="#chapter-06" class="tnum" aria-label="Chapter 06: Output Engine">06</a>
+          <a href="#chapter-07" class="tnum" aria-label="Chapter 07: Herculean">07</a>
+        </div>
+        <a class="footer-top-link" href="#top">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var BEAT_LABELS = [
+        'What it is',
+        "Why I'm building it",
+        'Current stage',
+        'Where to find it'
+      ];
+      var BEAT_COUNT = 4;
+
+      var header = document.getElementById('site-header');
+      var hero = document.getElementById('top');
+      var bookCoverWrap = document.getElementById('book-cover-wrap');
+      var liveRegion = document.getElementById('beat-live-region');
+      var themedSections = Array.prototype.slice.call(document.querySelectorAll('[data-surface]'));
+      var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+      var reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var shortViewportQuery = window.matchMedia('(max-height: 640px)');
+
+      var clamp = function (val, min, max) {
+        return val < min ? min : (val > max ? max : val);
+      };
+
+      var isStaticMode = function () {
+        return reduceMotionQuery.matches || shortViewportQuery.matches;
+      };
+
+      var chapterModels = chapters.map(function (el) {
+        return {
+          el: el,
+          title: el.getAttribute('data-title') || 'Project',
+          giantNum: el.querySelector('.chapter__giant-num'),
+          titleWrap: el.querySelector('.chapter__title-wrap'),
+          panels: Array.prototype.slice.call(el.querySelectorAll('.beat-panel')),
+          railBtns: Array.prototype.slice.call(el.querySelectorAll('.beat-rail__btn')),
+          railFills: Array.prototype.slice.call(el.querySelectorAll('.beat-rail__fill')),
+          activeBeat: 0
+        };
+      });
+
+      var announceTimer = null;
+
+      function announceBeat(model, beatIndex, immediate) {
+        if (!liveRegion) return;
+        var msg =
+          model.title + ': Beat ' + (beatIndex + 1) + ' of ' + BEAT_COUNT + ', ' + (BEAT_LABELS[beatIndex] || '');
+        if (announceTimer) {
+          window.clearTimeout(announceTimer);
+          announceTimer = null;
+        }
+        if (immediate) {
+          liveRegion.textContent = msg;
+        } else {
+          announceTimer = window.setTimeout(function () {
+            liveRegion.textContent = msg;
+          }, 180);
+        }
+      }
+
+      function applyPanelAccessibility(model) {
+        var staticNow = isStaticMode();
+        model.panels.forEach(function (panel, idx) {
+          var active = staticNow || idx === model.activeBeat;
+          panel.classList.toggle('is-active', idx === model.activeBeat);
+          if (active) {
+            panel.removeAttribute('inert');
+            panel.removeAttribute('aria-hidden');
+          } else {
+            panel.setAttribute('inert', '');
+            panel.setAttribute('aria-hidden', 'true');
+          }
+        });
+      }
+
+      function setChapterBeat(model, beatIndex, shouldAnnounce) {
+        if (model.activeBeat === beatIndex) return;
+        model.activeBeat = beatIndex;
+        model.el.setAttribute('data-active-beat', String(beatIndex));
+
+        applyPanelAccessibility(model);
+
+        model.railBtns.forEach(function (btn, idx) {
+          if (idx === beatIndex) {
+            btn.setAttribute('aria-current', 'step');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+
+        if (shouldAnnounce === 'immediate') {
+          announceBeat(model, beatIndex, true);
+        } else if (shouldAnnounce === 'debounced') {
+          announceBeat(model, beatIndex, false);
+        }
+      }
+
+      function scrollToBeat(model, beatIndex) {
+        if (isStaticMode()) return;
+        var rect = model.el.getBoundingClientRect();
+        var topDoc = window.scrollY + rect.top;
+        var travel = Math.max(1, model.el.offsetHeight - window.innerHeight);
+        var targetProgress = (beatIndex + 0.14) / BEAT_COUNT;
+        var targetY = topDoc + travel * clamp(targetProgress, 0, 0.96);
+        setChapterBeat(model, beatIndex, 'immediate');
+        window.scrollTo({
+          top: Math.round(targetY),
+          behavior: reduceMotionQuery.matches ? 'auto' : 'smooth'
+        });
+      }
+
+      // Bind rail buttons (no focusin scroll hijack)
+      chapterModels.forEach(function (model) {
+        applyPanelAccessibility(model);
+        model.railBtns.forEach(function (btn, idx) {
+          btn.addEventListener('click', function () {
+            scrollToBeat(model, idx);
+          });
+        });
+      });
+
+      function resetStaticStyles() {
+        if (bookCoverWrap) {
+          bookCoverWrap.style.transform = '';
+        }
+        chapterModels.forEach(function (model) {
+          applyPanelAccessibility(model);
+          if (model.giantNum) {
+            model.giantNum.style.transform = '';
+            model.giantNum.style.opacity = '';
+          }
+          if (model.titleWrap) {
+            model.titleWrap.style.transform = '';
+            model.titleWrap.style.opacity = '';
+          }
+        });
+      }
+
+      function syncHeaderTheme() {
+        if (!header) return;
+        var probeY = (header.offsetHeight || 64) * 0.5;
+        var nextTheme = 'light';
+        // Reverse order: a nested surface (the hero banner) wins over the section that contains it.
+        for (var i = themedSections.length - 1; i >= 0; i--) {
+          var rect = themedSections[i].getBoundingClientRect();
+          if (rect.top <= probeY && rect.bottom > probeY) {
+            nextTheme = themedSections[i].getAttribute('data-header-theme') || themedSections[i].getAttribute('data-surface') || 'light';
+            break;
+          }
+        }
+        if (header.getAttribute('data-theme') !== nextTheme) {
+          header.setAttribute('data-theme', nextTheme);
+        }
+      }
+
+      var ticking = false;
+      var viewportH = window.innerHeight || 900;
+      var lastStatic = isStaticMode();
+
+      function updateFrame() {
+        ticking = false;
+
+        syncHeaderTheme();
+
+        var staticNow = isStaticMode();
+        if (staticNow !== lastStatic) {
+          lastStatic = staticNow;
+          chapterModels.forEach(applyPanelAccessibility);
+        }
+
+        if (staticNow) {
+          resetStaticStyles();
+          return;
+        }
+
+        // Gentle scroll-linked scale on the book cover as the reader leaves the hero
+        if (hero && bookCoverWrap) {
+          var heroRect = hero.getBoundingClientRect();
+          var heroSpan = Math.max(1, heroRect.height);
+          var heroOut = clamp(-heroRect.top / heroSpan, 0, 1);
+          var coverScale = 1 - heroOut * 0.05;
+          var coverY = heroOut * -16;
+          bookCoverWrap.style.transform =
+            'translate3d(0, ' + coverY.toFixed(1) + 'px, 0) scale(' + coverScale.toFixed(4) + ')';
+        }
+
+        // Batch DOM reads for all chapters before writes
+        var measurements = chapterModels.map(function (model) {
+          var rect = model.el.getBoundingClientRect();
+          return {
+            top: rect.top,
+            height: rect.height
+          };
+        });
+
+        for (var i = 0; i < chapterModels.length; i++) {
+          var model = chapterModels[i];
+          var m = measurements[i];
+          var travel = Math.max(1, m.height - viewportH);
+          var rawP = -m.top / travel;
+          var p = clamp(rawP, 0, 1);
+          var entry = clamp((viewportH - m.top) / (viewportH * 0.85), 0, 1);
+
+          if (m.top > viewportH * 1.4 || m.top + m.height < -viewportH * 0.4) {
+            continue;
+          }
+
+          if (model.giantNum) {
+            var numScale = 0.94 + entry * 0.06 - p * 0.03;
+            var numOpacity = 0.25 + entry * 0.35 - p * 0.10;
+            var driftY = (p - 0.5) * -18;
+            model.giantNum.style.transform =
+              'translate3d(0, ' + driftY.toFixed(1) + 'px, 0) scale(' + numScale.toFixed(4) + ')';
+            model.giantNum.style.opacity = clamp(numOpacity, 0.2, 0.65).toFixed(3);
+          }
+
+          if (model.titleWrap) {
+            var titleScale = 0.97 + entry * 0.03;
+            var titleY = (1 - entry) * 10;
+            var titleOpacity = 0.35 + entry * 0.65;
+            model.titleWrap.style.transform =
+              'translate3d(0, ' + titleY.toFixed(1) + 'px, 0) scale(' + titleScale.toFixed(4) + ')';
+            model.titleWrap.style.opacity = titleOpacity.toFixed(3);
+          }
+
+          // Update 4-segment progress rail via clip-path
+          for (var b = 0; b < BEAT_COUNT; b++) {
+            var sliceStart = b / BEAT_COUNT;
+            var sliceProgress = clamp((p - sliceStart) * BEAT_COUNT, 0, 1);
+            if (b === 0 && p < 0.03) {
+              sliceProgress = Math.max(0.12, sliceProgress);
+            }
+            var rightInset = (1 - sliceProgress) * 100;
+            if (model.railFills[b]) {
+              model.railFills[b].style.clipPath = 'inset(0 ' + rightInset.toFixed(2) + '% 0 0)';
+            }
+          }
+
+          var activeBeat = Math.min(BEAT_COUNT - 1, Math.floor(p * BEAT_COUNT));
+          setChapterBeat(model, activeBeat, 'debounced');
+        }
+      }
+
+      function requestUpdate() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateFrame);
+        }
+      }
+
+      window.addEventListener('scroll', requestUpdate, { passive: true });
+      window.addEventListener('resize', function () {
+        viewportH = window.innerHeight || 900;
+        requestUpdate();
+      }, { passive: true });
+
+      if (typeof reduceMotionQuery.addEventListener === 'function') {
+        reduceMotionQuery.addEventListener('change', requestUpdate);
+        shortViewportQuery.addEventListener('change', requestUpdate);
+      }
+
+      requestUpdate();
+    })();
+  </script>
+  <div class="energy-lines" aria-hidden="true"></div>
+  <script>
+    /* Energy lines: take over the cover art's lines where the art fades out and run them to the
+       end of the page as glowing ribbons of braided strands, drawn just ahead of the reader as they scroll. Every curve
+       is sized in px, so a longer page gets more waves, never stretched ones. One canvas near
+       the viewport is redrawn on scroll (no library). Reduced motion: drawn in full. */
+    (function () {
+      var layer = document.querySelector('.energy-lines');
+      var banner = document.querySelector('.hero-banner');
+      var art = document.querySelector('.hero-banner__art');
+      if (!layer || !banner) return;
+      var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      layer.replaceChildren(canvas);
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var strands = [], ribbons = [], W = 0, H = 0, startY = 0, unit = 1, dpr = 1, ticking = false, timer = 0, words = [], until = 0;
+      var TAU = Math.PI * 2, STEP = 12, OVER = 130, GLOW = [[44, 0.028], [26, 0.04], [12, 0.06]];
+
+      function rng(seed) {
+        return function () {
+          seed = (seed + 0x6D2B79F5) | 0;
+          var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // Page x and slope of each art line, OVER px above the art's bottom edge.
+      function exitPoints(cw, ch, left) {
+        var pts = [];
+        try {
+          if (art && art.complete && art.naturalWidth) {
+            var nw = art.naturalWidth, nh = art.naturalHeight;
+            var fit = getComputedStyle(art).objectFit === 'contain' ? Math.min : Math.max;
+            var s = fit(cw / nw, ch / nh), rw = nw * s, rh = nh * s;
+            var pos = getComputedStyle(art).objectPosition.split(' ');
+            var px = parseFloat(pos[0]) / 100, py = parseFloat(pos[1] || '50') / 100;
+            var ox = (cw - rw) * px, oy = (ch - rh) * py;
+            var row = Math.min(nh - 1, Math.max(0, Math.floor((ch - OVER - oy) / s)));
+            // naturalWidth is density-corrected for srcset images, so draw the whole image at that size first.
+            // Sample at up to 1600px wide so neighbouring lines stay apart.
+            var k = Math.max(1, 1600 / nw), cw2 = Math.round(nw * k), ch2 = Math.round(nh * k);
+            var r2 = Math.min(ch2 - 1, Math.round(row * k)), rows = Math.min(8, r2 + 1), c = document.createElement('canvas');
+            c.width = cw2; c.height = ch2;
+            var g = c.getContext('2d', { willReadFrequently: true });
+            g.drawImage(art, 0, 0, cw2, ch2);
+            var peaks = function (bottom) {
+              var d = g.getImageData(0, Math.max(0, bottom - rows + 1), cw2, rows).data, alpha = new Uint8Array(cw2), run = -1, out = [];
+              for (var yy = 0; yy < rows; yy++) for (var xx = 0; xx < cw2; xx++) alpha[xx] = Math.max(alpha[xx], d[(yy * cw2 + xx) * 4 + 3]);
+              // Local peaks, so a wide glowing ribbon yields several strands.
+              for (var x = 3; x < cw2 - 3; x++) {
+                if (alpha[x] > 60 && alpha[x] >= alpha[x - 1] && alpha[x] > alpha[x + 1] && alpha[x] >= alpha[x - 3] && alpha[x] >= alpha[x + 3] && x - run > 4) { out.push(x); run = x; }
+              }
+              return out;
+            };
+            var here = peaks(r2), gap = 12, below = peaks(Math.min(ch2 - 1, r2 + gap));
+            here.forEach(function (x) {
+              var near = below.reduce(function (m, v) { return Math.abs(v - x) < Math.abs(m - x) ? v : m; }, Infinity);
+              var slope = Math.abs(near - x) <= gap * 1.6 ? (near - x) / gap : 0;
+              var sx = (left || 0) + ox + (x / k) * s;
+              if (sx > 2 && sx < (left || 0) + cw - 2) pts.push({ x: sx, m: slope });
+            });
+          }
+        } catch (e) { pts = []; layer.setAttribute('data-exit-error', String(e && e.message || e)); }
+        layer.setAttribute('data-exits', pts.length);
+        if (pts.length < 6) {
+          pts = [];
+          for (var i = 0; i < 18; i++) pts.push({ x: cw * (0.45 + 0.5 * i / 17), m: 0 });
+        }
+        return pts;
+      }
+
+      // Text that sits straight on the page ground; the lines dim behind it so it stays readable.
+      function findWords() {
+        words = [];
+        var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) {
+          var node = walk.currentNode, el = node.parentElement;
+          if (!node.data.trim() || !el.closest('main, .site-footer') || el.closest('svg, script, style')) continue;
+          var filled = false;
+          for (var q = el; q && q !== document.body && !filled; q = q.parentElement) {
+            var c = getComputedStyle(q).backgroundColor.match(/[\d.]+/g);
+            filled = !!c && (c.length < 4 || +c[3] > 0.5);
+          }
+          if (filled) continue;
+          var range = document.createRange();
+          range.selectNodeContents(node);
+          words.push({ range: range, panel: el.closest('.beat-panel') });
+        }
+      }
+
+      // Soft-edged stamp, drawn as nine slices so its edges keep their size on any text block.
+      var EDGE = 26, stamp = (function () {
+        var c = document.createElement('canvas'), n = EDGE * 2 + 2, g, x, y;
+        c.width = c.height = n; g = c.getContext('2d');
+        var img = g.createImageData(n, n), ease = function (v) { v = Math.min(1, Math.min(v, n - 1 - v) / EDGE); return v * v * (3 - 2 * v); };
+        for (y = 0; y < n; y++) for (x = 0; x < n; x++) img.data[(y * n + x) * 4 + 3] = 255 * ease(x) * ease(y);
+        g.putImageData(img, 0, 0);
+        return c;
+      })();
+
+      function quiet(x, y, w, h) {
+        var e = EDGE, xs = [x, x + e, x + w - e], ys = [y, y + e, y + h - e], ws = [e, w - 2 * e, e], hs = [e, h - 2 * e, e];
+        var at = [0, e, e + 2], len = [e, 2, e];
+        for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) ctx.drawImage(stamp, at[i], at[j], len[i], len[j], xs[i], ys[j], ws[i], hs[j]);
+      }
+
+      function build() {
+        layer.style.height = '0px';
+        W = document.documentElement.clientWidth;
+        var b = banner.getBoundingClientRect(), a = art ? art.getBoundingClientRect() : b;
+        startY = a.bottom + window.scrollY - OVER;
+        H = Math.max(0, document.documentElement.scrollHeight - startY);
+        layer.style.top = startY + 'px';
+        layer.style.height = H + 'px';
+        unit = Math.min(1, Math.max(0.45, W / 1440));
+        dpr = Math.min(window.devicePixelRatio || 1, W < 860 ? 2 : 1.5);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(window.innerHeight * 1.6 * dpr);
+        canvas.style.height = canvas.height / dpr + 'px';
+
+        var r = rng(1931), pts = exitPoints(a.width, a.height, a.left), i, j, id = 0;
+        var small = W < 860, nb = small ? 4 : 7, per = small ? 15 : 20, n = nb * per, L = Math.max(0.62, unit);
+        strands = []; ribbons = [];
+        for (i = 0; i < nb; i++) {
+          // A ribbon: a bright tight core, loose strands around it and a soft glow under it.
+          var b1 = {
+            x: W * (0.02 + 0.96 * (i + 0.5) / nb),
+            sway: (78 + r() * 52) * unit, swayL: (980 + r() * 380) * L, swayP: r() * TAU,
+            drift: W * (0.05 + r() * 0.04), driftL: (2300 + r() * 1300) * L, driftP: r() * TAU,
+            twistL: (760 + r() * 420) * L, twistP: r() * TAU
+          }, own = [];
+          for (j = 0; j < per; j++, id++) {
+            var from = pts[Math.floor(id * pts.length / n)], core = j % 5 < 2;
+            own.push({
+              x0: from.x + (r() - 0.5) * 2, m: Math.max(-1.4, Math.min(1.4, from.m)), b: b1,
+              off: (core ? (r() * 2 - 1) * 9 : (r() < 0.5 ? -1 : 1) * (18 + r() * 52)) * Math.max(0.55, unit),
+              turn: core ? r() * 0.5 : r() * 1.6,
+              wob: core ? 1.5 : (4 + r() * 9) * unit, wobL: (420 + r() * 300) * L, wobP: r() * TAU,
+              join: (420 + r() * 260) * L,
+              lag: r() * 220,
+              width: core ? 1 + r() * 0.8 : 0.7 + r() * 0.5,
+              alpha: core ? 0.3 + r() * 0.2 : 0.14 + r() * 0.16
+            });
+          }
+          strands = strands.concat(own);
+          ribbons.push(own[0]);
+        }
+        findWords();
+        layer.setAttribute('data-strands', n);
+        draw();
+      }
+
+      // Page x of a strand at depth y: it leaves the art at the art's own angle, then eases onto its
+      // ribbon's S-curves, twisting around the core.
+      function strandX(s, y) {
+        var b = s.b, t = Math.min(1, y / s.join);
+        t = t * t * (3 - 2 * t);
+        var x = b.x + b.drift * Math.sin(TAU * y / b.driftL + b.driftP)
+          + b.sway * Math.sin(TAU * y / b.swayL + b.swayP)
+          + s.off * Math.cos(TAU * y / b.twistL + b.twistP + s.turn)
+          + s.wob * Math.sin(TAU * y / s.wobL + s.wobP);
+        var lead = s.x0 + s.m * 110 * (1 - Math.exp(-y / 110));
+        return lead + (x - lead) * t;
+      }
+
+      function trace(s, from, to, top) {
+        ctx.beginPath();
+        ctx.moveTo(strandX(s, from), from - top);
+        for (var y = (Math.floor(from / STEP) + 1) * STEP; y < to; y += STEP) ctx.lineTo(strandX(s, y), y - top);
+        ctx.lineTo(strandX(s, to), to - top);
+        ctx.stroke();
+      }
+
+      function draw() {
+        ticking = false;
+        // Read text positions before touching the canvas, so this never forces a second layout.
+        var boxes = [], origin = window.scrollY - startY;
+        words.forEach(function (o) {
+          if (o.panel && o.panel.getAttribute('aria-hidden') === 'true') return;
+          var q = o.range.getBoundingClientRect();
+          if (q.width && q.bottom > 0 && q.top < window.innerHeight) boxes.push(q);
+        });
+        var vh = window.innerHeight, tall = canvas.height / dpr;
+        var p = Math.min(1, Math.max(0, window.scrollY / Math.max(1, document.documentElement.scrollHeight - vh)));
+        var top = Math.max(0, Math.min(Math.max(0, H - tall), window.scrollY - startY - vh * 0.3));
+        var front = window.scrollY + vh * (0.9 + 0.12 * p) - startY;
+        canvas.style.transform = 'translateY(' + top + 'px)';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, tall);
+        ctx.strokeStyle = '#cecece';
+        ctx.lineCap = ctx.lineJoin = 'round';
+        var i, k, tipOf = function (s) { return reduce.matches ? H : Math.min(H, front - s.lag * (1 - p)); };
+        // Glow under each ribbon's core
+        for (i = 0; i < ribbons.length; i++) {
+          var gEnd = Math.min(tipOf(ribbons[i]), top + tall);
+          for (k = 0; k < GLOW.length; k++) {
+            // Wider glow stops earlier, so the growing tip tapers
+            var gCut = tipOf(ribbons[i]) < H ? Math.min(gEnd, tipOf(ribbons[i]) - GLOW[k][0] * 3) : gEnd;
+            ctx.lineWidth = GLOW[k][0] * Math.max(0.6, unit);
+            ctx.globalAlpha = GLOW[k][1];
+            if (gCut > top) trace(ribbons[i], top, gCut, top);
+          }
+        }
+        for (i = 0; i < strands.length; i++) {
+          var s = strands[i];
+          var tip = tipOf(s);
+          var end = Math.min(tip, top + tall);
+          if (end <= top) continue;
+          ctx.lineWidth = s.width;
+          ctx.globalAlpha = s.alpha;
+          trace(s, top, end, top);
+          // The growing end is a little brighter, so the lines read as moving energy.
+          if (tip < H && tip <= top + tall) {
+            ctx.globalAlpha = s.alpha * 0.9;
+            trace(s, Math.max(top, tip - 90), tip, top);
+          }
+        }
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.globalAlpha = 0.96;
+        boxes.forEach(function (q) {
+          quiet(q.left - 20, q.top + origin - top - 18, q.width + 40, Math.max(q.height + 36, EDGE * 2 + 2));
+        });
+        ctx.globalCompositeOperation = 'source-over';
+        // Fade in over the stretch where the art fades out
+        if (top < OVER) {
+          var fade = ctx.createLinearGradient(0, -top, 0, OVER - top);
+          fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.globalAlpha = 1; ctx.fillStyle = fade;
+          ctx.fillRect(0, 0, W, OVER - top);
+          ctx.globalCompositeOperation = 'source-over';
+        }
+        // Chapter text keeps easing for a moment after the scroll stops; follow it.
+        if (performance.now() < until && !ticking) { ticking = true; requestAnimationFrame(draw); }
+        layer.setAttribute('data-drawn', Math.round(Math.max(0, Math.min(1, front / Math.max(1, H))) * 100));
+      }
+
+      function later() { clearTimeout(timer); timer = setTimeout(build, 200); }
+
+      window.addEventListener('scroll', function () {
+        until = performance.now() + 500;
+        if (!ticking) { ticking = true; requestAnimationFrame(draw); }
+      }, { passive: true });
+      window.addEventListener('resize', later);
+      if (window.ResizeObserver) new ResizeObserver(later).observe(document.querySelector('main') || document.body);
+      if (art && !art.complete) art.addEventListener('load', later, { once: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+      if (reduce.addEventListener) reduce.addEventListener('change', draw);
+      build();
+    })();
+  </script>
+</body>
+</html>

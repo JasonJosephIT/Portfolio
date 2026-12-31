@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jason Joseph, solutions engineer and technical consultant</title>
+<meta name="description" content="Solutions engineer and technical consultant who ships applied AI systems for real businesses">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&amp;family=Instrument+Sans:wght@400..700&amp;display=swap">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+/* Brand tokens: design.md */
+:root{
+  --bg:#f5ecd7; --surface:#ebd3a2; --surface-sage:#dfe0c8;
+  --sage:#6b7140; --sage-soft:#a9ad86; --sienna:#bb7125; --sienna-ink:#8a4f16;
+  --slate:#34454c; --muted:#5d6a6c; --line:rgba(52,69,76,.10); --line-2:rgba(52,69,76,.24);
+  --display:"Fraunces",Georgia,serif; --body:"Instrument Sans",system-ui,sans-serif;
+  --r:20px; --r-lg:28px; --pill:999px;
+  --gutter:clamp(1.125rem,4.2vw,3.5rem); --section:clamp(6rem,14vh,10rem);
+  --nav:4.5rem; --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,::before,::after{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--slate);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ol,ul{margin:0;padding:0;font-weight:inherit}
+ol,ul{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--slate);outline-offset:4px;border-radius:4px}
+::selection{background:var(--slate);color:var(--bg)}
+.wrap{width:100%;max-width:88rem;margin-inline:auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:1rem;top:-5rem;z-index:20;background:var(--slate);color:var(--bg);padding:.75rem 1rem;border-radius:12px}
+.skip:focus{top:1rem}
+h2{font:500 clamp(2.5rem,5.4vw,4.75rem)/1 var(--display);letter-spacing:-.02em;text-wrap:balance}
+
+/* Button and link: the template's pill with the wave that appears on hover */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.875rem 1.75rem;border-radius:var(--pill);background:var(--slate);color:var(--bg);font-weight:600;line-height:1.2;text-decoration:none;transition:scale .16s var(--ease)}
+.btn:active{scale:.98}
+.btn__label{transition:translate .3s var(--ease)}
+.btn__wave{position:absolute;right:1rem;top:50%;translate:0 -50%;display:flex;gap:2px;height:.875rem;align-items:center;opacity:0;transition:opacity .25s}
+.btn__wave i{width:3px;height:45%;border-radius:2px;background:currentColor}
+.btn__wave i:nth-child(2){height:100%}.btn__wave i:nth-child(3){height:65%}
+@media (hover:hover) and (pointer:fine){.btn:hover .btn__label{translate:-.5rem}.btn:hover .btn__wave{opacity:1}}
+.link{display:inline-block;padding-block:.5rem;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.link:hover{text-decoration-thickness:2px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem}
+
+/* Header */
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:var(--nav)}
+.top__name{font:600 1.25rem/1 var(--display);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:clamp(1rem,2.5vw,2.25rem)}
+.top nav a{padding-block:.75rem;font-weight:500;font-size:.9875rem;text-decoration:none}
+.top nav a:hover{text-decoration:underline;text-underline-offset:.35em}
+
+/* Hero: the template's arcs become two hills; its chips carry real project stages */
+.hero{position:relative;isolation:isolate;overflow:clip;min-height:max(calc(100svh - var(--nav)),38rem);display:flex}
+.hero__art{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero__art svg{position:absolute;inset:0;width:100%;height:100%}
+.hill-b{cx:52%;cy:176%;rx:78%;ry:96%;fill:var(--surface-sage)}
+.hill-a{cx:78%;cy:136%;rx:40%;ry:64%;fill:var(--surface)}
+.chip{position:absolute;top:0;left:0;offset-rotate:0deg;display:inline-flex;gap:.6rem;align-items:center;white-space:nowrap;padding:.625rem 1rem;border-radius:var(--r) var(--r) var(--r) 5px;background:var(--slate);color:var(--bg);font-size:.9375rem;font-weight:500;line-height:1.3}
+.chip b{font-weight:600;padding-left:.6rem;border-left:1px solid rgba(245,236,215,.35)}
+.chip--1{offset-path:ellipse(40% 64% at 78% 136%);offset-anchor:50% 100%;--a:70%;--b:73.5%;--t:14s;offset-distance:72%}
+.chip--2{offset-path:ellipse(40% 64% at 78% 136%);offset-anchor:0% 100%;--a:79%;--b:82%;--t:18s;offset-distance:80%}
+.chip--3{offset-path:ellipse(78% 96% at 52% 176%);offset-anchor:50% 0%;--a:70%;--b:73%;--t:16s;offset-distance:72%}
+.hero__copy{display:flex;flex-direction:column;justify-content:space-between;gap:2.5rem;padding-block:clamp(3rem,9vh,6rem) clamp(2.5rem,7vh,4.5rem)}
+.hero__name{font:500 clamp(1.375rem,2vw,1.75rem)/1.2 var(--display);margin-bottom:1.25rem}
+h1{max-width:15.5em;font:500 clamp(2.4rem,5vw,4.6rem)/1.03 var(--display);letter-spacing:-.022em;text-wrap:balance}
+.hero__lower{display:grid;gap:1.5rem;max-width:25rem}
+.hero__lead{font-size:clamp(1.125rem,1.4vw,1.3125rem);line-height:1.45}
+
+/* Index: the whole ledger in one view */
+.index{padding-block:var(--section)}
+.index ol{margin-top:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--line-2)}
+.index a{display:grid;grid-template-columns:4rem minmax(0,5fr) minmax(0,5fr) 9rem;gap:1.5rem;align-items:baseline;padding-block:1.1rem;border-bottom:1px solid var(--line-2);text-decoration:none}
+.row__n{font:500 1.125rem/1 var(--display);font-variant-numeric:tabular-nums}
+.row__t{font:500 clamp(1.375rem,2.2vw,1.875rem)/1.15 var(--display);letter-spacing:-.01em;transition:translate .25s var(--ease)}
+.row__k{color:var(--muted)}
+.row__s{font-weight:600;text-align:right}
+@media (hover:hover) and (pointer:fine){.index a:hover{background:linear-gradient(var(--surface-sage),var(--surface-sage))}.index a:hover .row__t{translate:.5rem}}
+
+/* Scene: left column holds, right column moves */
+.scene{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,4vw,4rem);max-width:88rem;margin-inline:auto;padding:0 var(--gutter) clamp(4rem,12vh,8rem);scroll-margin-top:var(--nav)}
+.side{position:sticky;top:var(--nav);align-self:start;height:calc(100svh - var(--nav));min-height:30rem;display:flex;flex-direction:column;padding:clamp(1.5rem,5vh,3.5rem) clamp(1.5rem,3vw,3rem) clamp(1.5rem,5vh,3.5rem) 0}
+.side__num{font:500 clamp(5rem,11vw,9.5rem)/.8 var(--display);letter-spacing:-.04em;color:var(--sage);font-variant-numeric:lining-nums tabular-nums}
+.side__name{margin-top:clamp(1.5rem,5vh,3rem)}
+.side h3{font:500 clamp(2rem,3.6vw,3.25rem)/1.05 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.side__sub{margin-top:.6rem;font-size:1.125rem;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:.25rem 1.1rem;font-size:.9375rem;color:var(--muted)}
+.tags--side{margin-top:1.25rem}.tags--beat{display:none;margin-top:1.25rem;color:inherit}
+.track{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:.375rem;font-size:.9375rem;color:var(--muted)}
+.track li{padding-top:.75rem;position:relative}
+.track li::before{content:"";position:absolute;inset:0 0 auto;height:4px;border-radius:2px;background:var(--line-2)}
+.track .is-done::before{background:var(--sage-soft)}
+.track .is-now{color:var(--slate);font-weight:700}
+.track .is-now::before{background:var(--sage);height:8px;top:-2px;border-radius:4px}
+.rail{position:absolute;right:0;top:clamp(1.5rem,5vh,3.5rem);bottom:clamp(1.5rem,5vh,3.5rem);width:2px;background:var(--line-2);overflow:hidden}
+.rail i{display:block;width:100%;height:100%;background:var(--sage);transform-origin:0 0}
+
+.beats{display:grid;gap:1.25rem;padding-top:clamp(1.5rem,5vh,3.5rem)}
+.beat{position:relative;display:grid;align-items:center;border-radius:var(--r-lg);padding:clamp(1.75rem,4vw,3.75rem)}
+.beat__in{max-width:38rem}
+.beat h4{font-weight:600;font-size:.8125rem;line-height:1.3;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1.5rem}
+.beat--what{min-height:72vh;background:var(--surface)}
+.beat--why{min-height:92vh;background:var(--slate);color:var(--bg)}
+.beat--stage{min-height:78vh}
+.beat--where{min-height:56vh;background:var(--surface-sage)}
+.beat__big{font:400 clamp(1.375rem,2.1vw,1.875rem)/1.32 var(--display);letter-spacing:-.008em;text-wrap:pretty}
+.beat__time{margin-top:1.5rem;font-weight:600}
+.read{font:500 clamp(1.75rem,3.1vw,2.75rem)/1.16 var(--display);letter-spacing:-.012em;text-wrap:pretty}
+.beat__goal,.beat__next{margin-top:2rem;max-width:32rem;text-wrap:pretty}
+.beat__goal b,.beat__next b{display:block;font-weight:700}
+.stage__label{font:500 clamp(2.75rem,6vw,5.5rem)/1 var(--display);letter-spacing:-.025em;color:var(--sienna);font-variant-numeric:lining-nums}
+.beat__body{margin-top:1.5rem;font-size:clamp(1.125rem,1.4vw,1.3125rem);line-height:1.5;text-wrap:pretty}
+.where__note{font:500 clamp(1.75rem,3.1vw,2.75rem)/1.16 var(--display);letter-spacing:-.012em}
+
+/* About */
+.about{background:var(--surface-sage);padding-block:var(--section);scroll-margin-top:var(--nav)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2.5rem clamp(2rem,4vw,4rem)}
+.about__text{max-width:42rem}
+.about__text .read+p{margin-top:2rem;max-width:36rem;font-size:1.125rem}
+.skills{grid-column:2;margin-top:1rem}
+.skills h3{font-weight:700;margin-bottom:.75rem}
+.skills ul{columns:3 11rem;column-gap:2rem}
+.skills li{padding-block:.4rem;border-top:1px solid var(--line-2);break-inside:avoid}
+
+/* Contact: the template's window that opens as it arrives */
+.contact{padding-block:clamp(3.5rem,7vw,6rem) 2rem;scroll-margin-top:var(--nav)}
+.window{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:end;min-height:min(62vh,34rem);padding:clamp(1.75rem,4.5vw,4rem);border-radius:var(--r-lg);background:var(--slate);color:var(--bg)}
+.window svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.window .hill-a{fill:#40525a}.window .hill-b{fill:#3a4c54}
+.window__copy{display:grid;gap:2rem;justify-items:start}
+.window .btn{background:var(--bg);color:var(--slate)}
+.window :focus-visible{outline-color:var(--bg)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-top:1.5rem;color:var(--muted);font-size:.9375rem}
+
+@media (max-width:63.99rem){
+  .index a{grid-template-columns:2.5rem minmax(0,1fr) auto;gap:1rem}
+  .row__k{display:none}
+}
+/* Phone: the left column becomes a sticky bar */
+@media (max-width:47.99rem){
+  :root{--nav:4rem}
+  .top{position:static}
+  .top__name{font-size:1.125rem}
+  .top nav a{font-size:.9375rem}
+  .hero__copy{justify-content:flex-start;gap:1.75rem;padding-top:2.75rem}
+  .hill-a{cx:62%;cy:112%;rx:78%;ry:21%}.hill-b{cx:40%;cy:122%;rx:120%;ry:46%}
+  .chip{font-size:.8125rem}
+  .chip--1{offset-path:ellipse(78% 21% at 62% 112%);--a:75%;--b:77%;offset-distance:76%}
+  .chip--2{display:none}
+  .chip--3{offset-path:ellipse(120% 46% at 40% 122%);--a:74%;--b:75.5%;offset-distance:75%}
+  .index a{grid-template-columns:1.75rem minmax(0,1fr) auto;gap:.75rem}
+  .row__s{font-size:.9375rem}
+  .scene{display:block;padding-bottom:5rem;scroll-margin-top:0}
+  .side{top:0;z-index:5;height:auto;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.75rem;margin-inline:calc(var(--gutter)*-1);padding:.75rem var(--gutter);background:var(--bg)}
+  .side__num{font-size:1.5rem;line-height:1;letter-spacing:-.01em}
+  .side__name{margin:0}
+  .side h3{font-size:1.1875rem;line-height:1.15}
+  .side__sub,.tags--side{display:none}
+  .tags--beat{display:flex}
+  .track{margin:0;width:5.5rem;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;font-size:.8125rem;line-height:1.2}
+  .track li{padding-top:.6rem;font-size:0}
+  .track .is-now{font-size:.8125rem;white-space:nowrap}
+  .track .is-now::before{height:6px;top:-1px}
+  .rail{inset:auto 0 0;width:auto;height:2px}
+  .rail i{transform-origin:0 0}
+  .beats{gap:.75rem;padding-top:.75rem}
+  .beat--what{min-height:66svh}.beat--why{min-height:80svh}.beat--stage{min-height:70svh;padding-inline:.25rem}.beat--where{min-height:44svh}
+  .about .wrap{grid-template-columns:minmax(0,1fr)}
+  .skills{grid-column:1}
+  .skills ul{columns:2;column-gap:1.25rem}
+}
+
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .chip{animation:ride var(--t) ease-in-out infinite alternate}
+  .beat__in:focus-within{opacity:1!important;transform:none!important}
+  .js .beat__in{will-change:transform,opacity}
+  @keyframes ride{from{offset-distance:var(--a)}to{offset-distance:var(--b)}}
+}
+/* Reduced motion: nothing pinned, nothing hidden, no transitions */
+@media (prefers-reduced-motion:reduce){
+  *,::before,::after{animation:none!important;transition:none!important}
+  .side,.top{position:static}
+  .side{height:auto;min-height:0;position:relative;top:auto}
+  .track{margin-top:2.5rem}
+  .beat{min-height:0!important}
+  .rail{display:none}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:47.99rem){.track{margin-top:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="top"><div class="wrap">
+  <a class="top__name" href="#top">Jason Joseph</a>
+  <nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main>
+<section class="hero" id="top" aria-labelledby="hero-t">
+  <div class="hero__art" aria-hidden="true">
+    <svg><ellipse class="hill-b"/><ellipse class="hill-a"/></svg>
+    <span class="chip chip--1">Holson’s Produce <b>Live</b></span>
+    <span class="chip chip--2">Ares <b>v0.9.1</b></span>
+    <span class="chip chip--3">Aristocrat <b>In development</b></span>
+  </div>
+  <div class="hero__copy wrap">
+    <div>
+      <p class="hero__name">Jason Joseph</p>
+      <h1 id="hero-t">Solutions engineer and technical consultant who ships applied AI systems for real businesses</h1>
+    </div>
+    <div class="hero__lower">
+      <p class="hero__lead">I turn messy business problems into working systems.</p>
+      <div class="actions"><a class="btn" href="#projects"><span class="btn__label">Scroll to the projects</span><span class="btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a></div>
+    </div>
+  </div>
+</section>
+<section id="projects" aria-labelledby="projects-t">
+  <div class="index wrap">
+    <h2 id="projects-t">Projects</h2>
+    <ol><li><a href="#holsons-produce"><span class="row__n">01</span><span class="row__t">Holson’s Produce</span><span class="row__k">Client consulting, Offline-first</span><span class="row__s">Live</span></a></li><li><a href="#ares-engineering-workflow"><span class="row__n">02</span><span class="row__t">Ares Engineering Workflow</span><span class="row__k">AI enablement, Multi-agent orchestration</span><span class="row__s">v0.9.1</span></a></li><li><a href="#know-your-vote"><span class="row__n">03</span><span class="row__t">Know Your Vote</span><span class="row__k">Civic tech, Applied AI</span><span class="row__s">Live</span></a></li><li><a href="#chazak-solutions"><span class="row__n">04</span><span class="row__t">Chazak Solutions</span><span class="row__k">Consulting, CRM</span><span class="row__s">In use</span></a></li><li><a href="#aristocrat"><span class="row__n">05</span><span class="row__t">Aristocrat</span><span class="row__k">Applied AI, AI tutoring</span><span class="row__s">In development</span></a></li><li><a href="#output-engine"><span class="row__n">06</span><span class="row__t">Output Engine</span><span class="row__k">Generative AI, MCP</span><span class="row__s">v0.8.0</span></a></li><li><a href="#herculean"><span class="row__n">07</span><span class="row__t">Herculean</span><span class="row__k">Compliance, PostgreSQL</span><span class="row__s">In development</span></a></li></ol>
+  </div>
+  <article class="scene" id="holsons-produce" aria-labelledby="holsons-produce-t">
+    <header class="side">
+      <p class="side__num" aria-hidden="true">01</p>
+      <div class="side__name"><h3 id="holsons-produce-t">Holson’s Produce</h3><p class="side__sub">Client Ops Platform</p></div>
+      <ul class="tags tags--side" aria-label="Tags"><li>Client consulting</li><li>Offline-first</li><li>PostgreSQL</li><li>Kiosk</li><li>AI-assisted ops</li></ul>
+      <ol class="track" aria-label="Project stage"><li class="is-done">Idea</li><li class="is-done">Building</li><li class="is-now" aria-current="step">Live</li><li class="">Growing</li></ol>
+      <span class="rail" aria-hidden="true"><i></i></span>
+    </header>
+    <div class="beats">
+      <section class="beat beat--what"><div class="beat__in">
+        <h4>What it is</h4>
+        <p class="beat__big">Client technology consulting on retainer: a private ordering portal, purchasing tools, holsons.com and an offline-first in-store kiosk for an independent Caribbean market in Orlando.</p>
+        <p class="beat__time">July 2026 to present</p>
+        <ul class="tags tags--beat" aria-label="Tags"><li>Client consulting</li><li>Offline-first</li><li>PostgreSQL</li><li>Kiosk</li><li>AI-assisted ops</li></ul>
+      </div></section>
+      <section class="beat beat--why"><div class="beat__in">
+        <h4>Why I’m building it</h4>
+        <p class="read"><span class="w">The</span> <span class="w">store</span> <span class="w">needed</span> <span class="w">dependable</span> <span class="w">ordering</span> <span class="w">for</span> <span class="w">its</span> <span class="w">partner</span> <span class="w">restaurants,</span> <span class="w">purchasing</span> <span class="w">tools,</span> <span class="w">a</span> <span class="w">public</span> <span class="w">site,</span> <span class="w">and</span> <span class="w">in-store</span> <span class="w">check-in</span> <span class="w">that</span> <span class="w">would</span> <span class="w">not</span> <span class="w">depend</span> <span class="w">on</span> <span class="w">its</span> <span class="w">internet</span> <span class="w">connection.</span></p>
+        <p class="beat__goal"><b>Goal</b> Give the store dependable ordering, purchasing and check-in tools that match how it already sells, without moving money decisions away from staff.</p>
+      </div></section>
+      <section class="beat beat--stage"><div class="beat__in">
+        <h4>Current stage</h4>
+        <p class="stage__label">Live</p>
+        <p class="beat__body">A live ordering portal and public site, purchasing tools that help manage about $5,000 a week of supply to 3 partner restaurants, and an offline-first kiosk.</p>
+        <p class="beat__next"><b>Next</b> Go-to-market work for Bel Voyage, a travel brand for the store’s Haitian-speaking community.</p>
+      </div></section>
+      <section class="beat beat--where"><div class="beat__in">
+        <h4>Where to find it</h4>
+        <div class="actions"><a class="btn" href="https://holsons.com"><span class="btn__label">Visit holsons.com</span><span class="btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a></div>
+      </div></section>
+    </div>
+  </article>
+  <article class="scene" id="ares-engineering-workflow" aria-labelledby="ares-engineering-workflow-t">
+    <header class="side">
+      <p class="side__num" aria-hidden="true">02</p>
+      <div class="side__name"><h3 id="ares-engineering-workflow-t">Ares Engineering Workflow</h3></div>
+      <ul class="tags tags--side" aria-label="Tags"><li>AI enablement</li><li>Multi-agent orchestration</li><li>Claude Code</li><li>Codex</li><li>Gemini CLI</li><li>Python</li></ul>
+      <ol class="track" aria-label="Project stage"><li class="is-done">Idea</li><li class="is-done">Building</li><li class="is-now" aria-current="step">Live</li><li class="">Growing</li></ol>
+      <span class="rail" aria-hidden="true"><i></i></span>
+    </header>
+    <div class="beats">
+      <section class="beat beat--what"><div class="beat__in">
+        <h4>What it is</h4>
+        <p class="beat__big">A versioned engineering workflow that runs AI coding agents across six harnesses with bounded autonomy, test-first development, verification before completion and integrity-checked releases.</p>
+        <p class="beat__time">2026 to present</p>
+        <ul class="tags tags--beat" aria-label="Tags"><li>AI enablement</li><li>Multi-agent orchestration</li><li>Claude Code</li><li>Codex</li><li>Gemini CLI</li><li>Python</li></ul>
+      </div></section>
+      <section class="beat beat--why"><div class="beat__in">
+        <h4>Why I’m building it</h4>
+        <p class="read"><span class="w">Each</span> <span class="w">AI</span> <span class="w">coding</span> <span class="w">tool</span> <span class="w">had</span> <span class="w">its</span> <span class="w">own</span> <span class="w">habits</span> <span class="w">and</span> <span class="w">rules,</span> <span class="w">so</span> <span class="w">agent</span> <span class="w">output</span> <span class="w">was</span> <span class="w">inconsistent,</span> <span class="w">hard</span> <span class="w">to</span> <span class="w">review</span> <span class="w">and</span> <span class="w">easy</span> <span class="w">to</span> <span class="w">over-trust.</span></p>
+        <p class="beat__goal"><b>Goal</b> One portable, versioned process that makes any supported agent plan, test, verify and get reviewed before its work lands.</p>
+      </div></section>
+      <section class="beat beat--stage"><div class="beat__in">
+        <h4>Current stage</h4>
+        <p class="stage__label">v0.9.1</p>
+        <p class="beat__body">Installed across six harnesses and used to orchestrate multi-agent builds and reviews.</p>
+        <p class="beat__next"><b>Next</b> Local-model support and fine-tuning on curated good sessions.</p>
+      </div></section>
+      <section class="beat beat--where"><div class="beat__in">
+        <h4>Where to find it</h4>
+        <div class="actions"><a class="btn" href="https://github.com/JasonJosephIT/engineering-workflow"><span class="btn__label">View Ares on GitHub</span><span class="btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a></div>
+      </div></section>
+    </div>
+  </article>
+  <article class="scene" id="know-your-vote" aria-labelledby="know-your-vote-t">
+    <header class="side">
+      <p class="side__num" aria-hidden="true">03</p>
+      <div class="side__name"><h3 id="know-your-vote-t">Know Your Vote</h3></div>
+      <ul class="tags tags--side" aria-label="Tags"><li>Civic tech</li><li>Applied AI</li><li>LLM evaluation</li><li>User research</li><li>Geocoding</li></ul>
+      <ol class="track" aria-label="Project stage"><li class="is-done">Idea</li><li class="is-done">Building</li><li class="is-now" aria-current="step">Live</li><li class="">Growing</li></ol>
+      <span class="rail" aria-hidden="true"><i></i></span>
+    </header>
+    <div class="beats">
+      <section class="beat beat--what"><div class="beat__in">
+        <h4>What it is</h4>
+        <p class="beat__big">A nonpartisan Florida voter guide: enter an address and see every race on your ballot side by side, with candidate news sorted by an evaluated, human-reviewed AI pipeline.</p>
+        <p class="beat__time">2026</p>
+        <ul class="tags tags--beat" aria-label="Tags"><li>Civic tech</li><li>Applied AI</li><li>LLM evaluation</li><li>User research</li><li>Geocoding</li></ul>
+      </div></section>
+      <section class="beat beat--why"><div class="beat__in">
+        <h4>Why I’m building it</h4>
+        <p class="read"><span class="w">Ballot</span> <span class="w">information</span> <span class="w">is</span> <span class="w">scattered</span> <span class="w">across</span> <span class="w">county</span> <span class="w">sites</span> <span class="w">and</span> <span class="w">partisan</span> <span class="w">sources,</span> <span class="w">and</span> <span class="w">ZIP-code</span> <span class="w">lookups</span> <span class="w">often</span> <span class="w">show</span> <span class="w">the</span> <span class="w">wrong</span> <span class="w">districts.</span></p>
+        <p class="beat__goal"><b>Goal</b> Show each voter exactly their races and candidates, with balanced news, in one place.</p>
+      </div></section>
+      <section class="beat beat--stage"><div class="beat__in">
+        <h4>Current stage</h4>
+        <p class="stage__label">Live</p>
+        <p class="beat__body">A live voter guide covering Florida ballots for the 2026 general election, with a public code repository.</p>
+        <p class="beat__next"><b>Next</b> Version 2 shaped by field research: clearer comparisons and logistics for first-time voters.</p>
+      </div></section>
+      <section class="beat beat--where"><div class="beat__in">
+        <h4>Where to find it</h4>
+        <div class="actions"><a class="btn" href="https://knowyour.vote"><span class="btn__label">Visit knowyour.vote</span><span class="btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a><a class="link" href="https://github.com/JasonJosephIT/know-your-vote">View the code on GitHub</a></div>
+      </div></section>
+    </div>
+  </article>
+  <article class="scene" id="chazak-solutions" aria-labelledby="chazak-solutions-t">
+    <header class="side">
+      <p class="side__num" aria-hidden="true">04</p>
+      <div class="side__name"><h3 id="chazak-solutions-t">Chazak Solutions</h3><p class="side__sub">CRM &amp; Web Platforms</p></div>
+      <ul class="tags tags--side" aria-label="Tags"><li>Consulting</li><li>CRM</li><li>Workflow automation</li><li>WordPress</li><li>Cloudflare</li></ul>
+      <ol class="track" aria-label="Project stage"><li class="is-done">Idea</li><li class="is-done">Building</li><li class="is-now" aria-current="step">Live</li><li class="">Growing</li></ol>
+      <span class="rail" aria-hidden="true"><i></i></span>
+    </header>
+    <div class="beats">
+      <section class="beat beat--what"><div class="beat__in">
+        <h4>What it is</h4>
+        <p class="beat__big">My consulting practice: customer-interaction CRM workflows and WordPress platforms for small organizations, including Fortheloafofgod with QR Daily Bread, and Florida’s Choice.</p>
+        <p class="beat__time">February 2024 to present</p>
+        <ul class="tags tags--beat" aria-label="Tags"><li>Consulting</li><li>CRM</li><li>Workflow automation</li><li>WordPress</li><li>Cloudflare</li></ul>
+      </div></section>
+      <section class="beat beat--why"><div class="beat__in">
+        <h4>Why I’m building it</h4>
+        <p class="read"><span class="w">Small</span> <span class="w">organizations</span> <span class="w">need</span> <span class="w">dependable</span> <span class="w">ways</span> <span class="w">to</span> <span class="w">track</span> <span class="w">client</span> <span class="w">interactions</span> <span class="w">and</span> <span class="w">run</span> <span class="w">their</span> <span class="w">own</span> <span class="w">web</span> <span class="w">presence</span> <span class="w">without</span> <span class="w">in-house</span> <span class="w">technical</span> <span class="w">staff.</span></p>
+        <p class="beat__goal"><b>Goal</b> Give small organizations dependable client-engagement systems and websites they can operate themselves.</p>
+      </div></section>
+      <section class="beat beat--stage"><div class="beat__in">
+        <h4>Current stage</h4>
+        <p class="stage__label">In use</p>
+        <p class="beat__body">Client-engagement systems and web platforms in use by small organizations, plus Florida’s Choice prepared for launch.</p>
+        <p class="beat__next"><b>Next</b> Launch Florida’s Choice and package repeatable CRM setups.</p>
+      </div></section>
+      <section class="beat beat--where"><div class="beat__in">
+        <h4>Where to find it</h4>
+        <p class="where__note">Private client work</p>
+      </div></section>
+    </div>
+  </article>
+  <article class="scene" id="aristocrat" aria-labelledby="aristocrat-t">
+    <header class="side">
+      <p class="side__num" aria-hidden="true">05</p>
+      <div class="side__name"><h3 id="aristocrat-t">Aristocrat</h3><p class="side__sub">Mobile AI Tutor</p></div>
+      <ul class="tags tags--side" aria-label="Tags"><li>Applied AI</li><li>AI tutoring</li><li>Mobile</li><li>BYOK</li><li>Learning science</li></ul>
+      <ol class="track" aria-label="Project stage"><li class="is-done">Idea</li><li class="is-now" aria-current="step">Building</li><li class="">Live</li><li class="">Growing</li></ol>
+      <span class="rail" aria-hidden="true"><i></i></span>
+    </header>
+    <div class="beats">
+      <section class="beat beat--what"><div class="beat__in">
+        <h4>What it is</h4>
+        <p class="beat__big">A mobile AI tutor harness for working adults, with interactive simulation labs, bring-your-own-key model access and learner data, grounded in the Model A101 research paper.</p>
+        <p class="beat__time">2026</p>
+        <ul class="tags tags--beat" aria-label="Tags"><li>Applied AI</li><li>AI tutoring</li><li>Mobile</li><li>BYOK</li><li>Learning science</li></ul>
+      </div></section>
+      <section class="beat beat--why"><div class="beat__in">
+        <h4>Why I’m building it</h4>
+        <p class="read"><span class="w">Most</span> <span class="w">AI</span> <span class="w">study</span> <span class="w">tools</span> <span class="w">give</span> <span class="w">answers</span> <span class="w">rather</span> <span class="w">than</span> <span class="w">teach,</span> <span class="w">and</span> <span class="w">paid</span> <span class="w">tutoring</span> <span class="w">is</span> <span class="w">out</span> <span class="w">of</span> <span class="w">reach</span> <span class="w">for</span> <span class="w">many</span> <span class="w">working</span> <span class="w">adults.</span></p>
+        <p class="beat__goal"><b>Goal</b> A free, phone-first tutor that teaches through guided practice and adapts to each learner.</p>
+      </div></section>
+      <section class="beat beat--stage"><div class="beat__in">
+        <h4>Current stage</h4>
+        <p class="stage__label">In development</p>
+        <p class="beat__body">A working mobile tutor harness with simulation labs, BYOK and learner data, plus a published research paper.</p>
+        <p class="beat__next"><b>Next</b> Expand the lab library and run learner studies before launch.</p>
+      </div></section>
+      <section class="beat beat--where"><div class="beat__in">
+        <h4>Where to find it</h4>
+        <div class="actions"><a class="btn" href="https://doi.org/10.13140/RG.2.2.33873.08806"><span class="btn__label">Read the research paper</span><span class="btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a></div>
+      </div></section>
+    </div>
+  </article>
+  <article class="scene" id="output-engine" aria-labelledby="output-engine-t">
+    <header class="side">
+      <p class="side__num" aria-hidden="true">06</p>
+      <div class="side__name"><h3 id="output-engine-t">Output Engine</h3></div>
+      <ul class="tags tags--side" aria-label="Tags"><li>Generative AI</li><li>MCP</li><li>Agentic pipelines</li><li>Video production</li><li>Claude plugin</li></ul>
+      <ol class="track" aria-label="Project stage"><li class="is-done">Idea</li><li class="is-now" aria-current="step">Building</li><li class="">Live</li><li class="">Growing</li></ol>
+      <span class="rail" aria-hidden="true"><i></i></span>
+    </header>
+    <div class="beats">
+      <section class="beat beat--what"><div class="beat__in">
+        <h4>What it is</h4>
+        <p class="beat__big">A staged, approval-gated video-production pipeline that runs as a Claude plugin and MCP server, taking a brief through 15 LLM stages to finished creative.</p>
+        <p class="beat__time">2026 to present</p>
+        <ul class="tags tags--beat" aria-label="Tags"><li>Generative AI</li><li>MCP</li><li>Agentic pipelines</li><li>Video production</li><li>Claude plugin</li></ul>
+      </div></section>
+      <section class="beat beat--why"><div class="beat__in">
+        <h4>Why I’m building it</h4>
+        <p class="read"><span class="w">Generative</span> <span class="w">image</span> <span class="w">and</span> <span class="w">video</span> <span class="w">models</span> <span class="w">drift</span> <span class="w">between</span> <span class="w">shots</span> <span class="w">and</span> <span class="w">skip</span> <span class="w">review,</span> <span class="w">so</span> <span class="w">output</span> <span class="w">is</span> <span class="w">inconsistent</span> <span class="w">and</span> <span class="w">expensive</span> <span class="w">to</span> <span class="w">redo.</span></p>
+        <p class="beat__goal"><b>Goal</b> A production pipeline where every step is planned, recorded and approved, so final assets stay on brief.</p>
+      </div></section>
+      <section class="beat beat--stage"><div class="beat__in">
+        <h4>Current stage</h4>
+        <p class="stage__label">v0.8.0</p>
+        <p class="beat__body">A working pipeline used for real brand and product assets.</p>
+        <p class="beat__next"><b>Next</b> More provider bridges and faster review loops.</p>
+      </div></section>
+      <section class="beat beat--where"><div class="beat__in">
+        <h4>Where to find it</h4>
+        <p class="where__note">Link coming soon</p>
+      </div></section>
+    </div>
+  </article>
+  <article class="scene" id="herculean" aria-labelledby="herculean-t">
+    <header class="side">
+      <p class="side__num" aria-hidden="true">07</p>
+      <div class="side__name"><h3 id="herculean-t">Herculean</h3></div>
+      <ul class="tags tags--side" aria-label="Tags"><li>Compliance</li><li>PostgreSQL</li><li>Rust</li><li>SOC 2</li><li>Evaluation</li></ul>
+      <ol class="track" aria-label="Project stage"><li class="is-done">Idea</li><li class="is-now" aria-current="step">Building</li><li class="">Live</li><li class="">Growing</li></ol>
+      <span class="rail" aria-hidden="true"><i></i></span>
+    </header>
+    <div class="beats">
+      <section class="beat beat--what"><div class="beat__in">
+        <h4>What it is</h4>
+        <p class="beat__big">A compliance-first product and evaluation platform: a Rust CLI that checks PostgreSQL database setups against SOC 2 privacy and security criteria, with a managed platform in development.</p>
+        <p class="beat__time">2026 to present</p>
+        <ul class="tags tags--beat" aria-label="Tags"><li>Compliance</li><li>PostgreSQL</li><li>Rust</li><li>SOC 2</li><li>Evaluation</li></ul>
+      </div></section>
+      <section class="beat beat--why"><div class="beat__in">
+        <h4>Why I’m building it</h4>
+        <p class="read"><span class="w">Compliance</span> <span class="w">evidence</span> <span class="w">lags</span> <span class="w">behind</span> <span class="w">fast-moving,</span> <span class="w">AI-built</span> <span class="w">software,</span> <span class="w">and</span> <span class="w">gaps</span> <span class="w">surface</span> <span class="w">late</span> <span class="w">in</span> <span class="w">audits.</span></p>
+        <p class="beat__goal"><b>Goal</b> Continuous, automated checks that show where a database stands against SOC 2 criteria.</p>
+      </div></section>
+      <section class="beat beat--stage"><div class="beat__in">
+        <h4>Current stage</h4>
+        <p class="stage__label">In development</p>
+        <p class="beat__body">An open-core CLI and a local platform MVP with 17 workspace tests passing against real PostgreSQL.</p>
+        <p class="beat__next"><b>Next</b> Auditor review of mappings and a hosted platform deployment.</p>
+      </div></section>
+      <section class="beat beat--where"><div class="beat__in">
+        <h4>Where to find it</h4>
+        <div class="actions"><a class="btn" href="https://github.com/Herculean-io/herculean"><span class="btn__label">View Herculean on GitHub</span><span class="btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a></div>
+      </div></section>
+    </div>
+  </article>
+</section>
+<section class="about" id="about" aria-labelledby="about-t"><div class="wrap">
+  <h2 id="about-t">Why I do this</h2>
+  <div class="about__text">
+    <p class="read">I consult directly with business owners, design what they need, and ship it with tests, documentation and AI where it actually helps.</p>
+    <p>My work spans client operations platforms, multi-agent engineering workflows, evaluated AI pipelines and AI tutoring, backed by 3.5 years in IT operations.</p>
+  </div>
+  <div class="skills"><h3>Skills</h3><ul><li>Solutions engineering</li><li>Technical consulting</li><li>Client discovery</li><li>Applied AI / LLM systems</li><li>Multi-agent orchestration</li><li>LLM evaluation</li><li>MCP</li><li>TypeScript</li><li>Python</li><li>PostgreSQL</li><li>Rust</li><li>Azure</li><li>Cloudflare</li><li>Test-driven development</li><li>IT operations</li></ul></div>
+</div></section>
+</main>
+<footer class="contact" id="contact" aria-labelledby="contact-t"><div class="wrap">
+  <div class="window">
+    <svg aria-hidden="true"><ellipse class="hill-b"/><ellipse class="hill-a"/></svg>
+    <div class="window__copy">
+      <h2 id="contact-t">Contact</h2>
+      <div class="actions">
+        <a class="btn" href="https://jasonjoseph.info"><span class="btn__label">Visit jasonjoseph.info</span><span class="btn__wave" aria-hidden="true"><i></i><i></i><i></i></span></a>
+        <a class="link" href="https://github.com/JasonJosephIT">Jason Joseph on GitHub</a>
+        <a class="link" href="https://jasonjoseph.info/resume">Read the resume</a>
+      </div>
+    </div>
+  </div>
+  <p class="foot"><span>Jason Joseph</span><span>Solutions engineer and technical consultant</span></p>
+</div></footer>
+<script>
+/* One rAF-throttled pass maps scroll position to each scene. Everything is a
+   pure function of position, so scrolling back reverses it. Without JS, or
+   under reduced motion, no inline style is set and all content shows. */
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)"), phone = matchMedia("(max-width: 47.99rem)");
+  const all = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = v => Math.min(1, Math.max(0, v)), out = v => 1 - (1 - v) ** 3;
+  const near = new Set();
+  const scenes = all(".scene").map(el => ({ el, bar: el.querySelector(".rail i") }));
+  const beats = all(".beat").map(el => ({ el, inn: el.firstElementChild, why: el.classList.contains("beat--why") }));
+  const reads = all(".read").map(el => ({ el, words: all(".w", el) }));
+  const win = { el: document.querySelector(".window") };
+  // About's lead is plain text in the markup; split it here
+  reads.forEach(r => {
+    if (r.words.length) return;
+    r.el.innerHTML = r.el.textContent.split(" ").map(w => `<span class="w">${w}</span>`).join(" ");
+    r.words = all(".w", r.el);
+  });
+  const items = [...scenes, ...beats, ...reads, win];
+  const byEl = new Map(items.map(i => [i.el, i]));
+
+  function draw() {
+    queued = false;
+    if (reduce.matches) return;
+    const vh = innerHeight, list = items.filter(i => near.has(i));
+    const m = list.map(i => { const b = i.el.getBoundingClientRect(); return { i, top: b.top, h: b.height, off: i.inn ? i.inn.offsetTop : 0 }; });
+    for (const { i, top, h, off } of m) {
+      if (i.bar) {
+        const p = clamp(-top / (h - vh));
+        i.bar.style.transform = phone.matches ? `scaleX(${p})` : `scaleY(${p})`;
+      } else if (i.words) {
+        // starts as the first line nears the middle, ends as the last line leaves it
+        const p = clamp((vh * .72 - top) / (h + vh * .22)), n = i.words.length;
+        i.words.forEach((w, k) => { w.style.opacity = (.24 + .76 * clamp(p * (n + 4) - k) ).toFixed(3); });
+      } else if (i.inn) {
+        const p = out(clamp((vh * .98 - top - off) / (vh * .32)));
+        i.inn.style.opacity = p; i.inn.style.transform = p === 1 ? "none" : `translateY(${(1 - p) * 48}px)`;
+        if (i.why) open(i.el, clamp((vh - top) / (vh * .6)), 5, 9);
+      } else open(i.el, clamp((vh - top) / (vh * .75)), 12, 22);
+    }
+  }
+  function open(el, p, y, x) {
+    const q = 1 - out(p);
+    el.style.clipPath = q ? `inset(${y * q}% ${x * q}% round ${28 + 40 * q}px)` : "none";
+  }
+  let queued = false;
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { const i = byEl.get(e.target); e.isIntersecting ? near.add(i) : near.delete(i); });
+    queue();
+  }, { rootMargin: "60% 0px" });
+  items.forEach(i => io.observe(i.el));
+  function reset() {
+    if (reduce.matches) [...beats.flatMap(b => [b.el, b.inn]), ...reads.flatMap(r => r.words), win.el].forEach(n => n.removeAttribute("style"));
+    queue();
+  }
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  reduce.addEventListener("change", reset); phone.addEventListener("change", queue);
+})();
+</script>
+</body>
+</html>
