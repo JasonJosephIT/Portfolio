@@ -45,16 +45,23 @@ test("contact offers the public email and LinkedIn, and no page keeps the placeh
   for (const f of pages) assert.doesNotMatch(page(out, String(f)), /hello@example\.com|address pending/, String(f));
 });
 
-test("the book-cover hero shows Jason's cover art, with the files in the build", () => {
-  assert.match(html, /<source[^>]*type="image\/webp"[^>]*srcset="\/cover-800\.webp 800w, \/cover-1600\.webp 1600w"/);
-  assert.match(html, /<img[^>]*class="cover-art"[^>]*src="\/cover-800\.png"/);
-  for (const f of ["cover-800.webp", "cover-1600.webp", "cover-800.png"]) assert.ok(existsSync(join(out, f)), f);
-  assert.doesNotMatch(html, /cover\.jpg/);
+test("the page opens as the book cover: wide art on wide screens, 2:3 art on phones", () => {
+  const banner = html.slice(html.indexOf('<div class="hero-banner"'), html.indexOf('<div class="hero__inner">'));
+  assert.match(banner, /<source media="\(min-width: 860px\)" type="image\/webp" srcset="\/cover-wide-1600\.webp 1600w, \/cover-wide-2560\.webp 2560w"/);
+  assert.match(banner, /<source type="image\/webp" srcset="\/cover-800\.webp 800w, \/cover-1600\.webp 1600w"/);
+  assert.match(banner, /<img class="hero-banner__art" src="\/cover-800\.png"/);
+  assert.match(banner, /<h1 class="hero-banner__title">/);
+  assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, "one h1");
+  assert.doesNotMatch(html, /class="book-cover-wrap"|cover\.jpg/);
+  for (const f of ["cover-800.webp", "cover-1600.webp", "cover-800.png", "cover-wide-1600.webp", "cover-wide-2560.webp", "cover-wide-1600.png"]) {
+    assert.ok(existsSync(join(out, f)), f);
+  }
 });
 
-test("wide screens get the 16:9 banner art; phones keep the book cover", () => {
-  assert.match(html, /<div class="hero-banner"[^>]*>[\s\S]*?srcset="\/cover-wide-1600\.webp 1600w, \/cover-wide-2560\.webp 2560w"/);
-  assert.match(html, /<source media="\(max-width: 859px\)"/, "phones must not download the wide art");
-  assert.match(html, /<source media="\(min-width: 860px\)"/, "wide screens must not download the 2:3 cover");
-  for (const f of ["cover-wide-1600.webp", "cover-wide-2560.webp", "cover-wide-1600.png"]) assert.ok(existsSync(join(out, f)), f);
+test("the cover continues down the page: dark sections and the scroll-drawn energy lines", () => {
+  assert.doesNotMatch(html, /class="chapter chapter--light"/);
+  assert.equal((html.match(/class="chapter chapter--dark"/g) ?? []).length, LINEUP.length);
+  assert.match(html, /<div class="energy-lines" aria-hidden="true"><\/div>/);
+  assert.match(html, /getTotalLength\(\)/);
+  assert.match(html, /strokeDashoffset/);
 });

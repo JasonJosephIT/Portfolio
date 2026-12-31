@@ -486,70 +486,186 @@
       }
     }
 
-    /* Wide hero banner (>= 860px): charcoal panel, 16:9 art right of centre, title in the empty left 40% */
+    /* =========================================================================
+       Book-cover page: the whole page is the cover. Charcoal ground top to
+       bottom, the cover art fills the first screen, and the energy lines
+       (.energy-lines, drawn by script) continue down behind every section.
+       ========================================================================= */
+    html,
+    body {
+      background-color: var(--charcoal);
+    }
+
+    body {
+      position: relative;
+    }
+
+    /* Light sections keep their rules but swap the tone scale, so they read dark */
+    .surface-flip {
+      --silver: #242424;
+      --charcoal: #cecece;
+      --fog: #474747;
+      --muted-on-silver: #aaaaaa;
+      --pewter: #5e5e5e;
+      --graphite: #919191;
+      --hairline: rgba(206, 206, 206, 0.16);
+      --hairline-strong: rgba(206, 206, 206, 0.32);
+    }
+
+    /* Transparent grounds let the energy lines show through; cards stay opaque */
+    main > section,
+    .site-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero,
+    .contents-strip,
+    .about,
+    .site-footer {
+      background: transparent !important;
+    }
+
+    .chapter--dark {
+      --ch-bg: transparent;
+    }
+
+    .energy-lines {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .energy-lines {
+      -webkit-mask-image: linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0.6) 1100px, rgba(0, 0, 0, 0.6) 100%);
+      mask-image: linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0.6) 1100px, rgba(0, 0, 0, 0.6) 100%);
+    }
+
+    .energy-lines svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .energy-lines path {
+      fill: none;
+      stroke: #cecece;
+      stroke-linecap: round;
+    }
+
+    /* Cover hero */
+    .hero {
+      display: block;
+      min-height: 0;
+      padding-top: var(--header-h);
+      padding-bottom: var(--space-12);
+    }
+
     .hero-banner {
-      display: none;
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+      height: calc(100svh - var(--header-h));
+      min-height: 32rem;
+      overflow: hidden;
+      color: #cecece;
+    }
+
+    /* Phones: the art fills the lower 70% so the title gets its own band at the top */
+    .hero-banner__art {
+      position: absolute;
+      inset: auto 0 0 0;
+      width: 100%;
+      height: 70%;
+      object-fit: contain;
+      object-position: center bottom;
+      filter: grayscale(100%) contrast(1.06);
+    }
+
+    @media (max-width: 859px) and (max-height: 720px) {
+      .hero-banner__art {
+        height: 60%;
+      }
+    }
+
+    .hero-banner__text {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: var(--space-10) var(--gutter) 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .hero-banner__title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 13vw, 4.5rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: #cecece;
+    }
+
+    .hero-banner__rule {
+      width: var(--space-12);
+      height: 1px;
+      background: #aaaaaa;
+    }
+
+    .hero-banner__subtitle {
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: #cecece;
+      max-width: 22rem;
+      text-shadow: 0 1px 2px rgba(36, 36, 36, 0.85), 0 0 8px rgba(36, 36, 36, 0.6);
+    }
+
+    .hero__inner {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: var(--space-12);
     }
 
     @media (min-width: 860px) {
       .hero {
-        display: block;
-        min-height: 0;
-        padding-top: var(--header-h);
         padding-bottom: var(--space-16);
       }
 
       .hero-banner {
-        position: relative;
-        display: flex;
         align-items: center;
-        width: 100%;
         height: min(calc(100svh - var(--header-h)), 56.25vw);
         min-height: 30rem;
-        overflow: hidden;
-        background: radial-gradient(120% 90% at 70% 45%, var(--muted-on-silver) 0%, var(--charcoal) 62%);
-        color: var(--silver);
       }
 
       .hero-banner__art {
-        position: absolute;
         inset: 0;
-        width: 100%;
         height: 100%;
         object-fit: cover;
         object-position: 70% center;
-        filter: grayscale(100%) contrast(1.06);
       }
 
       .hero-banner__text {
-        position: relative;
-        z-index: 1;
         width: min(36%, 30rem);
+        padding: 0;
         margin-left: max(var(--gutter), calc((100% - var(--max-w)) / 2 + var(--gutter)));
-        display: flex;
-        flex-direction: column;
         gap: var(--space-6);
       }
 
       .hero-banner__title {
-        font-family: var(--font-display);
         font-size: clamp(3.5rem, 6.4vw, 6.5rem);
-        font-weight: 500;
-        line-height: 0.98;
-        letter-spacing: -0.02em;
-        color: var(--silver);
       }
 
       .hero-banner__rule {
         width: var(--space-16);
-        height: 1px;
-        background: var(--fog);
       }
 
       .hero-banner__subtitle {
         font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
-        line-height: 1.5;
-        color: var(--silver);
         max-width: 26rem;
       }
 
@@ -558,16 +674,12 @@
         padding-top: var(--space-16);
       }
 
-      .book-cover-wrap {
-        display: none;
-      }
-
       .hero .hero__editorial {
         max-width: 56rem;
       }
     }
 
-    @media (min-width: 860px) and (prefers-reduced-motion: no-preference) {
+    @media (prefers-reduced-motion: no-preference) {
       .hero-banner__art {
         animation: bannerArtIn 900ms var(--ease-out) both;
       }
@@ -860,7 +972,7 @@
       gap: var(--space-3);
       min-height: 3.25rem; /* 52px >= 44px */
       padding-block: var(--space-3);
-      border-bottom: 1px solid rgba(36, 36, 36, 0.28);
+      border-bottom: 1px solid var(--hairline-strong);
       color: var(--charcoal);
     }
 
@@ -1883,13 +1995,14 @@
 
   <main id="main">
     <!-- 2. Book-Cover Hero -->
-    <section id="top" class="hero" data-surface="light" aria-labelledby="hero-heading">
-      <!-- Wide screens: full-width charcoal banner with the 16:9 art; phones use the book cover below -->
+    <section id="top" class="hero surface-flip" data-surface="light" data-header-theme="dark" aria-labelledby="hero-heading">
+      <!-- The page opens as the book cover: 16:9 art on wide screens, 2:3 art on phones; the energy lines continue down the page -->
       <div class="hero-banner" data-surface="dark">
         <picture>
-          <source media="(max-width: 859px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
-          <source type="image/webp" srcset="/cover-wide-1600.webp 1600w, /cover-wide-2560.webp 2560w" sizes="100vw">
-          <img class="hero-banner__art" src="/cover-wide-1600.png" alt="Line-art sketch of Jason Joseph with energy lines pouring down" width="1600" height="900" fetchpriority="high" decoding="async" onerror="this.remove()">
+          <source media="(min-width: 860px)" type="image/webp" srcset="/cover-wide-1600.webp 1600w, /cover-wide-2560.webp 2560w" sizes="100vw">
+          <source media="(min-width: 860px)" srcset="/cover-wide-1600.png">
+          <source type="image/webp" srcset="/cover-800.webp 800w, /cover-1600.webp 1600w" sizes="100vw">
+          <img class="hero-banner__art" src="/cover-800.png" alt="Line-art sketch of Jason Joseph with energy lines pouring down" width="1600" height="900" fetchpriority="high" decoding="async" onerror="this.remove()">
         </picture>
         <div class="hero-banner__text">
           <h1 class="hero-banner__title">Jason<br>Joseph</h1>
@@ -1899,46 +2012,6 @@
       </div>
 
       <div class="hero__inner">
-        <div class="book-cover-wrap" id="book-cover-wrap">
-          <div class="book-cover">
-            <picture>
-              <source media="(min-width: 860px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
-              <source
-                type="image/webp"
-                srcset="/cover-800.webp 800w, /cover-1600.webp 1600w"
-                sizes="(min-width: 860px) 376px, 92vw"
-              >
-              <img
-                class="cover-art"
-                src="/cover-800.png"
-                alt="Line-art sketch of Jason Joseph with energy lines pouring down"
-                width="800"
-                height="1200"
-                fetchpriority="high"
-                decoding="async"
-                onerror="this.remove()"
-              >
-            </picture>
-            <div class="book-cover__scrim" aria-hidden="true"></div>
-            <div class="book-cover__matte" aria-hidden="true"></div>
-
-            <div class="book-cover__top">
-              <h1 id="hero-heading" class="book-cover__title">Jason<br>Joseph</h1>
-              <div class="book-cover__rule" aria-hidden="true"></div>
-            </div>
-
-            <div class="book-cover__bottom">
-              <p class="book-cover__subtitle">
-                Solutions engineer and technical consultant who ships applied AI systems for real businesses.
-              </p>
-              <div class="book-cover__imprint">
-                <span>jasonjoseph.info</span>
-                <span class="tnum">01 / 07</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <div class="hero__editorial">
           <p class="hero__statement">
             I turn messy business problems into working systems.
@@ -1968,7 +2041,7 @@
     </section>
 
     <!-- Quiet Table of Chapters -->
-    <section id="projects" class="contents-strip" data-surface="light" aria-labelledby="contents-heading">
+    <section id="projects" class="contents-strip surface-flip" data-surface="light" data-header-theme="dark" aria-labelledby="contents-heading">
       <div class="contents-strip__inner">
         <div class="contents-strip__head">
           <h2 id="contents-heading" class="contents-strip__title">Projects</h2>
@@ -2032,7 +2105,7 @@
     <!-- =======================================================================
          CHAPTER 01 — Holson's Produce (Light / Silver)
          ======================================================================= -->
-    <section id="chapter-01" class="chapter chapter--light" data-surface="light" data-chapter="1" data-title="Holson's Produce" data-active-beat="0" aria-labelledby="title-01">
+    <section id="chapter-01" class="chapter chapter--dark" data-surface="dark" data-chapter="1" data-title="Holson's Produce" data-active-beat="0" aria-labelledby="title-01">
       <div class="chapter__stage">
         <div class="chapter__giant-num tnum" aria-hidden="true">01</div>
         <div class="chapter__inner">
@@ -2387,7 +2460,7 @@
     <!-- =======================================================================
          CHAPTER 03 — Know Your Vote (Light / Silver)
          ======================================================================= -->
-    <section id="chapter-03" class="chapter chapter--light" data-surface="light" data-chapter="3" data-title="Know Your Vote" data-active-beat="0" aria-labelledby="title-03">
+    <section id="chapter-03" class="chapter chapter--dark" data-surface="dark" data-chapter="3" data-title="Know Your Vote" data-active-beat="0" aria-labelledby="title-03">
       <div class="chapter__stage">
         <div class="chapter__giant-num tnum" aria-hidden="true">03</div>
         <div class="chapter__inner">
@@ -2736,7 +2809,7 @@
     <!-- =======================================================================
          CHAPTER 05 — Aristocrat: Mobile AI Tutor (Light / Silver)
          ======================================================================= -->
-    <section id="chapter-05" class="chapter chapter--light" data-surface="light" data-chapter="5" data-title="Aristocrat" data-active-beat="0" aria-labelledby="title-05">
+    <section id="chapter-05" class="chapter chapter--dark" data-surface="dark" data-chapter="5" data-title="Aristocrat" data-active-beat="0" aria-labelledby="title-05">
       <div class="chapter__stage">
         <div class="chapter__giant-num tnum" aria-hidden="true">05</div>
         <div class="chapter__inner">
@@ -3077,7 +3150,7 @@
     <!-- =======================================================================
          CHAPTER 07 — Herculean (Light / Silver)
          ======================================================================= -->
-    <section id="chapter-07" class="chapter chapter--light" data-surface="light" data-chapter="7" data-title="Herculean" data-active-beat="0" aria-labelledby="title-07">
+    <section id="chapter-07" class="chapter chapter--dark" data-surface="dark" data-chapter="7" data-title="Herculean" data-active-beat="0" aria-labelledby="title-07">
       <div class="chapter__stage">
         <div class="chapter__giant-num tnum" aria-hidden="true">07</div>
         <div class="chapter__inner">
@@ -3290,7 +3363,7 @@
   <!-- =========================================================================
        5. Contact / Footer (Silver light ground)
        ========================================================================= -->
-  <footer id="contact" class="site-footer" data-surface="light" aria-labelledby="contact-heading">
+  <footer id="contact" class="site-footer surface-flip" data-surface="light" data-header-theme="dark" aria-labelledby="contact-heading">
     <div class="site-footer__inner">
       <div class="footer-top">
         <div>
@@ -3479,7 +3552,7 @@
         for (var i = themedSections.length - 1; i >= 0; i--) {
           var rect = themedSections[i].getBoundingClientRect();
           if (rect.top <= probeY && rect.bottom > probeY) {
-            nextTheme = themedSections[i].getAttribute('data-surface') || 'light';
+            nextTheme = themedSections[i].getAttribute('data-header-theme') || themedSections[i].getAttribute('data-surface') || 'light';
             break;
           }
         }
@@ -3595,6 +3668,139 @@
       }
 
       requestUpdate();
+    })();
+  </script>
+  <div class="energy-lines" aria-hidden="true"></div>
+  <script>
+    /* Energy lines: continue the cover art's lines from the bottom of the banner to the end
+       of the page, drawn just ahead of the reader as they scroll (scroll-linked SVG stroke
+       drawing, no library). Reduced motion: drawn in full, no movement. */
+    (function () {
+      var layer = document.querySelector('.energy-lines');
+      var banner = document.querySelector('.hero-banner');
+      var art = document.querySelector('.hero-banner__art');
+      if (!layer || !banner || !window.SVGPathElement) return;
+      var NS = 'http://www.w3.org/2000/svg';
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var paths = [], startY = 0, ticking = false, timer = 0;
+
+      function rng(seed) {
+        return function () {
+          seed = (seed + 0x6D2B79F5) | 0;
+          var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // Page x of each line where the art meets the bottom of the banner.
+      function exitPoints(cw, ch, left) {
+        var pts = [];
+        try {
+          if (art && art.complete && art.naturalWidth) {
+            var nw = art.naturalWidth, nh = art.naturalHeight;
+            var fit = getComputedStyle(art).objectFit === 'contain' ? Math.min : Math.max;
+            var s = fit(cw / nw, ch / nh), rw = nw * s, rh = nh * s;
+            var pos = getComputedStyle(art).objectPosition.split(' ');
+            var px = parseFloat(pos[0]) / 100, py = parseFloat(pos[1] || '50') / 100;
+            var ox = (cw - rw) * px, oy = (ch - rh) * py;
+            var row = Math.min(nh - 1, Math.max(0, Math.floor((ch - oy) / s) - 2));
+            // Strongest alpha per column over the last 6 rows above the cut (lines fade at the edge).
+            // naturalWidth is density-corrected for srcset images, so draw the whole image at that size first.
+            // Sample at up to 1600px wide so neighbouring lines stay apart.
+            var k = Math.max(1, 1600 / nw), cw2 = Math.round(nw * k), ch2 = Math.round(nh * k);
+            var r2 = Math.min(ch2 - 1, Math.round(row * k)), rows = Math.min(8, r2 + 1), c = document.createElement('canvas');
+            c.width = cw2; c.height = ch2;
+            var g = c.getContext('2d', { willReadFrequently: true });
+            g.drawImage(art, 0, 0, cw2, ch2);
+            var d = g.getImageData(0, r2 - rows + 1, cw2, rows).data, alpha = new Uint8Array(cw2), run = -1;
+            for (var yy = 0; yy < rows; yy++) for (var xx = 0; xx < cw2; xx++) alpha[xx] = Math.max(alpha[xx], d[(yy * cw2 + xx) * 4 + 3]);
+            for (var x = 0; x <= cw2; x++) {
+              var on = x < cw2 && alpha[x] > 24;
+              if (on && run < 0) run = x;
+              if (!on && run >= 0) {
+                var sx = (left || 0) + ox + ((run + x - 1) / 2 / k) * s;
+                if (sx > 2 && sx < (left || 0) + cw - 2) pts.push(sx);
+                run = -1;
+              }
+            }
+          }
+        } catch (e) { pts = []; layer.setAttribute('data-exit-error', String(e && e.message || e)); }
+        layer.setAttribute('data-exits', pts.length);
+        if (pts.length < 6) {
+          pts = [];
+          for (var i = 0; i < 18; i++) pts.push(cw * (0.45 + 0.5 * i / 17));
+        }
+        var max = cw < 860 ? 22 : 36;
+        if (pts.length > max) {
+          var step = pts.length / max, kept = [];
+          for (var j = 0; j < max; j++) kept.push(pts[Math.floor(j * step)]);
+          pts = kept;
+        }
+        return pts;
+      }
+
+      function build() {
+        layer.style.height = '0px';
+        var W = document.documentElement.clientWidth;
+        var b = banner.getBoundingClientRect();
+        startY = b.bottom + window.scrollY - 1;
+        var H = Math.max(0, document.documentElement.scrollHeight - startY);
+        layer.style.top = startY + 'px';
+        layer.style.height = H + 'px';
+        var a = art ? art.getBoundingClientRect() : b;
+        var pts = exitPoints(a.width, a.height, a.left - b.left), r = rng(1931);
+        var svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('focusable', 'false');
+        paths = [];
+        pts.forEach(function (x0, i) {
+          var reach = i % 4 === 0 ? 1 : 0.3 + r() * 0.7;
+          var yEnd = H * reach, y = 0, x = x0, d = 'M' + x.toFixed(1) + ' 0';
+          while (y < yEnd - 1) {
+            var ny = Math.min(yEnd, y + 480 + r() * 320);
+            var nx = Math.min(W * 0.98, Math.max(W * 0.02, x + (r() - 0.5) * W * 0.12));
+            var mid = (ny - y) / 2;
+            d += ' C' + x.toFixed(1) + ' ' + (y + mid).toFixed(1) + ' ' + nx.toFixed(1) + ' ' + (ny - mid).toFixed(1) + ' ' + nx.toFixed(1) + ' ' + ny.toFixed(1);
+            x = nx; y = ny;
+          }
+          var el = document.createElementNS(NS, 'path');
+          el.setAttribute('d', d);
+          el.style.strokeWidth = (0.8 + r() * 0.7).toFixed(2);
+          el.style.opacity = (0.22 + r() * 0.3).toFixed(2);
+          svg.appendChild(el);
+          paths.push({ el: el, end: Math.max(1, yEnd), len: 0 });
+        });
+        layer.replaceChildren(svg);
+        paths.forEach(function (o) {
+          o.len = o.el.getTotalLength();
+          o.el.style.strokeDasharray = o.len + ' ' + o.len;
+        });
+        draw();
+      }
+
+      function draw() {
+        ticking = false;
+        var front = window.scrollY + window.innerHeight * 0.9 - startY;
+        for (var i = 0; i < paths.length; i++) {
+          var o = paths[i];
+          var f = reduce.matches ? 1 : Math.max(0, Math.min(1, front / o.end));
+          o.el.style.strokeDashoffset = (o.len * (1 - f)).toFixed(1);
+        }
+      }
+
+      function later() { clearTimeout(timer); timer = setTimeout(build, 200); }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) { ticking = true; requestAnimationFrame(draw); }
+      }, { passive: true });
+      window.addEventListener('resize', later);
+      if (window.ResizeObserver) new ResizeObserver(later).observe(document.querySelector('main') || document.body);
+      if (art && !art.complete) art.addEventListener('load', later, { once: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+      if (reduce.addEventListener) reduce.addEventListener('change', draw);
+      build();
     })();
   </script>
 </body>
