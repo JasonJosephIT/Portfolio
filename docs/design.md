@@ -59,7 +59,7 @@ spacing:
 
 ## Overview
 
-One page that says, plainly, what Jason builds, why, how far along each project is, and where to see it. Toned like an old black-and-white photograph: no hue at all, only the six tones measured from Jason's reference photo. The hero is a book cover: a portrait-format cover frame holding Jason's own cover picture (supplied by Jason), with his name and headline set like a book title. Archetype: Sage (calm authority, earned by real evidence).
+One page that says, plainly, what Jason builds, why, how far along each project is, and where to see it. Toned like an old black-and-white photograph: no hue at all, only the six tones measured from Jason's reference photo. The whole page is the book cover: Jason's own line-art picture fills the first screen (16:9 on wide screens, 2:3 on phones) with his name set like a book title, every section sits on the same charcoal ground, and the picture's energy lines run on behind all of them to the footer. The lines are glowing ribbons of braided strands with px-sized S-curves (never stretched to fit the page height), and they dim behind text to keep it at 4.5:1 or better. Archetype: Sage (calm authority, earned by real evidence).
 
 ## Colours
 

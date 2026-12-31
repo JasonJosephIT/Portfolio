@@ -62,6 +62,6 @@ test("the cover continues down the page: dark sections and the scroll-drawn ener
   assert.doesNotMatch(html, /class="chapter chapter--light"/);
   assert.equal((html.match(/class="chapter chapter--dark"/g) ?? []).length, LINEUP.length);
   assert.match(html, /<div class="energy-lines" aria-hidden="true"><\/div>/);
-  assert.match(html, /getTotalLength\(\)/);
-  assert.match(html, /strokeDashoffset/);
+  assert.match(html, /function strandX\(/);
+  assert.match(html, /prefers-reduced-motion: reduce/);
 });

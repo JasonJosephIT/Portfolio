@@ -526,10 +526,6 @@
       background: transparent !important;
     }
 
-    .chapter--dark {
-      --ch-bg: transparent;
-    }
-
     .energy-lines {
       position: absolute;
       left: 0;
@@ -540,21 +536,13 @@
       overflow: hidden;
     }
 
-    .energy-lines {
-      -webkit-mask-image: linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0.6) 1100px, rgba(0, 0, 0, 0.6) 100%);
-      mask-image: linear-gradient(to bottom, #000 0, rgba(0, 0, 0, 0.6) 1100px, rgba(0, 0, 0, 0.6) 100%);
-    }
-
-    .energy-lines svg {
+    /* One canvas, a little taller than the screen, moved down the page as the reader scrolls */
+    .energy-lines canvas {
+      position: absolute;
+      left: 0;
+      top: 0;
       display: block;
       width: 100%;
-      height: 100%;
-    }
-
-    .energy-lines path {
-      fill: none;
-      stroke: #cecece;
-      stroke-linecap: round;
     }
 
     /* Cover hero */
@@ -585,6 +573,9 @@
       object-fit: contain;
       object-position: center bottom;
       filter: grayscale(100%) contrast(1.06);
+      /* The art fades out over its last stretch, where the drawn lines take over */
+      -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 150px), transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 calc(100% - 150px), transparent 100%);
     }
 
     @media (max-width: 859px) and (max-height: 720px) {
@@ -638,7 +629,7 @@
 
       .hero-banner {
         align-items: center;
-        height: min(calc(100svh - var(--header-h)), 56.25vw);
+        height: min(calc(100svh - var(--header-h)), 60vw);
         min-height: 30rem;
       }
 
@@ -1039,7 +1030,7 @@
     }
 
     .chapter--dark {
-      --ch-bg: var(--charcoal);
+      --ch-bg: transparent; /* the energy lines run behind every chapter */
       --ch-card-bg: var(--charcoal);
       --ch-ink: var(--silver);
       --ch-muted: var(--fog);
@@ -1479,7 +1470,7 @@
     }
 
     .diag-box {
-      fill: var(--ch-bg);
+      fill: var(--ch-card-bg);
       stroke: var(--ch-rule-strong);
       stroke-width: 1.25;
       transition: fill 220ms var(--ease-out), stroke 220ms var(--ease-out);
@@ -1651,6 +1642,12 @@
       border: 1px solid var(--hairline-dark-strong);
       border-radius: var(--radius-xs);
       overflow: hidden;
+    }
+
+    @media (max-width: 639px) {
+      .skill-cell:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
     }
 
     @media (min-width: 640px) {
@@ -3672,17 +3669,21 @@
   </script>
   <div class="energy-lines" aria-hidden="true"></div>
   <script>
-    /* Energy lines: continue the cover art's lines from the bottom of the banner to the end
-       of the page, drawn just ahead of the reader as they scroll (scroll-linked SVG stroke
-       drawing, no library). Reduced motion: drawn in full, no movement. */
+    /* Energy lines: take over the cover art's lines where the art fades out and run them to the
+       end of the page as glowing ribbons of braided strands, drawn just ahead of the reader as they scroll. Every curve
+       is sized in px, so a longer page gets more waves, never stretched ones. One canvas near
+       the viewport is redrawn on scroll (no library). Reduced motion: drawn in full. */
     (function () {
       var layer = document.querySelector('.energy-lines');
       var banner = document.querySelector('.hero-banner');
       var art = document.querySelector('.hero-banner__art');
-      if (!layer || !banner || !window.SVGPathElement) return;
-      var NS = 'http://www.w3.org/2000/svg';
+      if (!layer || !banner) return;
+      var canvas = document.createElement('canvas'), ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      layer.replaceChildren(canvas);
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-      var paths = [], startY = 0, ticking = false, timer = 0;
+      var strands = [], ribbons = [], W = 0, H = 0, startY = 0, unit = 1, dpr = 1, ticking = false, timer = 0, words = [], until = 0;
+      var TAU = Math.PI * 2, STEP = 12, OVER = 130, GLOW = [[44, 0.028], [26, 0.04], [12, 0.06]];
 
       function rng(seed) {
         return function () {
@@ -3693,7 +3694,7 @@
         };
       }
 
-      // Page x of each line where the art meets the bottom of the banner.
+      // Page x and slope of each art line, OVER px above the art's bottom edge.
       function exitPoints(cw, ch, left) {
         var pts = [];
         try {
@@ -3704,8 +3705,7 @@
             var pos = getComputedStyle(art).objectPosition.split(' ');
             var px = parseFloat(pos[0]) / 100, py = parseFloat(pos[1] || '50') / 100;
             var ox = (cw - rw) * px, oy = (ch - rh) * py;
-            var row = Math.min(nh - 1, Math.max(0, Math.floor((ch - oy) / s) - 2));
-            // Strongest alpha per column over the last 6 rows above the cut (lines fade at the edge).
+            var row = Math.min(nh - 1, Math.max(0, Math.floor((ch - OVER - oy) / s)));
             // naturalWidth is density-corrected for srcset images, so draw the whole image at that size first.
             // Sample at up to 1600px wide so neighbouring lines stay apart.
             var k = Math.max(1, 1600 / nw), cw2 = Math.round(nw * k), ch2 = Math.round(nh * k);
@@ -3713,86 +3713,202 @@
             c.width = cw2; c.height = ch2;
             var g = c.getContext('2d', { willReadFrequently: true });
             g.drawImage(art, 0, 0, cw2, ch2);
-            var d = g.getImageData(0, r2 - rows + 1, cw2, rows).data, alpha = new Uint8Array(cw2), run = -1;
-            for (var yy = 0; yy < rows; yy++) for (var xx = 0; xx < cw2; xx++) alpha[xx] = Math.max(alpha[xx], d[(yy * cw2 + xx) * 4 + 3]);
-            for (var x = 0; x <= cw2; x++) {
-              var on = x < cw2 && alpha[x] > 24;
-              if (on && run < 0) run = x;
-              if (!on && run >= 0) {
-                var sx = (left || 0) + ox + ((run + x - 1) / 2 / k) * s;
-                if (sx > 2 && sx < (left || 0) + cw - 2) pts.push(sx);
-                run = -1;
+            var peaks = function (bottom) {
+              var d = g.getImageData(0, Math.max(0, bottom - rows + 1), cw2, rows).data, alpha = new Uint8Array(cw2), run = -1, out = [];
+              for (var yy = 0; yy < rows; yy++) for (var xx = 0; xx < cw2; xx++) alpha[xx] = Math.max(alpha[xx], d[(yy * cw2 + xx) * 4 + 3]);
+              // Local peaks, so a wide glowing ribbon yields several strands.
+              for (var x = 3; x < cw2 - 3; x++) {
+                if (alpha[x] > 60 && alpha[x] >= alpha[x - 1] && alpha[x] > alpha[x + 1] && alpha[x] >= alpha[x - 3] && alpha[x] >= alpha[x + 3] && x - run > 4) { out.push(x); run = x; }
               }
-            }
+              return out;
+            };
+            var here = peaks(r2), gap = 12, below = peaks(Math.min(ch2 - 1, r2 + gap));
+            here.forEach(function (x) {
+              var near = below.reduce(function (m, v) { return Math.abs(v - x) < Math.abs(m - x) ? v : m; }, Infinity);
+              var slope = Math.abs(near - x) <= gap * 1.6 ? (near - x) / gap : 0;
+              var sx = (left || 0) + ox + (x / k) * s;
+              if (sx > 2 && sx < (left || 0) + cw - 2) pts.push({ x: sx, m: slope });
+            });
           }
         } catch (e) { pts = []; layer.setAttribute('data-exit-error', String(e && e.message || e)); }
         layer.setAttribute('data-exits', pts.length);
         if (pts.length < 6) {
           pts = [];
-          for (var i = 0; i < 18; i++) pts.push(cw * (0.45 + 0.5 * i / 17));
-        }
-        var max = cw < 860 ? 22 : 36;
-        if (pts.length > max) {
-          var step = pts.length / max, kept = [];
-          for (var j = 0; j < max; j++) kept.push(pts[Math.floor(j * step)]);
-          pts = kept;
+          for (var i = 0; i < 18; i++) pts.push({ x: cw * (0.45 + 0.5 * i / 17), m: 0 });
         }
         return pts;
       }
 
+      // Text that sits straight on the page ground; the lines dim behind it so it stays readable.
+      function findWords() {
+        words = [];
+        var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (walk.nextNode()) {
+          var node = walk.currentNode, el = node.parentElement;
+          if (!node.data.trim() || !el.closest('main, .site-footer') || el.closest('svg, script, style')) continue;
+          var filled = false;
+          for (var q = el; q && q !== document.body && !filled; q = q.parentElement) {
+            var c = getComputedStyle(q).backgroundColor.match(/[\d.]+/g);
+            filled = !!c && (c.length < 4 || +c[3] > 0.5);
+          }
+          if (filled) continue;
+          var range = document.createRange();
+          range.selectNodeContents(node);
+          words.push({ range: range, panel: el.closest('.beat-panel') });
+        }
+      }
+
+      // Soft-edged stamp, drawn as nine slices so its edges keep their size on any text block.
+      var EDGE = 26, stamp = (function () {
+        var c = document.createElement('canvas'), n = EDGE * 2 + 2, g, x, y;
+        c.width = c.height = n; g = c.getContext('2d');
+        var img = g.createImageData(n, n), ease = function (v) { v = Math.min(1, Math.min(v, n - 1 - v) / EDGE); return v * v * (3 - 2 * v); };
+        for (y = 0; y < n; y++) for (x = 0; x < n; x++) img.data[(y * n + x) * 4 + 3] = 255 * ease(x) * ease(y);
+        g.putImageData(img, 0, 0);
+        return c;
+      })();
+
+      function quiet(x, y, w, h) {
+        var e = EDGE, xs = [x, x + e, x + w - e], ys = [y, y + e, y + h - e], ws = [e, w - 2 * e, e], hs = [e, h - 2 * e, e];
+        var at = [0, e, e + 2], len = [e, 2, e];
+        for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) ctx.drawImage(stamp, at[i], at[j], len[i], len[j], xs[i], ys[j], ws[i], hs[j]);
+      }
+
       function build() {
         layer.style.height = '0px';
-        var W = document.documentElement.clientWidth;
-        var b = banner.getBoundingClientRect();
-        startY = b.bottom + window.scrollY - 1;
-        var H = Math.max(0, document.documentElement.scrollHeight - startY);
+        W = document.documentElement.clientWidth;
+        var b = banner.getBoundingClientRect(), a = art ? art.getBoundingClientRect() : b;
+        startY = a.bottom + window.scrollY - OVER;
+        H = Math.max(0, document.documentElement.scrollHeight - startY);
         layer.style.top = startY + 'px';
         layer.style.height = H + 'px';
-        var a = art ? art.getBoundingClientRect() : b;
-        var pts = exitPoints(a.width, a.height, a.left - b.left), r = rng(1931);
-        var svg = document.createElementNS(NS, 'svg');
-        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-        svg.setAttribute('preserveAspectRatio', 'none');
-        svg.setAttribute('focusable', 'false');
-        paths = [];
-        pts.forEach(function (x0, i) {
-          var reach = i % 4 === 0 ? 1 : 0.3 + r() * 0.7;
-          var yEnd = H * reach, y = 0, x = x0, d = 'M' + x.toFixed(1) + ' 0';
-          while (y < yEnd - 1) {
-            var ny = Math.min(yEnd, y + 480 + r() * 320);
-            var nx = Math.min(W * 0.98, Math.max(W * 0.02, x + (r() - 0.5) * W * 0.12));
-            var mid = (ny - y) / 2;
-            d += ' C' + x.toFixed(1) + ' ' + (y + mid).toFixed(1) + ' ' + nx.toFixed(1) + ' ' + (ny - mid).toFixed(1) + ' ' + nx.toFixed(1) + ' ' + ny.toFixed(1);
-            x = nx; y = ny;
+        unit = Math.min(1, Math.max(0.45, W / 1440));
+        dpr = Math.min(window.devicePixelRatio || 1, W < 860 ? 2 : 1.5);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(window.innerHeight * 1.6 * dpr);
+        canvas.style.height = canvas.height / dpr + 'px';
+
+        var r = rng(1931), pts = exitPoints(a.width, a.height, a.left), i, j, id = 0;
+        var small = W < 860, nb = small ? 4 : 7, per = small ? 15 : 20, n = nb * per, L = Math.max(0.62, unit);
+        strands = []; ribbons = [];
+        for (i = 0; i < nb; i++) {
+          // A ribbon: a bright tight core, loose strands around it and a soft glow under it.
+          var b1 = {
+            x: W * (0.02 + 0.96 * (i + 0.5) / nb),
+            sway: (78 + r() * 52) * unit, swayL: (980 + r() * 380) * L, swayP: r() * TAU,
+            drift: W * (0.05 + r() * 0.04), driftL: (2300 + r() * 1300) * L, driftP: r() * TAU,
+            twistL: (760 + r() * 420) * L, twistP: r() * TAU
+          }, own = [];
+          for (j = 0; j < per; j++, id++) {
+            var from = pts[Math.floor(id * pts.length / n)], core = j % 5 < 2;
+            own.push({
+              x0: from.x + (r() - 0.5) * 2, m: Math.max(-1.4, Math.min(1.4, from.m)), b: b1,
+              off: (core ? (r() * 2 - 1) * 9 : (r() < 0.5 ? -1 : 1) * (18 + r() * 52)) * Math.max(0.55, unit),
+              turn: core ? r() * 0.5 : r() * 1.6,
+              wob: core ? 1.5 : (4 + r() * 9) * unit, wobL: (420 + r() * 300) * L, wobP: r() * TAU,
+              join: (420 + r() * 260) * L,
+              lag: r() * 220,
+              width: core ? 1 + r() * 0.8 : 0.7 + r() * 0.5,
+              alpha: core ? 0.3 + r() * 0.2 : 0.14 + r() * 0.16
+            });
           }
-          var el = document.createElementNS(NS, 'path');
-          el.setAttribute('d', d);
-          el.style.strokeWidth = (0.8 + r() * 0.7).toFixed(2);
-          el.style.opacity = (0.22 + r() * 0.3).toFixed(2);
-          svg.appendChild(el);
-          paths.push({ el: el, end: Math.max(1, yEnd), len: 0 });
-        });
-        layer.replaceChildren(svg);
-        paths.forEach(function (o) {
-          o.len = o.el.getTotalLength();
-          o.el.style.strokeDasharray = o.len + ' ' + o.len;
-        });
+          strands = strands.concat(own);
+          ribbons.push(own[0]);
+        }
+        findWords();
+        layer.setAttribute('data-strands', n);
         draw();
+      }
+
+      // Page x of a strand at depth y: it leaves the art at the art's own angle, then eases onto its
+      // ribbon's S-curves, twisting around the core.
+      function strandX(s, y) {
+        var b = s.b, t = Math.min(1, y / s.join);
+        t = t * t * (3 - 2 * t);
+        var x = b.x + b.drift * Math.sin(TAU * y / b.driftL + b.driftP)
+          + b.sway * Math.sin(TAU * y / b.swayL + b.swayP)
+          + s.off * Math.cos(TAU * y / b.twistL + b.twistP + s.turn)
+          + s.wob * Math.sin(TAU * y / s.wobL + s.wobP);
+        var lead = s.x0 + s.m * 110 * (1 - Math.exp(-y / 110));
+        return lead + (x - lead) * t;
+      }
+
+      function trace(s, from, to, top) {
+        ctx.beginPath();
+        ctx.moveTo(strandX(s, from), from - top);
+        for (var y = (Math.floor(from / STEP) + 1) * STEP; y < to; y += STEP) ctx.lineTo(strandX(s, y), y - top);
+        ctx.lineTo(strandX(s, to), to - top);
+        ctx.stroke();
       }
 
       function draw() {
         ticking = false;
-        var front = window.scrollY + window.innerHeight * 0.9 - startY;
-        for (var i = 0; i < paths.length; i++) {
-          var o = paths[i];
-          var f = reduce.matches ? 1 : Math.max(0, Math.min(1, front / o.end));
-          o.el.style.strokeDashoffset = (o.len * (1 - f)).toFixed(1);
+        // Read text positions before touching the canvas, so this never forces a second layout.
+        var boxes = [], origin = window.scrollY - startY;
+        words.forEach(function (o) {
+          if (o.panel && o.panel.getAttribute('aria-hidden') === 'true') return;
+          var q = o.range.getBoundingClientRect();
+          if (q.width && q.bottom > 0 && q.top < window.innerHeight) boxes.push(q);
+        });
+        var vh = window.innerHeight, tall = canvas.height / dpr;
+        var p = Math.min(1, Math.max(0, window.scrollY / Math.max(1, document.documentElement.scrollHeight - vh)));
+        var top = Math.max(0, Math.min(Math.max(0, H - tall), window.scrollY - startY - vh * 0.3));
+        var front = window.scrollY + vh * (0.9 + 0.12 * p) - startY;
+        canvas.style.transform = 'translateY(' + top + 'px)';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, W, tall);
+        ctx.strokeStyle = '#cecece';
+        ctx.lineCap = ctx.lineJoin = 'round';
+        var i, k, tipOf = function (s) { return reduce.matches ? H : Math.min(H, front - s.lag * (1 - p)); };
+        // Glow under each ribbon's core
+        for (i = 0; i < ribbons.length; i++) {
+          var gEnd = Math.min(tipOf(ribbons[i]), top + tall);
+          for (k = 0; k < GLOW.length; k++) {
+            // Wider glow stops earlier, so the growing tip tapers
+            var gCut = tipOf(ribbons[i]) < H ? Math.min(gEnd, tipOf(ribbons[i]) - GLOW[k][0] * 3) : gEnd;
+            ctx.lineWidth = GLOW[k][0] * Math.max(0.6, unit);
+            ctx.globalAlpha = GLOW[k][1];
+            if (gCut > top) trace(ribbons[i], top, gCut, top);
+          }
         }
+        for (i = 0; i < strands.length; i++) {
+          var s = strands[i];
+          var tip = tipOf(s);
+          var end = Math.min(tip, top + tall);
+          if (end <= top) continue;
+          ctx.lineWidth = s.width;
+          ctx.globalAlpha = s.alpha;
+          trace(s, top, end, top);
+          // The growing end is a little brighter, so the lines read as moving energy.
+          if (tip < H && tip <= top + tall) {
+            ctx.globalAlpha = s.alpha * 0.9;
+            trace(s, Math.max(top, tip - 90), tip, top);
+          }
+        }
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.globalAlpha = 0.96;
+        boxes.forEach(function (q) {
+          quiet(q.left - 20, q.top + origin - top - 18, q.width + 40, Math.max(q.height + 36, EDGE * 2 + 2));
+        });
+        ctx.globalCompositeOperation = 'source-over';
+        // Fade in over the stretch where the art fades out
+        if (top < OVER) {
+          var fade = ctx.createLinearGradient(0, -top, 0, OVER - top);
+          fade.addColorStop(0, 'rgba(0,0,0,1)'); fade.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.globalAlpha = 1; ctx.fillStyle = fade;
+          ctx.fillRect(0, 0, W, OVER - top);
+          ctx.globalCompositeOperation = 'source-over';
+        }
+        // Chapter text keeps easing for a moment after the scroll stops; follow it.
+        if (performance.now() < until && !ticking) { ticking = true; requestAnimationFrame(draw); }
+        layer.setAttribute('data-drawn', Math.round(Math.max(0, Math.min(1, front / Math.max(1, H))) * 100));
       }
 
       function later() { clearTimeout(timer); timer = setTimeout(build, 200); }
 
       window.addEventListener('scroll', function () {
+        until = performance.now() + 500;
         if (!ticking) { ticking = true; requestAnimationFrame(draw); }
       }, { passive: true });
       window.addEventListener('resize', later);
