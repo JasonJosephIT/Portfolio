@@ -486,6 +486,104 @@
       }
     }
 
+    /* Wide hero banner (>= 860px): charcoal panel, 16:9 art right of centre, title in the empty left 40% */
+    .hero-banner {
+      display: none;
+    }
+
+    @media (min-width: 860px) {
+      .hero {
+        display: block;
+        min-height: 0;
+        padding-top: var(--header-h);
+        padding-bottom: var(--space-16);
+      }
+
+      .hero-banner {
+        position: relative;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        height: min(calc(100svh - var(--header-h)), 56.25vw);
+        min-height: 30rem;
+        overflow: hidden;
+        background: radial-gradient(120% 90% at 70% 45%, var(--muted-on-silver) 0%, var(--charcoal) 62%);
+        color: var(--silver);
+      }
+
+      .hero-banner__art {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 70% center;
+        filter: grayscale(100%) contrast(1.06);
+      }
+
+      .hero-banner__text {
+        position: relative;
+        z-index: 1;
+        width: min(36%, 30rem);
+        margin-left: max(var(--gutter), calc((100% - var(--max-w)) / 2 + var(--gutter)));
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-6);
+      }
+
+      .hero-banner__title {
+        font-family: var(--font-display);
+        font-size: clamp(3.5rem, 6.4vw, 6.5rem);
+        font-weight: 500;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        color: var(--silver);
+      }
+
+      .hero-banner__rule {
+        width: var(--space-16);
+        height: 1px;
+        background: var(--fog);
+      }
+
+      .hero-banner__subtitle {
+        font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+        line-height: 1.5;
+        color: var(--silver);
+        max-width: 26rem;
+      }
+
+      .hero__inner {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: var(--space-16);
+      }
+
+      .book-cover-wrap {
+        display: none;
+      }
+
+      .hero .hero__editorial {
+        max-width: 56rem;
+      }
+    }
+
+    @media (min-width: 860px) and (prefers-reduced-motion: no-preference) {
+      .hero-banner__art {
+        animation: bannerArtIn 900ms var(--ease-out) both;
+      }
+      .hero-banner__text {
+        animation: bannerTextIn 700ms 150ms var(--ease-out) both;
+      }
+      @keyframes bannerArtIn {
+        from { opacity: 0; transform: scale(1.03); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes bannerTextIn {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: none; }
+      }
+    }
+
     /* Portrait 2:3 Book-Cover Frame */
     .book-cover-wrap {
       width: 100%;
@@ -1786,10 +1884,25 @@
   <main id="main">
     <!-- 2. Book-Cover Hero -->
     <section id="top" class="hero" data-surface="light" aria-labelledby="hero-heading">
+      <!-- Wide screens: full-width charcoal banner with the 16:9 art; phones use the book cover below -->
+      <div class="hero-banner" data-surface="dark">
+        <picture>
+          <source media="(max-width: 859px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+          <source type="image/webp" srcset="/cover-wide-1600.webp 1600w, /cover-wide-2560.webp 2560w" sizes="100vw">
+          <img class="hero-banner__art" src="/cover-wide-1600.png" alt="Line-art sketch of Jason Joseph with energy lines pouring down" width="1600" height="900" fetchpriority="high" decoding="async" onerror="this.remove()">
+        </picture>
+        <div class="hero-banner__text">
+          <h1 class="hero-banner__title">Jason<br>Joseph</h1>
+          <div class="hero-banner__rule" aria-hidden="true"></div>
+          <p class="hero-banner__subtitle">Solutions engineer and technical consultant who ships applied AI systems for real businesses.</p>
+        </div>
+      </div>
+
       <div class="hero__inner">
         <div class="book-cover-wrap" id="book-cover-wrap">
           <div class="book-cover">
             <picture>
+              <source media="(min-width: 860px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
               <source
                 type="image/webp"
                 srcset="/cover-800.webp 800w, /cover-1600.webp 1600w"
@@ -3362,7 +3475,8 @@
         if (!header) return;
         var probeY = (header.offsetHeight || 64) * 0.5;
         var nextTheme = 'light';
-        for (var i = 0; i < themedSections.length; i++) {
+        // Reverse order: a nested surface (the hero banner) wins over the section that contains it.
+        for (var i = themedSections.length - 1; i >= 0; i--) {
           var rect = themedSections[i].getBoundingClientRect();
           if (rect.top <= probeY && rect.bottom > probeY) {
             nextTheme = themedSections[i].getAttribute('data-surface') || 'light';

@@ -51,3 +51,10 @@ test("the book-cover hero shows Jason's cover art, with the files in the build",
   for (const f of ["cover-800.webp", "cover-1600.webp", "cover-800.png"]) assert.ok(existsSync(join(out, f)), f);
   assert.doesNotMatch(html, /cover\.jpg/);
 });
+
+test("wide screens get the 16:9 banner art; phones keep the book cover", () => {
+  assert.match(html, /<div class="hero-banner"[^>]*>[\s\S]*?srcset="\/cover-wide-1600\.webp 1600w, \/cover-wide-2560\.webp 2560w"/);
+  assert.match(html, /<source media="\(max-width: 859px\)"/, "phones must not download the wide art");
+  assert.match(html, /<source media="\(min-width: 860px\)"/, "wide screens must not download the 2:3 cover");
+  for (const f of ["cover-wide-1600.webp", "cover-wide-2560.webp", "cover-wide-1600.png"]) assert.ok(existsSync(join(out, f)), f);
+});
