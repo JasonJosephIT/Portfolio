@@ -1,12 +1,13 @@
 import { before, test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
 import { buildSite, page } from "./helpers.mjs";
 
 // "/" is the single-page portfolio: one scroll chapter per project, built from src/simple/home.html.
 const LINEUP = ["Holson", "Ares", "Know Your Vote", "Chazak", "Aristocrat", "Output Engine", "Herculean"];
 
-let html;
-before(() => { html = page(buildSite(), "index.html"); });
+let out, html;
+before(() => { out = buildSite(); html = page(out, "index.html"); });
 
 test("/ is the single page with Jason's name, headline and contact links", () => {
   assert.match(html, /<!doctype html>/i);
@@ -32,4 +33,13 @@ test("every project chapter carries the four beats", () => {
 test("motion respects reduced-motion and the page has no template leftovers", () => {
   assert.match(html, /prefers-reduced-motion:\s*reduce/);
   assert.doesNotMatch(html, /Villa Aurelia|Benvenuti|lorem ipsum/i);
+});
+
+test("contact offers the public email and LinkedIn, and no page keeps the placeholder address", () => {
+  assert.match(html, /<a[^>]*href="mailto:jasonjosephit@gmail\.com"[^>]*>\s*jasonjosephit@gmail\.com/);
+  assert.match(html, /href="https:\/\/www\.linkedin\.com\/in\/jasonjosephit\/"/);
+  assert.doesNotMatch(html, /<a[^>]*href="https:\/\/jasonjoseph\.info"/, "contact must not link the site to itself");
+  const pages = readdirSync(out, { recursive: true }).filter((f) => String(f).endsWith(".html"));
+  assert.ok(pages.length > 3);
+  for (const f of pages) assert.doesNotMatch(page(out, String(f)), /hello@example\.com|address pending/, String(f));
 });

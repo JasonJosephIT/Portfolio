@@ -11,7 +11,7 @@ const text = (html) => html.replace(/<[^>]+>/g, " ").replace(/&#39;|&apos;/g, "'
 test("with no PUBLIC_CHAT_URL the panel is only a contact link", () => {
   const html = page(buildSite(undefined, { PUBLIC_CHAT_URL: "" }), "tech/index.html");
   const panel = html.slice(html.indexOf('id="chat"'));
-  assert.ok(panel.includes('href="/#about-heading"'), "contact link");
+  assert.ok(panel.includes('href="/#contact"'), "contact link");
   assert.ok(!html.includes('id="chat-form"'), "no chat form");
   assert.ok(!text(html).includes(NOTICE), "no notice");
 });
@@ -89,7 +89,7 @@ test("a question gets an answer with a citation link; no chat request on load", 
   assert.ok(await page.locator("#chat-log").innerText().then((t) => t.includes("Alpha Tool sorts files.")));
   assert.deepEqual(calls[0], { message: "What is Alpha Tool?", history: [], turnstileToken: "tok1" });
   assert.equal(await page.isVisible("#chat-notice"), false, "notice gone after first send");
-  assert.equal((await page.innerText("#chat-id")).replace(/\s+/g, " ").trim(), "Your chat ID: abc123. To have this chat deleted, send this ID through Get in touch (address pending).");
+  assert.equal((await page.innerText("#chat-id")).replace(/\s+/g, " ").trim(), "Your chat ID: abc123. To have this chat deleted, send this ID through Get in touch.");
 
   await ask(page, "And then?");
   await page.locator("#chat-log > li").nth(3).waitFor();
@@ -134,7 +134,7 @@ for (const [name, r] of [["503 off", () => [503, { off: true }]], ["network erro
     assert.equal(await page.innerText("#chat-status"), "Couldn't get an answer right now. Try again in a moment.");
     assert.equal(await page.inputValue("#chat-q"), "hi", "question kept for resending");
     assert.equal(await page.locator("#chat-log > li").count(), 0, "the unanswered question leaves the log");
-    assert.equal(await page.locator("#chat-down a").getAttribute("href"), "/#about-heading");
+    assert.equal(await page.locator("#chat-down a").getAttribute("href"), "/#contact");
     await page.keyboard.press("Escape");
     await page.click("nav >> text=Art");
     await page.waitForURL(base + "/art");
