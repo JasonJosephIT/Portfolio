@@ -1,35 +1,35 @@
 import { before, test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
-import { join } from "node:path";
 import { buildSite, page } from "./helpers.mjs";
 
-let out;
-before(() => { out = buildSite(); });
+// "/" is the single-page portfolio: one scroll chapter per project, built from src/simple/home.html.
+const LINEUP = ["Holson", "Ares", "Know Your Vote", "Chazak", "Aristocrat", "Output Engine", "Herculean"];
 
-test("/ is the diptych Home with clean nav links", () => {
-  const html = page(out, "index.html");
-  assert.match(html, /<h1 class="wall-name"[^>]*>JASON<\/h1>/);
-  assert.match(html, /Man is not truly one, but truly two\./);
-  assert.match(html, /<body class="home"/);
-  assert.match(html, /href="\/art"/);
-  assert.match(html, /href="\/tech"/);
+let html;
+before(() => { html = page(buildSite(), "index.html"); });
+
+test("/ is the single page with Jason's name, headline and contact links", () => {
+  assert.match(html, /<!doctype html>/i);
+  assert.match(html, /<h1[^>]*>[\s\S]*?Jason[\s\S]*?Joseph[\s\S]*?<\/h1>/);
+  assert.match(html, /Solutions engineer and technical consultant/i);
+  assert.match(html, /href="\/resume"/);
+  assert.match(html, /href="https:\/\/github\.com\/JasonJosephIT"/);
   assert.doesNotMatch(html, /href="[^"]*\.html"/);
 });
 
-test("diptych CSS resolves the font and carries no Tailwind", () => {
-  const html = page(out, "index.html");
-  const css = [...html.matchAll(/href="(\/_astro\/[^"]+\.css)"/g)].map((m) => page(out, m[1])).join("")
-    + [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("");
-  assert.match(css, /url\(\/fonts\/archivo-var\.woff2\)|url\("\/fonts\/archivo-var\.woff2"\)/);
-  assert.match(css, /\.diptych/);
-  assert.doesNotMatch(css, /tailwindcss/);
-  assert.ok(readdirSync(join(out, "fonts")).includes("archivo-var.woff2"));
+test("projects appear in the hiring-manager lineup order", () => {
+  const at = LINEUP.map((name) => html.indexOf(name));
+  at.forEach((i, n) => assert.ok(i >= 0, `${LINEUP[n]} missing`));
+  assert.deepEqual([...at].sort((a, b) => a - b), at);
 });
 
-test("/ starts with a skip link to main and marks Home as the current page", () => {
-  const html = page(out, "index.html");
-  assert.match(html, /<body class="home">\s*<a class="skip-link" href="#main">Skip to content<\/a>/);
-  assert.match(html, /<main class="wall" id="main">/);
-  assert.match(html, /<a href="\/" class="current" aria-current="page">Home<\/a>/);
+test("every project chapter carries the four beats", () => {
+  for (const beat of [/What it is/gi, /Why I.m building it/gi, /Current stage/gi, /Where to find it/gi]) {
+    assert.ok((html.match(beat) ?? []).length >= LINEUP.length, `${beat} on fewer than ${LINEUP.length} projects`);
+  }
+});
+
+test("motion respects reduced-motion and the page has no template leftovers", () => {
+  assert.match(html, /prefers-reduced-motion:\s*reduce/);
+  assert.doesNotMatch(html, /Villa Aurelia|Benvenuti|lorem ipsum/i);
 });
