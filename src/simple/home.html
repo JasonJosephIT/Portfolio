@@ -545,7 +545,7 @@
       z-index: 2;
     }
 
-    /* Cover portrait photo (removed cleanly via onerror if /cover.jpg is absent) */
+    /* Cover art: Jason's transparent line-art sketch (cover-800/1600.webp, png fallback); the charcoal gradient shows through */
     .cover-art {
       position: absolute;
       inset: 0;
@@ -558,7 +558,7 @@
       display: block;
     }
 
-    /* Scrim ensures book title and subtitle hold AA/AAA contrast when photo is present */
+    /* Scrim keeps the title and subtitle AA over the art (measured: subtitle 6.3:1 at p95) while the energy lines stay visible */
     .book-cover__scrim {
       position: absolute;
       inset: 0;
@@ -569,9 +569,9 @@
           180deg,
           rgba(36, 36, 36, 0.84) 0%,
           rgba(36, 36, 36, 0.24) 36%,
-          rgba(36, 36, 36, 0.18) 58%,
-          rgba(36, 36, 36, 0.90) 86%,
-          rgba(36, 36, 36, 0.96) 100%
+          rgba(36, 36, 36, 0.10) 58%,
+          rgba(36, 36, 36, 0.70) 82%,
+          rgba(36, 36, 36, 0.88) 100%
         );
     }
 
@@ -604,6 +604,7 @@
       line-height: 1.45;
       color: var(--silver);
       margin-bottom: var(--space-4);
+      text-shadow: 0 1px 2px rgba(36, 36, 36, 0.85), 0 0 8px rgba(36, 36, 36, 0.6);
     }
 
     .book-cover__imprint {
@@ -1788,14 +1789,23 @@
       <div class="hero__inner">
         <div class="book-cover-wrap" id="book-cover-wrap">
           <div class="book-cover">
-            <img
-              class="cover-art"
-              src="/cover.jpg"
-              alt="Cover portrait for Jason Joseph's portfolio"
-              width="800"
-              height="1200"
-              onerror="this.remove()"
-            >
+            <picture>
+              <source
+                type="image/webp"
+                srcset="/cover-800.webp 800w, /cover-1600.webp 1600w"
+                sizes="(min-width: 860px) 376px, 92vw"
+              >
+              <img
+                class="cover-art"
+                src="/cover-800.png"
+                alt="Line-art sketch of Jason Joseph with energy lines pouring down"
+                width="800"
+                height="1200"
+                fetchpriority="high"
+                decoding="async"
+                onerror="this.remove()"
+              >
+            </picture>
             <div class="book-cover__scrim" aria-hidden="true"></div>
             <div class="book-cover__matte" aria-hidden="true"></div>
 

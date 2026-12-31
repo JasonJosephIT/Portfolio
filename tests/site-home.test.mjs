@@ -1,6 +1,7 @@
 import { before, test } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { buildSite, page } from "./helpers.mjs";
 
 // "/" is the single-page portfolio: one scroll chapter per project, built from src/simple/home.html.
@@ -42,4 +43,11 @@ test("contact offers the public email and LinkedIn, and no page keeps the placeh
   const pages = readdirSync(out, { recursive: true }).filter((f) => String(f).endsWith(".html"));
   assert.ok(pages.length > 3);
   for (const f of pages) assert.doesNotMatch(page(out, String(f)), /hello@example\.com|address pending/, String(f));
+});
+
+test("the book-cover hero shows Jason's cover art, with the files in the build", () => {
+  assert.match(html, /<source[^>]*type="image\/webp"[^>]*srcset="\/cover-800\.webp 800w, \/cover-1600\.webp 1600w"/);
+  assert.match(html, /<img[^>]*class="cover-art"[^>]*src="\/cover-800\.png"/);
+  for (const f of ["cover-800.webp", "cover-1600.webp", "cover-800.png"]) assert.ok(existsSync(join(out, f)), f);
+  assert.doesNotMatch(html, /cover\.jpg/);
 });
